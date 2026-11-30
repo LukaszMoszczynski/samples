@@ -1,5 +1,5 @@
 // Behaviour and motion for the Kapitan Plan B comic (GSAP + ScrollTrigger). Content is complete without JS.
-// Live: the wait timer since the report went in, the demo login button (always fails, sends nothing).
+// Live: the wait timer since the first call for help.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -19,28 +19,12 @@ const tick = () => timers.forEach((timer) => {
   const hours = Math.floor((seconds % 86400) / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const rest = seconds % 60;
-  timer.textContent = `Czekam od 09:59: ${days ? `${days} d ` : ''}${hours} h ${pad(minutes)} min ${pad(rest)} s.`;
+  timer.textContent = `Czekam od ${timer.dataset.waitSince.slice(11, 16)}: ${days ? `${days} d ` : ''}${hours} h ${pad(minutes)} min ${pad(rest)} s.`;
 });
 if (timers.length) {
   tick();
   setInterval(tick, 1000);
 }
-
-// --- Demo login: always the same answer -------------------------------------------------------------------------------
-
-const loginButton = document.querySelector('[data-login]');
-const loginAnswer = document.querySelector('[data-login-answer]');
-let attempts = 0;
-loginButton?.addEventListener('click', () => {
-  attempts += 1;
-  loginAnswer.setAttribute('data-failed', '');
-  loginAnswer.textContent = attempts === 1
-    ? 'BZZT! Wymagane uwierzytelnianie online w Microsoft Entra. Złoczyńca nie odpuszcza.'
-    : `Próba ${attempts}. BZZT! Nadal nie. To robota dla Kapitana Planu B.`;
-  if (!reduceMotion) {
-    gsap.fromTo(loginButton, { x: 0 }, { keyframes: [{ x: -10 }, { x: 9 }, { x: -6 }, { x: 4 }, { x: 0 }], duration: 0.4, ease: 'power1.inOut' });
-  }
-});
 
 // --- Counters in the metric grid ---------------------------------------------------------------------------------------
 

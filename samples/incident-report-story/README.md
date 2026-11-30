@@ -12,8 +12,7 @@ Thick-framed tilted photo panels, caption boxes, speech balloons, BZZT!/POW! bur
 
 ## Motion (`scripts/incident.js`)
 - Hero: the cover rises in line by line, the BZZT! burst spins in and keeps wobbling; status dots pulse.
-- A live wait timer counts how long the ticket has been waiting since 09:59.
-- "Spróbuj się zalogować" demo button: always fails with a shake and a growing attempt count (sends nothing).
+- A live wait timer counts how long the ticket has been waiting since 08:37.
 - The timeline rail fills from red through amber to green as you scroll.
 - Each entry: the time slides in, the caption box stamps down, the photo panel slams in tilted and settles.
 - The chat replays message by message with a typing indicator.
@@ -31,5 +30,6 @@ Thick-framed tilted photo panels, caption boxes, speech balloons, BZZT!/POW! bur
 ink) and the fonts (Bangers, Comic Neue).
 
 ## Content
-Photos are the owner's own. Number plates are blurred. The chat is retyped from a screenshot with a colleague's name
-shortened to an initial.
+Photos are the owner's own. Number plates are blurred. The two private Discord chats are retyped from screenshots: the owner
+appears as Volf (not his display name there) and the helpdesk person is shortened to an initial. No samples menu on
+this page (owner's wish).

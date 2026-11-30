@@ -27,7 +27,7 @@
   font-size: var(--font-size-2xl);
 }
 
-.ds-chat-thread__message:last-of-type .ds-chat-thread__avatar {
+.ds-chat-thread__message--hero .ds-chat-thread__avatar {
   background: var(--palette-primary-600);
   color: var(--palette-neutral-0);
 }
@@ -85,4 +85,15 @@
   height: var(--space-10);
   border-radius: var(--radius-full);
   background: var(--palette-neutral-900);
+}
+
+/* Where the talk happened, as a small caption over the balloons. */
+.ds-chat-thread__place {
+  display: inline-block;
+  margin: var(--space-12) 0 0;
+  padding: var(--space-2) var(--space-10);
+  background: var(--palette-neutral-900);
+  color: var(--palette-accent-400);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body);
 }

@@ -1,7 +1,6 @@
 ---
 // Comic hero: the episode cover (issue line, title in two colours, lede in a speech box, a BZZT! burst) beside the
-// headquarters status board with three live rows, a running wait timer and a demo login button that always fails
-// (nothing is sent anywhere).
+// headquarters status board with three live rows and a running wait timer.
 import StatusTag from '../../atoms/status-tag/StatusTag.astro';
 import ComicBurst from '../../atoms/comic-burst/ComicBurst.astro';
 interface Row { name: string; tone: 'down' | 'waiting' | 'ok'; status: string; note: string; timer?: string }
@@ -26,15 +25,11 @@ const { meta, title, titleOk, lede, boardTitle, rows } = Astro.props;
             <StatusTag tone={row.tone} text={row.status} pulse />
             <p class="ds-status-board__note">
               {row.note}
-              {row.timer && <> <span class="ds-status-board__timer" data-wait-since={row.timer}>od 09:59</span></>}
+              {row.timer && <> <span class="ds-status-board__timer" data-wait-since={row.timer}>od {row.timer.slice(11, 16)}</span></>}
             </p>
           </li>
         ))}
       </ul>
-      <div class="ds-status-board__try">
-        <button class="ds-status-board__button" type="button" data-login>Spróbuj się zalogować</button>
-        <p class="ds-status-board__answer" data-login-answer aria-live="polite">Wersja demonstracyjna: nic nie jest wysyłane.</p>
-      </div>
     </section>
   </div>
 </header>

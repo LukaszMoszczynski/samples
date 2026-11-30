@@ -35,14 +35,19 @@ import film from '../assets/photos/09-film.jpg';
 import nap from '../assets/photos/10-nap.jpg';
 
 const rows = [
-  { name: 'Złoczyńca: Ekran Logowania', tone: 'down' as const, status: 'Atakuje', note: 'Broń: „wymagane uwierzytelnianie online w Microsoft Entra”.' },
-  { name: 'Wezwanie pomocy', tone: 'waiting' as const, status: 'Wysłane', note: 'Sygnał poszedł do kwatery głównej.', timer: '2026-11-30T09:59:00+01:00' },
+  { name: 'Złoczyńca: Ekran Logowania', tone: 'down' as const, status: 'Atakuje', note: 'Broń: hasło wyczyszczone przez IT. Reset nie pomógł.' },
+  { name: 'Wezwanie pomocy', tone: 'waiting' as const, status: 'Wysłane', note: 'Pierwszy sygnał o 08:37, zgłoszenie w helpdesku.', timer: '2026-11-30T08:37:00+01:00' },
   { name: 'Kapitan Plan B', tone: 'ok' as const, status: 'W akcji', note: 'Na służbie od 10:01. Morale: wysokie.' },
+];
+
+const sos = [
+  { name: 'Volf', hero: true, time: '08:37', text: 'Mi hasło do kompa nie działa' },
+  { name: 'Volf', hero: true, time: '08:37', text: '@Łukasz hilfe' },
 ];
 
 const chat = [
   { name: 'Łukasz', time: '09:59', text: 'to od B. info, że mam wystawić tixa za Ciebie, i trzeba czekać' },
-  { name: 'Volf', time: '10:01', text: 'No to czekam 😎' },
+  { name: 'Volf', hero: true, time: '10:01', text: 'No to czekam 😎' },
 ];
 
 const metrics = [
@@ -54,9 +59,9 @@ const metrics = [
 ];
 
 const postMortem = [
-  { term: 'Złoczyńca', text: 'Ekran Logowania. Zażądał uwierzytelnienia online w Microsoft Entra i nie wpuścił dalej niż do blokady.' },
+  { term: 'Złoczyńca', text: 'Ekran Logowania, uzbrojony przez IT: hasło wyczyszczone, a po resecie dalej nie wpuszczał dalej niż do blokady.' },
   { term: 'Straty', text: 'Poniedziałek bez komputera. Home office w wersji dosłownej: home jest, office nie wpuszcza.' },
-  { term: 'Wezwanie', text: 'Wysłane przez kolegę o 09:59. Odpowiedź z kwatery: trzeba czekać.' },
+  { term: 'Wezwanie', text: 'Pierwszy sygnał o 08:37 na prywatnym Discordzie. Zgłoszenie do helpdesku, do B., przez kolegę. Odpowiedź z kwatery: trzeba czekać.' },
   { term: 'Kontratak', text: 'Plan B: patrol, słońce, tajna baza w mięsnym, trening w Los Santos, Drużyna Pierścienia i drzemka w duecie.' },
   { term: 'Stan misji', text: 'Czekamy na pomoc z kwatery głównej. Plan B pozostaje w gotowości bojowej.' },
   { term: 'Morał', text: 'Hasło może zawieść. Kabanosy nigdy.' },
@@ -64,10 +69,10 @@ const postMortem = [
 ---
 <Sample lang={sample.lang} title={sample.title} description={sample.summary} fonts="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
   <IncidentHero
-    meta="Odcinek 1 · poniedziałek 30.11.2026 · 09:01"
+    meta="Odcinek 1 · poniedziałek 30.11.2026 · 08:37"
     title="Nie wpuszcza!"
     titleOk="Kapitan Plan B wkracza."
-    lede="Budzik, kawa, Mac. Zwykły poniedziałek w pracy, aż do 09:01. Wtedy Ekran Logowania pokazał, kto tu rządzi. Ale każdy złoczyńca trafia w końcu na swojego bohatera."
+    lede="Budzik, Mac, hasło. Zwykły poniedziałek w pracy, aż do 08:37. Wtedy Ekran Logowania pokazał, kto tu rządzi. Ale każdy złoczyńca trafia w końcu na swojego bohatera."
     boardTitle="Raport z kwatery głównej"
     rows={rows}
   />
@@ -76,18 +81,22 @@ const postMortem = [
     <section class="ds-section" id="przebieg" aria-labelledby="przebieg-title">
       <div class="ds-container">
         <h2 class="ds-section__title" id="przebieg-title" data-reveal>Geneza bohatera</h2>
-        <p class="ds-section__lede" data-reveal>Od ataku złoczyńcy do przemiany. Godziny z telefonu i z czatu.</p>
+        <p class="ds-section__lede" data-reveal>Od pierwszego sygnału SOS do przemiany. Godziny z telefonu i z prywatnego Discorda.</p>
         <Timeline>
-          <LogEntry time="09:01" tone="down" status="Atak!" title="Złoczyńca uderza." image={login} alt="MacBook z ekranem blokady o 9:01: okno logowania i komunikat o wymaganym uwierzytelnianiu online w Microsoft Entra" shape="tall" focus="50% 45%">
-            <p>Hasło wpisane, a Ekran Logowania swoje: wymagane uwierzytelnianie online w Microsoft Entra.</p>
+          <LogEntry time="08:37" tone="down" status="SOS!" title="Złoczyńca uderza. Hilfe!">
+            <p>IT wyczyściło hasło. Komputer już o tym wiedział, ja jeszcze nie. Pierwszy sygnał poszedł na prywatnego Discorda.</p>
+            <ChatThread messages={sos} place="Prywatny Discord · 30 listopada 2026" />
+          </LogEntry>
+          <LogEntry time="09:01" tone="down" status="Atak!" title="Po resecie: dalej nic." image={login} alt="MacBook z ekranem blokady o 9:01 i oknem logowania" shape="tall" focus="50% 45%">
+            <p>Hasło zresetowane, nowe wpisane, a Ekran Logowania dalej nie wpuszcza.</p>
             <p>W tle Golden Gate w porannym słońcu. Złoczyńcy zawsze mają najlepsze kryjówki.</p>
           </LogEntry>
           <LogEntry time="Chwilę potem" tone="down" status="Szok!" title="Cios prosto w poniedziałek." image={shock} alt="Mężczyzna z brodą łapie się obiema rękami za głowę, z otwartymi ustami i szeroko otwartymi oczami" shape="tall" focus="50% 35%" flip>
             <p>Pierwsza reakcja: obie ręce na głowę. Patrzenie w ekran nie pomaga, wpisywanie hasła jeszcze raz też nie. Złoczyńca jest silniejszy, niż się wydawało.</p>
           </LogEntry>
-          <LogEntry time="09:59" tone="waiting" status="Sygnał!" title="Wezwanie do kwatery głównej.">
-            <p>Sygnał poszedł przez kolegę, kolega wystawił tixa. Odpowiedź z kwatery przyszła szybko i była krótka.</p>
-            <ChatThread messages={chat} />
+          <LogEntry time="09:59" tone="waiting" status="Helpdesk!" title="Wezwanie do kwatery głównej.">
+            <p>Sprawa idzie do helpdesku, do B. Kolega wystawia tixa za mnie. Odpowiedź z kwatery przyszła szybko i była krótka.</p>
+            <ChatThread messages={chat} place="Prywatny Discord" />
           </LogEntry>
           <LogEntry time="10:01" tone="ok" status="Przemiana!" title="Narodziny Kapitana Planu B." image={plan} alt="Mężczyzna z brodą unosi palec wskazujący i patrzy w obiektyw z miną kogoś, kto właśnie wpadł na plan" shape="tall" focus="50% 40%" flip>
             <p>„No to czekam.” Ale bohater nie czeka bezczynnie. Palec w górę, mina gotowa, plan B uruchomiony.</p>
@@ -108,10 +117,10 @@ const postMortem = [
             <p>Niebo bez chmury. Znak pokazuje, że można ruszyć w każdą stronę. Żadna nie prowadziła do biura.</p>
           </LogEntry>
           <LogEntry time="Moc 2" tone="ok" status="Energia słoneczna" title="Ładowanie mocy ze słońca." image={sun} alt="Niskie listopadowe słońce nad parkingiem przy rzędzie garaży, na pierwszym planie czerwone auto" flip>
-            <p>Słońce zalogowało się bez hasła, bez Microsoft Entra i bez zgłoszenia. Moc naładowana do pełna.</p>
+            <p>Słońce zalogowało się bez hasła, bez resetu i bez zgłoszenia. Moc naładowana do pełna.</p>
           </LogEntry>
-          <LogEntry time="Moc 3" tone="ok" status="Tajna baza" title="Spiżarnia. Cenimy jakość." image={butcher} alt="Sklep mięsny Spiżarnia w bordowym pawilonie pod blokiem, obok paczkomat">
-            <p>Tajna baza pod blokiem. Tu nikt nie pytał o uwierzytelnianie online, wystarczyło powiedzieć, ile.</p>
+          <LogEntry time="Moc 3" tone="ok" status="Tajna baza" title="Spiżarnia. Cenimy jakość." image={butcher} alt="Sklep mięsny Spiżarnia w bordowym pawilonie na sąsiednim osiedlu, obok paczkomat">
+            <p>Tajna baza na osiedlu obok. Tu nikt nie pytał o hasło, wystarczyło powiedzieć, ile.</p>
           </LogEntry>
           <LogEntry time="Moc 4" tone="ok" status="Prowiant" title="Zapasy na długą misję." image={haul} alt="Na blacie kuchennym kabanosy, mięso mielone i inne zakupy z mięsnego w foliowych torebkach" flip>
             <p>Kabanosy, mielone i reszta zapasów. Bohater nie wie, jak długo potrwa czekanie, więc bierze z zapasem.</p>
