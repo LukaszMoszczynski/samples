@@ -1,4 +1,5 @@
-/* Log entry: time on the left rail with a coloured node, text and photo side by side; stacks on phones. */
+/* Log entry: a comic page row. Time in Bangers on the rail, text in a caption panel, the photo in a thick ink frame
+   with a hard shadow and a slight tilt that straightens on hover. Stacks on phones. */
 .ds-log-entry {
   position: relative;
   display: grid;
@@ -25,38 +26,45 @@
   margin: 0;
   padding-left: var(--space-28);
   font-family: var(--font-mono);
-  font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-medium);
-  font-variant-numeric: tabular-nums;
-  line-height: 1.2;
+  font-size: var(--font-size-2xl);
+  line-height: 1.1;
+  color: var(--palette-accent-400);
+  -webkit-text-stroke: var(--space-2) var(--palette-neutral-900);
+  paint-order: stroke fill;
+  text-shadow: var(--space-3) var(--space-3) 0 var(--palette-neutral-900);
 }
 
 /* Node on the rail. */
 .ds-log-entry__time::before {
   content: "";
   position: absolute;
-  top: calc(var(--font-size-xl) * 0.6);
-  left: calc(var(--space-6) * -1);
-  width: var(--space-16);
-  height: var(--space-16);
-  border: var(--space-3) solid var(--palette-neutral-50);
+  top: calc(var(--font-size-2xl) * 0.45);
+  left: calc(var(--space-10) * -1);
+  width: var(--space-24);
+  height: var(--space-24);
+  border: var(--space-3) solid var(--palette-neutral-900);
   border-radius: var(--radius-full);
-  background: currentColor;
-  transform: translateY(-50%);
+  background: var(--palette-accent-400);
 }
 
-.ds-log-entry--down .ds-log-entry__time { color: var(--palette-danger-700); }
-.ds-log-entry--waiting .ds-log-entry__time { color: var(--palette-accent-500); }
-.ds-log-entry--ok .ds-log-entry__time { color: var(--palette-primary-600); }
+.ds-log-entry--down .ds-log-entry__time::before { background: var(--palette-danger-700); }
+.ds-log-entry--ok .ds-log-entry__time::before { background: var(--palette-primary-600); }
+
+.ds-section--dark .ds-log-entry--ok .ds-log-entry__time::before { background: var(--palette-neutral-0); }
 
 .ds-log-entry__body {
   grid-area: body;
+  padding: var(--space-20) var(--space-24) var(--space-12);
+  background: var(--palette-neutral-0);
+  color: var(--palette-neutral-900);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  box-shadow: var(--space-6) var(--space-6) 0 var(--palette-neutral-900);
 }
 
 .ds-log-entry__title {
   margin: var(--space-16) 0 var(--space-12);
   font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-regular);
   font-size: var(--font-size-3xl);
   line-height: 1.05;
   text-wrap: balance;
@@ -71,14 +79,19 @@
   margin: 0;
   overflow: hidden;
   background: var(--palette-neutral-100);
-  border: var(--space-3) solid var(--palette-neutral-900);
-  box-shadow: var(--space-8) var(--space-8) 0 var(--palette-neutral-900);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: var(--space-6) solid var(--palette-neutral-900);
+  box-shadow: var(--space-10) var(--space-10) 0 var(--palette-neutral-900);
+  transform: rotate(1.5deg);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.ds-log-entry__photo:hover {
-  transform: translate(calc(var(--space-4) * -1), calc(var(--space-4) * -1));
-  box-shadow: var(--space-12) var(--space-12) 0 var(--palette-neutral-900);
+.ds-log-entry--flip .ds-log-entry__photo {
+  transform: rotate(-1.5deg);
+}
+
+.ds-log-entry .ds-log-entry__photo:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: var(--space-16) var(--space-16) 0 var(--palette-danger-700);
 }
 
 .ds-log-entry__photo--tall { aspect-ratio: 4 / 5; }
@@ -91,19 +104,8 @@
   object-fit: cover;
 }
 
-.ds-section--dark .ds-log-entry__time::before {
-  border-color: var(--palette-secondary-950);
-}
-
-.ds-section--dark .ds-log-entry--ok .ds-log-entry__time { color: var(--palette-primary-400); }
-
-.ds-section--dark .ds-log-entry__photo {
-  border-color: var(--palette-secondary-50);
-  box-shadow: var(--space-8) var(--space-8) 0 var(--palette-primary-600);
-}
-
-.ds-section--dark .ds-log-entry__photo:hover {
-  box-shadow: var(--space-12) var(--space-12) 0 var(--palette-primary-600);
+.ds-section--dark .ds-log-entry .ds-log-entry__photo:hover {
+  box-shadow: var(--space-16) var(--space-16) 0 var(--palette-accent-400);
 }
 
 @media (max-width: 900px) {
@@ -112,8 +114,8 @@
   .ds-log-entry--text {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "time" "body" "photo";
-    gap: var(--space-16);
-    padding-left: var(--space-24);
+    gap: var(--space-20);
+    padding-left: var(--space-28);
   }
 
   .ds-log-entry__time {
@@ -121,6 +123,10 @@
   }
 
   .ds-log-entry__time::before {
-    left: calc(var(--space-24) * -1 - var(--space-8));
+    left: calc(var(--space-28) * -1 - var(--space-10));
+  }
+
+  .ds-log-entry__body {
+    padding: var(--space-16) var(--space-16) var(--space-8);
   }
 }

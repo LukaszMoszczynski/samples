@@ -1,5 +1,5 @@
 ---
-// Post-mortem: the formal part of the report as a ruled two-column list, closed with a status stamp line.
+// Mission report: the formal part of the story as a ruled two-column list, closed with a status stamp line.
 import StatusTag from '../../atoms/status-tag/StatusTag.astro';
 interface Item { term: string; text: string }
 interface Props { title: string; items: Item[]; closing: string }
@@ -18,9 +18,9 @@ const { title, items, closing } = Astro.props;
     </dl>
     <div class="ds-post-mortem__close" data-reveal>
       <div class="ds-post-mortem__tags">
-        <StatusTag tone="down" text="Logowanie: awaria" />
-        <StatusTag tone="waiting" text="Zgłoszenie: oczekuje" pulse />
-        <StatusTag tone="ok" text="Plan B: działa" pulse />
+        <StatusTag tone="down" text="Złoczyńca: na wolności" />
+        <StatusTag tone="waiting" text="Pomoc: w drodze" pulse />
+        <StatusTag tone="ok" text="Plan B: w akcji" pulse />
       </div>
       <p>{closing}</p>
     </div>

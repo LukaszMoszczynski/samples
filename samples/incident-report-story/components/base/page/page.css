@@ -1,5 +1,5 @@
-/* Page base: smooth anchor scrolling (off for reduced motion), the content container, the section rhythm, the paper
-   ground of the report and the motion start states. */
+/* Page base: smooth anchor scrolling (off for reduced motion), the content container, the section rhythm, the comic
+   paper (cream with faint halftone dots), the blue halftone band and the motion start states. */
 html {
   scroll-padding-top: var(--space-16);
   background: var(--palette-neutral-50);
@@ -12,7 +12,9 @@ html {
 }
 
 body {
-  background: var(--palette-neutral-50);
+  background-color: var(--palette-neutral-50);
+  background-image: radial-gradient(color-mix(in srgb, var(--palette-danger-700) 12%, transparent) 22%, transparent 24%);
+  background-size: var(--space-14) var(--space-14);
   color: var(--palette-neutral-900);
   font-family: var(--font-body);
   font-size: var(--font-size-lg);
@@ -31,39 +33,49 @@ body {
   padding-block: var(--space-section-y);
 }
 
+/* The blue band: hero blue with darker halftone dots, ink borders top and bottom. */
 .ds-section--dark {
-  background: var(--palette-secondary-950);
-  color: var(--palette-secondary-50);
+  background-color: var(--palette-primary-600);
+  background-image: radial-gradient(color-mix(in srgb, var(--palette-primary-800) 70%, transparent) 22%, transparent 24%);
+  background-size: var(--space-16) var(--space-16);
+  color: var(--palette-neutral-0);
+  border-block: var(--space-6) solid var(--palette-neutral-900);
 }
 
 .ds-section__title {
   margin: 0 0 var(--space-12);
   font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
-  font-size: calc(var(--font-size-4xl) * 1.15);
-  line-height: 1.02;
+  font-weight: var(--font-weight-regular);
+  font-size: calc(var(--font-size-4xl) * 1.35);
+  line-height: 1;
+  color: var(--palette-accent-400);
+  -webkit-text-stroke: var(--space-2) var(--palette-neutral-900);
+  paint-order: stroke fill;
+  text-shadow: var(--space-4) var(--space-4) 0 var(--palette-neutral-900);
   text-wrap: balance;
 }
 
 .ds-section__lede {
+  display: inline-block;
   max-width: calc(var(--space-64) * 10);
   margin: 0 0 var(--space-40);
-  color: var(--palette-neutral-600);
-}
-
-.ds-section--dark .ds-section__lede {
-  color: var(--palette-secondary-100);
+  padding: var(--space-10) var(--space-16);
+  background: var(--palette-neutral-0);
+  color: var(--palette-neutral-900);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  font-weight: var(--font-weight-bold);
 }
 
 :focus-visible {
-  outline: var(--space-3) solid var(--palette-accent-400);
+  outline: var(--space-4) solid var(--palette-danger-700);
   outline-offset: var(--space-3);
 }
 
 /* Entrance targets start hidden from the first paint while the script is coming (html[data-motion], set in the head
    only without reduced motion; removed after 4 s if the script never says ready). */
 [data-motion] [data-hero-item],
-[data-motion] [data-reveal] {
+[data-motion] [data-reveal],
+[data-motion] [data-burst] {
   opacity: 0;
 }
 
@@ -72,8 +84,20 @@ body {
   display: none !important;
 }
 
-/* The metrics heading after the plan B timeline. */
+/* The heading over the numbers after the powers timeline. */
 .ds-metrics-title {
   margin-top: var(--space-64);
   margin-bottom: var(--space-28);
+}
+
+/* The powers heading with its POW! burst beside it. */
+.ds-powers__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-24);
+}
+
+.ds-powers__burst {
+  width: calc(var(--size-160) * 0.9);
 }

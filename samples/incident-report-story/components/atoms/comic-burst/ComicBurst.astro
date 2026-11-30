@@ -1,0 +1,15 @@
+---
+// Comic burst: a jagged star with a sound effect in it (BZZT!, POW!). Decorative: the word is also hidden from
+// screen readers because the story text says the same. Tone sets the star colour.
+interface Props { text: string; tone?: 'yellow' | 'red'; className?: string }
+const { text, tone = 'yellow', className = '' } = Astro.props;
+const points = Array.from({ length: 24 }, (_, index) => {
+  const angle = (index / 24) * Math.PI * 2;
+  const radius = index % 2 ? 34 : 50 - (index % 4) * 2;
+  return `${(60 + Math.cos(angle) * radius * 1.15).toFixed(1)},${(50 + Math.sin(angle) * radius * 0.9).toFixed(1)}`;
+}).join(' ');
+---
+<span class={`ds-comic-burst ds-comic-burst--${tone} ${className}`} aria-hidden="true" data-burst>
+  <svg viewBox="0 0 120 100" class="ds-comic-burst__star"><polygon points={points} /></svg>
+  <span class="ds-comic-burst__word">{text}</span>
+</span>

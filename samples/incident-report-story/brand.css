@@ -1,29 +1,29 @@
-/* Plan B: an incident report. Paper and graphite, status red, amber and green; IBM Plex Sans Condensed headlines,
-   Plex Sans text, Plex Mono for times and logs.
+/* Kapitan Plan B: a superhero comic. Cream paper with halftone dots, hero blue, alarm red, burst yellow, black ink;
+   Bangers for titles and captions, Comic Neue for text.
    The client look. Change values only, never names: every name here is a design-system primitive token. */
 :root {
-  --palette-primary-50: #e3f4ea;
-  --palette-primary-400: #4fd08a;
-  --palette-primary-600: #0d7a42;
-  --palette-primary-800: #075a30;
-  --palette-secondary-50: #eef1f3;
-  --palette-secondary-100: #dde2e6;
-  --palette-secondary-600: #56606a;
-  --palette-secondary-700: #2c343a;
-  --palette-secondary-800: #20262b;
-  --palette-secondary-900: #161a1e;
-  --palette-secondary-950: #0f1214;
-  --palette-accent-400: #ffb81c;
-  --palette-accent-500: #8a5600;
+  --palette-primary-50: #e6ecff;
+  --palette-primary-400: #8fb0ff;
+  --palette-primary-600: #1d46c8;
+  --palette-primary-800: #12308f;
+  --palette-secondary-50: #f4f6ff;
+  --palette-secondary-100: #d7def5;
+  --palette-secondary-600: #4d5675;
+  --palette-secondary-700: #2a3150;
+  --palette-secondary-800: #1b2140;
+  --palette-secondary-900: #11162e;
+  --palette-secondary-950: #0a0d1f;
+  --palette-accent-400: #ffd60a;
+  --palette-accent-500: #7a5200;
   --palette-neutral-0: #ffffff;
-  --palette-neutral-50: #f3f2ee;
-  --palette-neutral-100: #e4e2dc;
-  --palette-neutral-400: #626970;
-  --palette-neutral-600: #454c52;
-  --palette-neutral-900: #15191c;
-  --palette-neutral-1000: #0b0d0f;
-  --palette-danger-400: #ff7a6b;
-  --palette-danger-700: #c0261b;
+  --palette-neutral-50: #fff6dc;
+  --palette-neutral-100: #f2e3b3;
+  --palette-neutral-400: #6b5e3c;
+  --palette-neutral-600: #4a4130;
+  --palette-neutral-900: #141210;
+  --palette-neutral-1000: #000000;
+  --palette-danger-400: #ff6b5e;
+  --palette-danger-700: #c8170c;
   --radius-6: 4px;
   --radius-8: 5px;
   --radius-28: 19px;
@@ -67,9 +67,9 @@
   --size-44: 44px;
   --size-52: 52px;
   --size-160: 160px;
-  --font-heading: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-heading: "Bangers", Impact, "Arial Black", sans-serif;
+  --font-body: "Comic Neue", "Trebuchet MS", system-ui, sans-serif;
+  --font-mono: "Bangers", Impact, sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 700;

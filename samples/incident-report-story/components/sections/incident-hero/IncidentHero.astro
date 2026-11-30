@@ -1,21 +1,24 @@
 ---
-// Incident hero: the report's header (title, lede) beside a dark status board with three live rows, a running
-// wait timer and a demo login button that always fails (nothing is sent anywhere).
+// Comic hero: the episode cover (issue line, title in two colours, lede in a speech box, a BZZT! burst) beside the
+// headquarters status board with three live rows, a running wait timer and a demo login button that always fails
+// (nothing is sent anywhere).
 import StatusTag from '../../atoms/status-tag/StatusTag.astro';
+import ComicBurst from '../../atoms/comic-burst/ComicBurst.astro';
 interface Row { name: string; tone: 'down' | 'waiting' | 'ok'; status: string; note: string; timer?: string }
-interface Props { meta: string; title: string; titleOk: string; lede: string; rows: Row[] }
-const { meta, title, titleOk, lede, rows } = Astro.props;
+interface Props { meta: string; title: string; titleOk: string; lede: string; boardTitle: string; rows: Row[] }
+const { meta, title, titleOk, lede, boardTitle, rows } = Astro.props;
 ---
 <header class="ds-incident-hero ds-section">
   <div class="ds-container ds-incident-hero__grid">
     <div class="ds-incident-hero__text">
       <p class="ds-incident-hero__meta" data-hero-item>{meta}</p>
       <h1 class="ds-incident-hero__title"><span data-hero-item>{title}</span> <span class="ds-incident-hero__ok" data-hero-item>{titleOk}</span></h1>
+      <ComicBurst text="BZZT!" tone="red" className="ds-incident-hero__burst" />
       <p class="ds-incident-hero__lede" data-hero-item>{lede}</p>
-      <a class="ds-incident-hero__link" href="#przebieg" data-hero-item>Przebieg incydentu</a>
+      <a class="ds-incident-hero__link" href="#przebieg" data-hero-item>Czytaj odcinek</a>
     </div>
-    <section class="ds-status-board" aria-label="Status usług" data-hero-item>
-      <p class="ds-status-board__head">Status usług · poniedziałek</p>
+    <section class="ds-status-board" aria-label={boardTitle} data-hero-item>
+      <p class="ds-status-board__head">{boardTitle}</p>
       <ul class="ds-status-board__rows">
         {rows.map((row) => (
           <li class="ds-status-board__row">

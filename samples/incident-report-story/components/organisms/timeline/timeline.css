@@ -1,4 +1,4 @@
-/* Timeline: the grey rail and its coloured fill (red to amber to green) down the left edge. */
+/* Timeline: a thick ink-edged rail; its fill runs from alarm red through burst yellow to hero blue. */
 .ds-timeline {
   position: relative;
 }
@@ -8,8 +8,10 @@
   top: 0;
   bottom: 0;
   left: 0;
-  width: var(--space-4);
-  background: var(--palette-neutral-100);
+  width: var(--space-8);
+  background: var(--palette-neutral-0);
+  border: var(--space-2) solid var(--palette-neutral-900);
+  transform: translateX(calc(var(--space-2) * -1));
 }
 
 .ds-timeline__fill {
@@ -20,10 +22,6 @@
   transform-origin: top;
 }
 
-.ds-section--dark .ds-timeline__rail {
-  background: var(--palette-secondary-800);
-}
-
 .ds-section--dark .ds-timeline__fill {
-  background: var(--palette-primary-400);
+  background: var(--palette-accent-400);
 }

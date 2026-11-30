@@ -1,16 +1,17 @@
-/* Status tag: stamped label, mono type, coloured dot; the pulse breathes for live states (no motion when reduced). */
+/* Status tag: a comic caption box. Ink border, hard shadow, a slight tilt; red for the villain's moves, yellow for
+   waiting, white for the hero's. The pulse shakes the dot for live states (no motion when reduced). */
 .ds-status-tag {
   display: inline-flex;
   align-items: center;
   gap: var(--space-8);
   padding: var(--space-4) var(--space-12);
-  border: var(--space-2) solid currentColor;
-  border-radius: var(--radius-full);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  box-shadow: var(--space-3) var(--space-3) 0 var(--palette-neutral-900);
   font-family: var(--font-mono);
-  font-size: var(--font-size-body);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.3;
+  font-size: var(--font-size-lg);
+  line-height: 1.2;
   white-space: nowrap;
+  transform: rotate(-2deg);
 }
 
 .ds-status-tag__dot {
@@ -20,24 +21,28 @@
   background: currentColor;
 }
 
-.ds-status-tag--down { color: var(--palette-danger-700); }
-.ds-status-tag--waiting { color: var(--palette-accent-500); }
-.ds-status-tag--ok { color: var(--palette-primary-600); }
+.ds-status-tag--down {
+  background: var(--palette-danger-700);
+  color: var(--palette-neutral-0);
+}
 
-.ds-section--dark .ds-status-tag--down,
-.ds-status-board .ds-status-tag--down { color: var(--palette-danger-400); }
-.ds-section--dark .ds-status-tag--waiting,
-.ds-status-board .ds-status-tag--waiting { color: var(--palette-accent-400); }
-.ds-section--dark .ds-status-tag--ok,
-.ds-status-board .ds-status-tag--ok { color: var(--palette-primary-400); }
+.ds-status-tag--waiting {
+  background: var(--palette-accent-400);
+  color: var(--palette-neutral-900);
+}
+
+.ds-status-tag--ok {
+  background: var(--palette-neutral-0);
+  color: var(--palette-primary-600);
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .ds-status-tag--pulse .ds-status-tag__dot {
-    animation: ds-status-pulse 1.6s ease-in-out infinite;
+    animation: ds-status-pulse 1.2s ease-in-out infinite;
   }
 }
 
 @keyframes ds-status-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 60%, transparent); }
-  50% { box-shadow: 0 0 0 var(--space-6) color-mix(in srgb, currentColor 0%, transparent); }
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.5); }
 }

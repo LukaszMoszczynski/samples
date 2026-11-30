@@ -1,4 +1,4 @@
-// Behaviour and motion for the incident report (GSAP + ScrollTrigger). Content is complete without JS.
+// Behaviour and motion for the Kapitan Plan B comic (GSAP + ScrollTrigger). Content is complete without JS.
 // Live: the wait timer since the report went in, the demo login button (always fails, sends nothing).
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -35,8 +35,8 @@ loginButton?.addEventListener('click', () => {
   attempts += 1;
   loginAnswer.setAttribute('data-failed', '');
   loginAnswer.textContent = attempts === 1
-    ? 'Wymagane uwierzytelnianie online w Microsoft Entra. Spróbuj ponownie później.'
-    : `Próba ${attempts}. Nadal nie. Może czas na plan B?`;
+    ? 'BZZT! Wymagane uwierzytelnianie online w Microsoft Entra. Złoczyńca nie odpuszcza.'
+    : `Próba ${attempts}. BZZT! Nadal nie. To robota dla Kapitana Planu B.`;
   if (!reduceMotion) {
     gsap.fromTo(loginButton, { x: 0 }, { keyframes: [{ x: -10 }, { x: 9 }, { x: -6 }, { x: 4 }, { x: 0 }], duration: 0.4, ease: 'power1.inOut' });
   }
@@ -80,6 +80,13 @@ if (!reduceMotion) {
   const heroItems = document.querySelectorAll('[data-hero-item]');
   gsap.fromTo(heroItems, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.14 });
 
+  // Bursts pop in with a spin and keep wobbling like a sound effect.
+  document.querySelectorAll('[data-burst]').forEach((burst) => {
+    gsap.timeline({ scrollTrigger: { trigger: burst, start: 'top 90%', once: true }, delay: burst.closest('.ds-incident-hero') ? 0.9 : 0 })
+      .fromTo(burst, { opacity: 0, scale: 0, rotate: -40 }, { opacity: 1, scale: 1, rotate: -8, duration: 0.5, ease: 'back.out(2.5)' })
+      .to(burst, { scale: 1.06, rotate: -4, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+  });
+
   // Rails fill as you read down the timeline.
   document.querySelectorAll('[data-rail-fill]').forEach((fill) => {
     gsap.fromTo(fill, { scaleY: 0 }, {
@@ -100,12 +107,12 @@ if (!reduceMotion) {
     timeline
       .fromTo(time, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: 'power3.out' })
       .fromTo(body, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, '-=0.3');
-    if (stamp) timeline.fromTo(stamp, { scale: 1.5, rotate: -6 }, { scale: 1, rotate: 0, duration: 0.35, ease: 'back.out(3)' }, '-=0.45');
+    if (stamp) timeline.fromTo(stamp, { scale: 1.8, rotate: -14 }, { scale: 1, rotate: -2, duration: 0.35, ease: 'back.out(3)', clearProps: 'transform' }, '-=0.45');
     if (photo) {
       const fromLeft = entry.classList.contains('ds-log-entry--flip');
       timeline.fromTo(photo,
-        { opacity: 0, clipPath: fromLeft ? 'inset(0% 100% 0% 0%)' : 'inset(0% 0% 0% 100%)' },
-        { opacity: 1, clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.inOut' }, '-=0.5');
+        { opacity: 0, scale: 1.25, rotate: fromLeft ? -9 : 9 },
+        { opacity: 1, scale: 1, rotate: fromLeft ? -1.5 : 1.5, duration: 0.55, ease: 'back.out(1.8)', clearProps: 'transform' }, '-=0.4');
     }
     if (chat) timeline.call(() => playChat(chat));
   });

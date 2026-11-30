@@ -2,17 +2,18 @@
   "slug": "incident-report-story",
   "stack": "astro",
   "lang": "pl",
-  "title": "Plan B – poniedziałkowy raport z incydentu (przykładowa strona)",
+  "title": "Kapitan Plan B – komiks o poniedziałkowej awarii (przykładowa strona)",
   "pages": [
     "index"
   ],
-  "summary": "Poniedziałek opowiedziany jak raport z awarii: logowanie nie działa, zgłoszenie czeka, a plan B (spacer, mięsny, gra, film i drzemka) działa stabilnie.",
-  "direction": "Raport z incydentu",
+  "summary": "Poniedziałek jako komiks o superbohaterze: złoczyńca Ekran Logowania atakuje o 09:01, wezwanie pomocy czeka, a Kapitan Plan B uruchamia siedem supermocy, od mięsnego po drzemkę.",
+  "direction": "Komiks o superbohaterze",
   "tags": [
     "Astro",
     "GSAP",
     "Status na żywo",
-    "Historia ze zdjęć"
+    "Historia ze zdjęć",
+    "Komiks"
   ],
   "date": "2026-11-30",
   "unlisted": true
