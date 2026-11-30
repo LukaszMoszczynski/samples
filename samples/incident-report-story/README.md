@@ -30,6 +30,8 @@ Thick-framed tilted photo panels, caption boxes, speech balloons, BZZT!/POW! bur
 ink) and the fonts (Bangers, Comic Neue).
 
 ## Content
-Photos are the owner's own. Number plates are blurred. The two private Discord chats are retyped from screenshots: the owner
+Photos are the owner's own. Number plates are blurred. The photos are given a comic look once, before they go in
+(flattened median, six flat brightness tones that keep each colour's hue, ink outlines from edge detection, halftone
+dots in the shadows); the files in assets/photos are those comic versions. The two private Discord chats are retyped from screenshots: the owner
 appears under the nicks shown in each screenshot (his wish) and the helpdesk person is shortened to an initial. No samples menu on
 this page (owner's wish).
