@@ -1,0 +1,135 @@
+---
+// Plan B: one Monday morning told as an IT incident report. The login fails, the report goes in, and plan B runs
+// until the ticket is answered. Photos are the owner's own (faces, his child: the sample is unlisted); number plates
+// are blurred and the chat is retyped with a colleague's name shortened.
+import Sample from '../layouts/Sample.astro';
+import sample from '../sample.json';
+
+import '../components/base/page/page.css';
+import '../components/atoms/status-tag/status-tag.css';
+import '../components/sections/incident-hero/incident-hero.css';
+import '../components/organisms/timeline/timeline.css';
+import '../components/molecules/log-entry/log-entry.css';
+import '../components/molecules/chat-thread/chat-thread.css';
+import '../components/molecules/metric-grid/metric-grid.css';
+import '../components/sections/post-mortem/post-mortem.css';
+
+import IncidentHero from '../components/sections/incident-hero/IncidentHero.astro';
+import Timeline from '../components/organisms/timeline/Timeline.astro';
+import LogEntry from '../components/molecules/log-entry/LogEntry.astro';
+import ChatThread from '../components/molecules/chat-thread/ChatThread.astro';
+import MetricGrid from '../components/molecules/metric-grid/MetricGrid.astro';
+import PostMortem from '../components/sections/post-mortem/PostMortem.astro';
+
+import login from '../assets/photos/01-login.jpg';
+import shock from '../assets/photos/02-shock.jpg';
+import plan from '../assets/photos/03-plan.jpg';
+import walk from '../assets/photos/04-walk.jpg';
+import sun from '../assets/photos/05-sun.jpg';
+import butcher from '../assets/photos/06-butcher.jpg';
+import haul from '../assets/photos/07-haul.jpg';
+import game from '../assets/photos/08-game.jpg';
+import film from '../assets/photos/09-film.jpg';
+import nap from '../assets/photos/10-nap.jpg';
+
+const rows = [
+  { name: 'Logowanie do Maca', tone: 'down' as const, status: 'Awaria', note: 'Wymagane uwierzytelnianie online w Microsoft Entra.' },
+  { name: 'Zgłoszenie', tone: 'waiting' as const, status: 'Oczekuje', note: 'Wystawione, czekamy na odpowiedź.', timer: '2026-11-30T09:59:00+01:00' },
+  { name: 'Plan B', tone: 'ok' as const, status: 'Działa', note: 'Wdrożony o 10:01, pracuje stabilnie.' },
+];
+
+const chat = [
+  { name: 'Łukasz', time: '09:59', text: 'to od B. info, że mam wystawić tixa za Ciebie, i trzeba czekać' },
+  { name: 'Volf', time: '10:01', text: 'No to czekam 😎' },
+];
+
+const metrics = [
+  { value: '0', label: 'udanych logowań', count: 0, tone: 'down' as const },
+  { value: '1', label: 'zgłoszenie w kolejce', count: 1, tone: 'waiting' as const },
+  { value: '7', label: 'kroków planu B', count: 7, tone: 'ok' as const },
+  { value: '229', label: 'minut Drużyny Pierścienia, wersja rozszerzona', count: 229, tone: 'ok' as const },
+  { value: '2', label: 'osoby na dyżurze drzemkowym', count: 2, tone: 'ok' as const },
+];
+
+const postMortem = [
+  { term: 'Przyczyna', text: 'Mac poprosił o uwierzytelnienie online w Microsoft Entra i bez niego nie wpuścił dalej niż do ekranu blokady.' },
+  { term: 'Wpływ', text: 'Poniedziałek bez komputera. Home office w wersji dosłownej: home jest, office nie wpuszcza.' },
+  { term: 'Zgłoszenie', text: 'Wystawione przez kolegę o 09:59. Odpowiedź: trzeba czekać.' },
+  { term: 'Obejście', text: 'Plan B: spacer, słońce, zakupy w mięsnym, Los Santos, Drużyna Pierścienia i drzemka na dwóch.' },
+  { term: 'Działania naprawcze', text: 'Czekamy na odpowiedź do zgłoszenia. Plan B zostaje w gotowości.' },
+  { term: 'Wnioski', text: 'Hasło może nie zadziałać. Kabanosy działają zawsze.' },
+];
+---
+<Sample lang={sample.lang} title={sample.title} description={sample.summary} fonts="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@700&family=IBM+Plex+Sans:wght@400;700&display=swap">
+  <IncidentHero
+    meta="Raport z incydentu · poniedziałek 30.11.2026 · 09:01"
+    title="Nie wpuszcza."
+    titleOk="Plan B wdrożony."
+    lede="Budzik, kawa, Mac. Miał być zwykły poniedziałek w pracy, a skończył się na drzemce. Oto raport, minuta po minucie."
+    rows={rows}
+  />
+
+  <main>
+    <section class="ds-section" id="przebieg" aria-labelledby="przebieg-title">
+      <div class="ds-container">
+        <h2 class="ds-section__title" id="przebieg-title" data-reveal>Przebieg incydentu</h2>
+        <p class="ds-section__lede" data-reveal>Od ekranu logowania do decyzji. Godziny z telefonu i z czatu.</p>
+        <Timeline>
+          <LogEntry time="09:01" tone="down" status="Awaria" title="Ekran logowania mówi: nie." image={login} alt="MacBook z ekranem blokady o 9:01: okno logowania i komunikat o wymaganym uwierzytelnianiu online w Microsoft Entra" shape="tall" focus="50% 45%">
+            <p>Hasło wpisane, a ekran swoje: wymagane uwierzytelnianie online w Microsoft Entra.</p>
+            <p>Za ekranem Golden Gate w porannym słońcu. Najpiękniejsza blokada, jaką można dostać w poniedziałek.</p>
+          </LogEntry>
+          <LogEntry time="Chwilę potem" tone="down" status="Diagnoza" title="Pierwsza diagnoza: obiema rękami." image={shock} alt="Mężczyzna z brodą łapie się obiema rękami za głowę, z otwartymi ustami i szeroko otwartymi oczami" shape="tall" focus="50% 35%" flip>
+            <p>Diagnoza wykonana ręcznie. Wynik jednoznaczny: patrzenie w ekran nie pomaga, wpisywanie hasła jeszcze raz też nie.</p>
+          </LogEntry>
+          <LogEntry time="09:59" tone="waiting" status="Zgłoszone" title="Zgłoszenie poszło. Trzeba czekać.">
+            <p>Sprawa trafiła do kolegi, kolega wystawił tixa. Odpowiedź przyszła szybko i była krótka.</p>
+            <ChatThread messages={chat} />
+          </LogEntry>
+          <LogEntry time="10:01" tone="ok" status="Decyzja" title="No to czekam. Ale po swojemu." image={plan} alt="Mężczyzna z brodą unosi palec wskazujący i patrzy w obiektyw z miną kogoś, kto właśnie wpadł na plan" shape="tall" focus="50% 40%" flip>
+            <p>Czekać można na różne sposoby. Tu zapada decyzja o wdrożeniu planu B.</p>
+          </LogEntry>
+        </Timeline>
+      </div>
+    </section>
+
+    <section class="ds-section ds-section--dark" id="plan-b" aria-labelledby="plan-b-title">
+      <div class="ds-container">
+        <h2 class="ds-section__title" id="plan-b-title" data-reveal>Wdrożenie planu B</h2>
+        <p class="ds-section__lede" data-reveal>Siedem kroków, zero logowań. Wszystkie przeszły testy za pierwszym razem.</p>
+        <Timeline>
+          <LogEntry time="Krok 1" tone="ok" status="Rekonesans" title="Spacer kontrolny." image={walk} alt="Selfie mężczyzny w czarnej czapce na chodniku przy szerokiej ulicy, za nim znak z pasami ruchu w każdą stronę i drzewa pod niebieskim niebem" shape="tall" focus="50% 60%">
+            <p>Niebo bez chmury. Znak pokazuje, że można jechać w każdą stronę. Żadna nie prowadziła do biura.</p>
+          </LogEntry>
+          <LogEntry time="Krok 2" tone="ok" status="Zasilanie" title="Słońce zalogowane." image={sun} alt="Niskie listopadowe słońce nad parkingiem przy rzędzie garaży, na pierwszym planie czerwone auto" flip>
+            <p>Bez hasła, bez Microsoft Entra, bez zgłoszenia. Wstało i działa.</p>
+          </LogEntry>
+          <LogEntry time="Krok 3" tone="ok" status="Zaopatrzenie" title="Spiżarnia. Cenimy jakość." image={butcher} alt="Sklep mięsny Spiżarnia w bordowym pawilonie pod blokiem, obok paczkomat">
+            <p>Mięsny pod blokiem. Tu nikt nie pytał o uwierzytelnianie online, wystarczyło powiedzieć, ile.</p>
+          </LogEntry>
+          <LogEntry time="Krok 4" tone="ok" status="Kopia zapasowa" title="Kopia zapasowa lodówki." image={haul} alt="Na blacie kuchennym kabanosy, mięso mielone i inne zakupy z mięsnego w foliowych torebkach" flip>
+            <p>Kabanosy, mielone i reszta zapasów. Dane bezpieczne, w razie czego wystarczą na długie oczekiwanie.</p>
+          </LogEntry>
+          <LogEntry time="Krok 5" tone="ok" status="Środowisko testowe" title="Los Santos nie pyta o hasło." image={game} alt="Ekran startowy gry Grand Theft Auto V na monitorze">
+            <p>Środowisko testowe podniesione. Logowanie przez pada przeszło bez problemu.</p>
+          </LogEntry>
+          <LogEntry time="Krok 6" tone="ok" status="Wersja rozszerzona" title="229 minut Drużyny Pierścienia." image={film} alt="Nogi w szarych skarpetach wyciągnięte na kanapie, przed nimi telewizor z wersją rozszerzoną Władcy Pierścieni" shape="tall" focus="50% 55%" flip>
+            <p>Nogi w górze, wersja rozszerzona. Oni też długo czekali na swoje i też się udało.</p>
+          </LogEntry>
+          <LogEntry time="Krok 7" tone="ok" status="Dyżur" title="Dyżur we dwóch." image={nap} alt="Mężczyzna z brodą drzemie na kocu obok niemowlęcia ze smoczkiem, nad nimi karuzela z zabawkami">
+            <p>Jeden admin śpi, drugi pilnuje, żeby pierwszy spał. Monitoring działa bez przerwy.</p>
+          </LogEntry>
+        </Timeline>
+        <h2 class="ds-section__title ds-metrics-title" data-reveal>Incydent w liczbach</h2>
+        <MetricGrid metrics={metrics} />
+      </div>
+    </section>
+
+    <PostMortem
+      title="Post mortem"
+      items={postMortem}
+      closing="Kolejna aktualizacja, gdy Mac wpuści. Do tego czasu plan B pracuje na pełnych obrotach."
+    />
+  </main>
+  <script src="../scripts/incident.js"></script>
+</Sample>

@@ -1,0 +1,6 @@
+---
+// Status tag: a small stamped label with a dot. Tone sets the status colour: down (red), waiting (amber), ok (green).
+interface Props { tone: 'down' | 'waiting' | 'ok'; text: string; pulse?: boolean }
+const { tone, text, pulse = false } = Astro.props;
+---
+<span class={`ds-status-tag ds-status-tag--${tone}${pulse ? ' ds-status-tag--pulse' : ''}`} data-stamp><span class="ds-status-tag__dot" aria-hidden="true"></span>{text}</span>

@@ -1,0 +1,164 @@
+/* Incident hero: paper header, huge condensed title with the green second line, dark status board on the right. */
+.ds-incident-hero {
+  border-bottom: var(--space-4) solid var(--palette-neutral-900);
+}
+
+.ds-incident-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: var(--space-48);
+  align-items: center;
+}
+
+.ds-incident-hero__meta {
+  margin: 0 0 var(--space-16);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body);
+  color: var(--palette-neutral-600);
+}
+
+.ds-incident-hero__title {
+  margin: 0 0 var(--space-24);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: calc(var(--font-size-4xl) * 2);
+  line-height: 0.95;
+}
+
+.ds-incident-hero__title span {
+  display: block;
+}
+
+.ds-incident-hero__ok {
+  color: var(--palette-primary-600);
+}
+
+.ds-incident-hero__lede {
+  max-width: calc(var(--space-64) * 9);
+  margin: 0 0 var(--space-28);
+  font-size: var(--font-size-xl);
+  line-height: 1.45;
+}
+
+.ds-incident-hero__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-44);
+  padding-inline: var(--space-20);
+  background: var(--palette-neutral-900);
+  color: var(--palette-neutral-0);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body);
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.ds-incident-hero__link:hover {
+  background: var(--palette-primary-600);
+  transform: translateY(calc(var(--space-2) * -1));
+}
+
+.ds-status-board {
+  padding: var(--space-28);
+  background: var(--palette-secondary-950);
+  color: var(--palette-secondary-50);
+  box-shadow: var(--space-12) var(--space-12) 0 var(--palette-primary-600);
+}
+
+.ds-status-board__head {
+  margin: 0 0 var(--space-16);
+  padding-bottom: var(--space-12);
+  border-bottom: var(--space-1) solid var(--palette-secondary-700);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body);
+  color: var(--palette-secondary-100);
+}
+
+.ds-status-board__rows {
+  display: grid;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-status-board__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-6) var(--space-16);
+  align-items: center;
+  padding-bottom: var(--space-16);
+  border-bottom: var(--space-1) solid var(--palette-secondary-800);
+}
+
+.ds-status-board__name {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+}
+
+.ds-status-board__note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--palette-secondary-100);
+}
+
+.ds-status-board__timer {
+  font-family: var(--font-mono);
+  color: var(--palette-accent-400);
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-status-board__try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12) var(--space-16);
+  margin-top: var(--space-20);
+}
+
+.ds-status-board__button {
+  min-height: var(--size-44);
+  padding-inline: var(--space-20);
+  border: var(--space-2) solid var(--palette-secondary-50);
+  background: transparent;
+  color: var(--palette-secondary-50);
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ds-status-board__button:hover {
+  background: var(--palette-secondary-50);
+  color: var(--palette-secondary-950);
+}
+
+.ds-status-board__answer {
+  flex: 1 1 calc(var(--space-64) * 3);
+  margin: 0;
+  font-size: var(--font-size-body);
+  color: var(--palette-secondary-100);
+}
+
+.ds-status-board__answer[data-failed] {
+  color: var(--palette-danger-400);
+}
+
+@media (max-width: 900px) {
+  .ds-incident-hero__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-40);
+  }
+
+  .ds-incident-hero__title {
+    font-size: calc(var(--font-size-4xl) * 1.7);
+  }
+
+  .ds-status-board {
+    padding: var(--space-20);
+    box-shadow: var(--space-8) var(--space-8) 0 var(--palette-primary-600);
+  }
+}

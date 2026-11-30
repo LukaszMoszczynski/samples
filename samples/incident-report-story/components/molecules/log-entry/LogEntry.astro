@@ -1,0 +1,31 @@
+---
+// Log entry: one line of the incident timeline. Time on the rail, a status tag, a title, the story text (slot) and
+// an optional photo. Shape "tall" (portrait) or "wide" (landscape) sets the photo's crop; flip puts the photo first.
+import type { ImageMetadata } from 'astro';
+import StatusTag from '../../atoms/status-tag/StatusTag.astro';
+interface Props {
+  time: string;
+  tone: 'down' | 'waiting' | 'ok';
+  status: string;
+  title: string;
+  image?: ImageMetadata;
+  alt?: string;
+  shape?: 'tall' | 'wide';
+  focus?: string;
+  flip?: boolean;
+}
+const { time, tone, status, title, image, alt = '', shape = 'wide', focus, flip = false } = Astro.props;
+---
+<article class={`ds-log-entry ds-log-entry--${tone}${flip ? ' ds-log-entry--flip' : ''}${image ? '' : ' ds-log-entry--text'}`}>
+  <p class="ds-log-entry__time" data-reveal>{time}</p>
+  <div class="ds-log-entry__body" data-reveal>
+    <StatusTag tone={tone} text={status} />
+    <h3 class="ds-log-entry__title">{title}</h3>
+    <div class="ds-log-entry__text"><slot /></div>
+  </div>
+  {image && (
+    <figure class={`ds-log-entry__photo ds-log-entry__photo--${shape}`} data-reveal data-photo>
+      <img src={image.src} width={image.width} height={image.height} alt={alt} loading="lazy" decoding="async" style={focus ? `object-position: ${focus}` : undefined} />
+    </figure>
+  )}
+</article>

@@ -1,0 +1,19 @@
+{
+  "slug": "incident-report-story",
+  "stack": "astro",
+  "lang": "pl",
+  "title": "Plan B – poniedziałkowy raport z incydentu (przykładowa strona)",
+  "pages": [
+    "index"
+  ],
+  "summary": "Poniedziałek opowiedziany jak raport z awarii: logowanie nie działa, zgłoszenie czeka, a plan B (spacer, mięsny, gra, film i drzemka) działa stabilnie.",
+  "direction": "Raport z incydentu",
+  "tags": [
+    "Astro",
+    "GSAP",
+    "Status na żywo",
+    "Historia ze zdjęć"
+  ],
+  "date": "2026-11-30",
+  "unlisted": true
+}

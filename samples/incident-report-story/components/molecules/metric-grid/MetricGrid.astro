@@ -1,0 +1,14 @@
+---
+// Metric grid: the incident in numbers. Each value can count up (data-count) when it scrolls in.
+interface Metric { value: string; label: string; count?: number; tone?: 'down' | 'waiting' | 'ok' }
+interface Props { metrics: Metric[] }
+const { metrics } = Astro.props;
+---
+<dl class="ds-metric-grid" data-reveal>
+  {metrics.map((metric) => (
+    <div class={`ds-metric-grid__item${metric.tone ? ` ds-metric-grid__item--${metric.tone}` : ''}`}>
+      <dt class="ds-metric-grid__label">{metric.label}</dt>
+      <dd class="ds-metric-grid__value" data-count={metric.count}>{metric.value}</dd>
+    </div>
+  ))}
+</dl>

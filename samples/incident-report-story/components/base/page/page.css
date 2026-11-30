@@ -1,0 +1,79 @@
+/* Page base: smooth anchor scrolling (off for reduced motion), the content container, the section rhythm, the paper
+   ground of the report and the motion start states. */
+html {
+  scroll-padding-top: var(--space-16);
+  background: var(--palette-neutral-50);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: var(--palette-neutral-50);
+  color: var(--palette-neutral-900);
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+}
+
+.ds-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--layout-container) + var(--space-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+.ds-section {
+  padding-block: var(--space-section-y);
+}
+
+.ds-section--dark {
+  background: var(--palette-secondary-950);
+  color: var(--palette-secondary-50);
+}
+
+.ds-section__title {
+  margin: 0 0 var(--space-12);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: calc(var(--font-size-4xl) * 1.15);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.ds-section__lede {
+  max-width: calc(var(--space-64) * 10);
+  margin: 0 0 var(--space-40);
+  color: var(--palette-neutral-600);
+}
+
+.ds-section--dark .ds-section__lede {
+  color: var(--palette-secondary-100);
+}
+
+:focus-visible {
+  outline: var(--space-3) solid var(--palette-accent-400);
+  outline-offset: var(--space-3);
+}
+
+/* Entrance targets start hidden from the first paint while the script is coming (html[data-motion], set in the head
+   only without reduced motion; removed after 4 s if the script never says ready). */
+[data-motion] [data-hero-item],
+[data-motion] [data-reveal] {
+  opacity: 0;
+}
+
+/* Anything marked hidden stays hidden, whatever display a component sets. */
+[hidden] {
+  display: none !important;
+}
+
+/* The metrics heading after the plan B timeline. */
+.ds-metrics-title {
+  margin-top: var(--space-64);
+  margin-bottom: var(--space-28);
+}

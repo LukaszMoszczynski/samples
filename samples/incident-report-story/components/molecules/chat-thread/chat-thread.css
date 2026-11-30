@@ -1,0 +1,64 @@
+/* Chat thread: dark chat window, round initial avatars, name and time over each message, a typing indicator. */
+.ds-chat-thread {
+  display: grid;
+  gap: var(--space-20);
+  margin: var(--space-20) 0 0;
+  padding: var(--space-24);
+  list-style: none;
+  background: var(--palette-secondary-900);
+  color: var(--palette-secondary-50);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  box-shadow: var(--space-8) var(--space-8) 0 var(--palette-accent-400);
+}
+
+.ds-chat-thread__message {
+  display: grid;
+  grid-template-columns: var(--size-44) minmax(0, 1fr);
+  gap: var(--space-14);
+  align-items: start;
+}
+
+.ds-chat-thread__avatar {
+  display: grid;
+  place-items: center;
+  width: var(--size-44);
+  height: var(--size-44);
+  border-radius: var(--radius-full);
+  background: var(--palette-secondary-700);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-xl);
+}
+
+.ds-chat-thread__message:last-of-type .ds-chat-thread__avatar {
+  background: var(--palette-primary-600);
+}
+
+.ds-chat-thread__meta {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-body);
+}
+
+.ds-chat-thread__meta time {
+  margin-left: var(--space-8);
+  font-family: var(--font-mono);
+  color: var(--palette-secondary-100);
+}
+
+.ds-chat-thread__text {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.ds-chat-thread__typing {
+  display: flex;
+  gap: var(--space-6);
+  padding-left: calc(var(--size-44) + var(--space-14));
+}
+
+.ds-chat-thread__typing span {
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--palette-secondary-100);
+}

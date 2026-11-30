@@ -1,0 +1,19 @@
+---
+// Chat thread: the report, as it happened in the team chat. Initials stand in for avatars. incident.js shows the
+// messages one by one with a typing indicator.
+interface Message { name: string; time: string; text: string }
+interface Props { messages: Message[] }
+const { messages } = Astro.props;
+---
+<ol class="ds-chat-thread" aria-label="Rozmowa na czacie">
+  {messages.map((message) => (
+    <li class="ds-chat-thread__message" data-chat>
+      <span class="ds-chat-thread__avatar" aria-hidden="true">{message.name.charAt(0)}</span>
+      <div class="ds-chat-thread__bubble">
+        <p class="ds-chat-thread__meta"><b>{message.name}</b> <time>{message.time}</time></p>
+        <p class="ds-chat-thread__text">{message.text}</p>
+      </div>
+    </li>
+  ))}
+  <li class="ds-chat-thread__typing" data-chat-typing aria-hidden="true" hidden><span></span><span></span><span></span></li>
+</ol>
