@@ -31,5 +31,5 @@ ink) and the fonts (Bangers, Comic Neue).
 
 ## Content
 Photos are the owner's own. Number plates are blurred. The two private Discord chats are retyped from screenshots: the owner
-appears as Volf (not his display name there) and the helpdesk person is shortened to an initial. No samples menu on
+appears under the nicks shown in each screenshot (his wish) and the helpdesk person is shortened to an initial. No samples menu on
 this page (owner's wish).
