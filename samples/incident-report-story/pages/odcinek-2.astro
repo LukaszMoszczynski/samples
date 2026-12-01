@@ -64,7 +64,7 @@ const postMortem = [
   { term: 'Patrol', text: 'Ogród, aleja, park. Pomocnik przespał całą trasę, co w jego wieku jest pełnym profesjonalizmem.' },
   { term: 'Wezwanie', text: '10:49 na prywatnym Discordzie: kiedy akcja z B.? 11:13: za 15 minut, wracam z młodym.' },
   { term: 'Tytuł', text: 'Local Legend na odcinku Taczaka wraca do właściciela. 8 prób w 90 dni.' },
-  { term: 'Prowiant', text: 'Zapasy z wczorajszej tajnej bazy wciąż w akcji. Kurczak w przyprawach czeka na swoją kolej.' },
+  { term: 'Prowiant', text: 'Wczorajsze zdobycze z tajnej bazy pomagają przetrwać. Kurczak w przyprawach czeka na swoją kolej.' },
   { term: 'Misja niewykonana', text: 'Dwie wieże, wersja rozszerzona, 236 minut. Aktualizacja trwała krócej niż film, więc film poczekał.' },
   { term: 'Morał', text: 'Hasło da się odzyskać. Tytuł też. Czasu na wersję rozszerzoną już nie.' },
 ];
@@ -90,7 +90,7 @@ const tags = [
     <section class="ds-section" id="przebieg" aria-labelledby="przebieg-title">
       <div class="ds-container">
         <h2 class="ds-section__title" id="przebieg-title" data-reveal>Przebieg odcinka</h2>
-        <p class="ds-section__lede" data-reveal>Od ziewnięcia do gotowości o 13:14. Godziny z telefonu, z prywatnego Discorda i z maila o tytule.</p>
+        <p class="ds-section__lede" data-reveal>Drugi dzień walki: pobudka, patrol z pomocnikiem, wezwanie z kwatery i ostatnie sztuczki złoczyńcy. Godzina po godzinie, aż do 13:14.</p>
         <Timeline>
           <LogEntry time="Pobudka" tone="waiting" status="Ziew!" title="Bohater wstaje na służbę." image={yawn} alt="Mężczyzna z brodą ziewa szeroko, leżąc na poduszce we wzór z liśćmi, z ręką wyciągniętą do zdjęcia">
             <p>Nawet superbohater zaczyna dzień od ziewnięcia. Wczoraj siedem mocy, dziś trzeba je najpierw zebrać z poduszki.</p>
@@ -119,7 +119,7 @@ const tags = [
             <p>Wspólna akcja z B. z helpdesku i o 11:40 hasło wreszcie przechodzi. Złoczyńca na deskach, ale jeszcze nie znokautowany.</p>
           </LogEntry>
           <LogEntry time="Przerwa" tone="ok" status="Prowiant" title="Kabanos w zębach jak cygaro." image={kitchen} alt="Mężczyzna z brodą w słuchawkach trzyma w ustach kabanosa i patrzy groźnie, obok miska z przyprawami i kurczak w naczyniu do pieczenia">
-            <p>Zapasy z wczorajszej tajnej bazy wciąż działają. Mina twarda, kurczak w przyprawach. Tak wygląda przerwa obiadowa bohatera.</p>
+            <p>Wczorajsze zdobycze z tajnej bazy pomagają przetrwać. Kabanos w zębach, mina twarda, kurczak w przyprawach czeka na swoją kolej. Tak bohater nabiera sił przed ostatnią rundą.</p>
           </LogEntry>
           <LogEntry time="12:40" tone="waiting" status="Aktualizacja!" title="Ostatni cios złoczyńcy." flip>
             <p>Automatyczna aktualizacja. Pasek postępu, restart, czekanie. Ekran Logowania miał jeszcze jedną sztuczkę w rękawie.</p>
@@ -150,7 +150,7 @@ const tags = [
       title="Raport z misji"
       items={postMortem}
       tags={tags}
-      closing="Dwie wieże czekają. Ciąg dalszy nastąpi…"
+      closing="Kapitan Plan B jeszcze powróci!"
       link={{ href: '../', text: '← Odcinek 1: Nie wpuszcza!' }}
     />
   </main>
