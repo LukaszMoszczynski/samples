@@ -3,7 +3,13 @@
 // headquarters status board with three live rows and a running wait timer.
 import StatusTag from '../../atoms/status-tag/StatusTag.astro';
 import ComicBurst from '../../atoms/comic-burst/ComicBurst.astro';
-interface Row { name: string; tone: 'down' | 'waiting' | 'ok'; status: string; note: string; timer?: string }
+// A row's timer counts live from `timer`; with `timerEnd` (and `timerEndLabel`) the wait is over and shows its total.
+interface Row { name: string; tone: 'down' | 'waiting' | 'ok'; status: string; note: string; timer?: string; timerEnd?: string; timerEndLabel?: string }
+const waited = (start: string, end: string) => {
+  const minutes = Math.round((Date.parse(end) - Date.parse(start)) / 60000);
+  const days = Math.floor(minutes / 1440);
+  return `${days ? `${days} d ` : ''}${Math.floor((minutes % 1440) / 60)} h ${String(minutes % 60).padStart(2, '0')} min`;
+};
 interface Props { meta: string; title: string; titleOk: string; lede: string; boardTitle: string; rows: Row[]; burst?: string }
 const { meta, title, titleOk, lede, boardTitle, rows, burst = 'BZZT!' } = Astro.props;
 ---
@@ -25,7 +31,8 @@ const { meta, title, titleOk, lede, boardTitle, rows, burst = 'BZZT!' } = Astro.
             <StatusTag tone={row.tone} text={row.status} pulse />
             <p class="ds-status-board__note">
               {row.note}
-              {row.timer && <> <span class="ds-status-board__timer" data-wait-since={row.timer}>od {row.timer.slice(11, 16)}</span></>}
+              {row.timer && !row.timerEnd && <> <span class="ds-status-board__timer" data-wait-since={row.timer}>od {row.timer.slice(11, 16)}</span></>}
+              {row.timer && row.timerEnd && <> <span class="ds-status-board__timer">Czekałem od {row.timer.slice(11, 16)} do {row.timerEndLabel ?? row.timerEnd.slice(11, 16)}: {waited(row.timer, row.timerEnd)}.</span></>}
             </p>
           </li>
         ))}
