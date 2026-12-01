@@ -1,0 +1,15 @@
+---
+// Award card: a title won back, drawn as a comic medal panel (retyped from the app's e-mail, no app branding):
+// the title, where it was won, and the score as one big number.
+interface Props { title: string; place: string; score: string; scoreLabel: string; note?: string }
+const { title, place, score, scoreLabel, note } = Astro.props;
+---
+<div class="ds-award-card">
+  <span class="ds-award-card__medal" aria-hidden="true">★</span>
+  <div class="ds-award-card__text">
+    <p class="ds-award-card__title">{title}</p>
+    <p class="ds-award-card__place">{place}</p>
+    {note && <p class="ds-award-card__note">{note}</p>}
+  </div>
+  <p class="ds-award-card__score"><b>{score}</b> {scoreLabel}</p>
+</div>

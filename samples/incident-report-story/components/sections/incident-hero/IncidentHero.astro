@@ -4,15 +4,15 @@
 import StatusTag from '../../atoms/status-tag/StatusTag.astro';
 import ComicBurst from '../../atoms/comic-burst/ComicBurst.astro';
 interface Row { name: string; tone: 'down' | 'waiting' | 'ok'; status: string; note: string; timer?: string }
-interface Props { meta: string; title: string; titleOk: string; lede: string; boardTitle: string; rows: Row[] }
-const { meta, title, titleOk, lede, boardTitle, rows } = Astro.props;
+interface Props { meta: string; title: string; titleOk: string; lede: string; boardTitle: string; rows: Row[]; burst?: string }
+const { meta, title, titleOk, lede, boardTitle, rows, burst = 'BZZT!' } = Astro.props;
 ---
 <header class="ds-incident-hero ds-section">
   <div class="ds-container ds-incident-hero__grid">
     <div class="ds-incident-hero__text">
       <p class="ds-incident-hero__meta" data-hero-item>{meta}</p>
       <h1 class="ds-incident-hero__title"><span data-hero-item>{title}</span> <span class="ds-incident-hero__ok" data-hero-item>{titleOk}</span></h1>
-      <ComicBurst text="BZZT!" tone="red" className="ds-incident-hero__burst" />
+      <ComicBurst text={burst} tone="red" className="ds-incident-hero__burst" />
       <p class="ds-incident-hero__lede" data-hero-item>{lede}</p>
       <a class="ds-incident-hero__link" href="#przebieg" data-hero-item>Czytaj odcinek</a>
     </div>

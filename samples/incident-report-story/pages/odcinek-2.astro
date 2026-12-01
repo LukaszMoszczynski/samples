@@ -1,0 +1,151 @@
+---
+// Kapitan Plan B, episode 2: the next day. A morning patrol with the sidekick, the call from headquarters, the return
+// to work, a title won back and one mission left undone. Same components as episode 1; photos are the owner's own
+// (the sample is unlisted), number plates blurred, the chat retyped with the helpdesk person shortened to an initial.
+import Sample from '../layouts/Sample.astro';
+import sample from '../sample.json';
+
+import '../components/base/page/page.css';
+import '../components/atoms/status-tag/status-tag.css';
+import '../components/atoms/comic-burst/comic-burst.css';
+import '../components/sections/incident-hero/incident-hero.css';
+import '../components/organisms/timeline/timeline.css';
+import '../components/molecules/log-entry/log-entry.css';
+import '../components/molecules/chat-thread/chat-thread.css';
+import '../components/molecules/award-card/award-card.css';
+import '../components/molecules/metric-grid/metric-grid.css';
+import '../components/sections/post-mortem/post-mortem.css';
+
+import IncidentHero from '../components/sections/incident-hero/IncidentHero.astro';
+import Timeline from '../components/organisms/timeline/Timeline.astro';
+import LogEntry from '../components/molecules/log-entry/LogEntry.astro';
+import ChatThread from '../components/molecules/chat-thread/ChatThread.astro';
+import AwardCard from '../components/molecules/award-card/AwardCard.astro';
+import MetricGrid from '../components/molecules/metric-grid/MetricGrid.astro';
+import PostMortem from '../components/sections/post-mortem/PostMortem.astro';
+import ComicBurst from '../components/atoms/comic-burst/ComicBurst.astro';
+
+import garden from '../assets/photos/11-garden.jpg';
+import helper from '../assets/photos/12-helper.jpg';
+import shadow from '../assets/photos/13-shadow.jpg';
+import park from '../assets/photos/14-park.jpg';
+import kitchen from '../assets/photos/15-kitchen.jpg';
+import yawn from '../assets/photos/16-yawn.jpg';
+import towers from '../assets/photos/17-towers.jpg';
+import desk from '../assets/photos/18-desk.jpg';
+
+const title = 'Kapitan Plan B, odcinek 2 – Legenda wraca (przykładowa strona)';
+const description = 'Odcinek 2: patrol z pomocnikiem, wezwanie z kwatery o 10:49, powrót do pracy i odzyskany tytuł Local Legend. Tylko Dwie wieże muszą poczekać.';
+
+const rows = [
+  { name: 'Złoczyńca: Ekran Logowania', tone: 'ok' as const, status: 'Pokonany', note: 'Wspólna akcja z B. z helpdesku. Kapitan wraca do pracy.' },
+  { name: 'Tytuł: Local Legend', tone: 'ok' as const, status: 'Odzyskany', note: 'Odcinek Taczaka. 8 prób w 90 dni, najwięcej ze wszystkich.' },
+  { name: 'Dwie wieże', tone: 'waiting' as const, status: 'Czekają', note: '236 minut, wersja rozszerzona. Nie dziś.' },
+];
+
+const call = [
+  { name: 'Łukasz', time: '10:49', text: 'Hej, o której będziesz miał czas podziałać z B.?' },
+  { name: 'Volf', hero: true, time: '11:13', text: 'Hej, za 15 minut' },
+  { name: 'Volf', hero: true, time: '11:13', text: 'Wracam z młodym' },
+];
+
+const metrics = [
+  { value: '1', label: 'złoczyńca pokonany', count: 1, tone: 'ok' as const },
+  { value: '15', label: 'minut od odpowiedzi do powrotu', count: 15, tone: 'ok' as const },
+  { value: '8', label: 'prób na odcinku Taczaka w 90 dni', count: 8, tone: 'ok' as const },
+  { value: '1', label: 'tytuł Local Legend odzyskany', count: 1, tone: 'ok' as const },
+  { value: '0', label: 'minut Dwóch wież obejrzanych', count: 0, tone: 'down' as const },
+  { value: '236', label: 'minut czeka na lepsze czasy', count: 236, tone: 'waiting' as const },
+];
+
+const postMortem = [
+  { term: 'Złoczyńca', text: 'Ekran Logowania pokonany we wtorek, we wspólnej akcji z B. z helpdesku.' },
+  { term: 'Patrol', text: 'Ogród, aleja, park. Pomocnik przespał całą trasę, co w jego wieku jest pełnym profesjonalizmem.' },
+  { term: 'Wezwanie', text: '10:49 na prywatnym Discordzie: kiedy akcja z B.? 11:13: za 15 minut, wracam z młodym.' },
+  { term: 'Tytuł', text: 'Local Legend na odcinku Taczaka wraca do właściciela. 8 prób w 90 dni.' },
+  { term: 'Prowiant', text: 'Zapasy z wczorajszej tajnej bazy wciąż w akcji. Kurczak w przyprawach czeka na swoją kolej.' },
+  { term: 'Misja niewykonana', text: 'Dwie wieże, wersja rozszerzona, 236 minut. Bohater wrócił do pracy, film poczekał.' },
+  { term: 'Morał', text: 'Hasło da się odzyskać. Tytuł też. Czasu na wersję rozszerzoną już nie.' },
+];
+
+const tags = [
+  { tone: 'ok' as const, text: 'Złoczyńca: pokonany' },
+  { tone: 'ok' as const, text: 'Kapitan: w pracy', pulse: true },
+  { tone: 'waiting' as const, text: 'Dwie wieże: czekają', pulse: true },
+];
+---
+<Sample lang={sample.lang} title={title} description={description} fonts="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@400;700&display=swap">
+  <IncidentHero
+    meta="Odcinek 2 · wtorek 1.12.2026"
+    title="Legenda wraca!"
+    titleOk="Kapitan Plan B wraca do kwatery!"
+    lede="Dzień drugi. Patrol z pomocnikiem, wezwanie z kwatery o 10:49 i powrót do pracy. Po drodze tytuł, który już raz był nasz. Jedna misja zostaje jednak niewykonana."
+    boardTitle="Raport z kwatery głównej"
+    rows={rows}
+    burst="ZAP!"
+  />
+
+  <main>
+    <section class="ds-section" id="przebieg" aria-labelledby="przebieg-title">
+      <div class="ds-container">
+        <h2 class="ds-section__title" id="przebieg-title" data-reveal>Przebieg odcinka</h2>
+        <p class="ds-section__lede" data-reveal>Od ziewnięcia do pokusy o 12:52. Godziny z telefonu, z prywatnego Discorda i z maila o tytule.</p>
+        <Timeline>
+          <LogEntry time="Pobudka" tone="waiting" status="Ziew!" title="Bohater wstaje na służbę." image={yawn} alt="Mężczyzna z brodą ziewa szeroko, leżąc na poduszce we wzór z liśćmi, z ręką wyciągniętą do zdjęcia">
+            <p>Nawet superbohater zaczyna dzień od ziewnięcia. Wczoraj siedem mocy, dziś trzeba je najpierw zebrać z poduszki.</p>
+          </LogEntry>
+          <LogEntry time="Patrol 1" tone="ok" status="Wymarsz" title="Na patrol z pomocnikiem." image={garden} alt="Selfie mężczyzny w czarnej czapce i kurtce w słońcu na zielonym terenie, obok budka wózka dziecięcego" flip>
+            <p>Czapka, kurtka, wózek. Słońce prosto w obiektyw, bo bohaterowie zawsze stoją pod światło.</p>
+          </LogEntry>
+          <LogEntry time="Patrol 2" tone="ok" status="Pomocnik" title="Pomocnik śpi na służbie." image={helper} alt="Niemowlę w kremowej czapce z pomponem śpi w wózku, otulone futrzanym kombinezonem" shape="tall" focus="50% 45%">
+            <p>Najlepszy w drużynie znowu w akcji. Oczy zamknięte, czujność pełna. Tak się pilnuje miasta.</p>
+          </LogEntry>
+          <LogEntry time="Patrol 3" tone="ok" status="Zwiad" title="Cień bohatera." image={shadow} alt="Chodnik z kostki wzdłuż szerokiej ulicy, na pierwszym planie budka wózka, na żywopłocie cień idącego człowieka" flip>
+            <p>Szeroka aleja, niebo bez chmury. Na żywopłocie cień bohatera z wózkiem. Złoczyńcy już wiedzą, że się zbliża.</p>
+          </LogEntry>
+          <LogEntry time="Patrol 4" tone="ok" status="Teren" title="Park pod kontrolą." image={park} alt="Piaszczysta alejka w parku z długimi cieniami drzew, z prawej drewniana wiata, przed nami budka wózka">
+            <p>Długie cienie, niskie słońce, pusty plac zabaw. Teren sprawdzony, można wracać.</p>
+          </LogEntry>
+          <LogEntry time="10:49" tone="waiting" status="Wezwanie!" title="Kwatera wzywa." flip>
+            <p>Z kwatery przychodzi pytanie, kiedy Kapitan może podziałać z B. z helpdesku. Bohater jest akurat na patrolu, więc odpowiada w marszu.</p>
+            <ChatThread messages={call} place="Prywatny Discord · 1 grudnia 2026" />
+          </LogEntry>
+          <LogEntry time="Kwadrans później" tone="ok" status="Powrót!" title="Kapitan wraca do kwatery." image={desk} alt="Mężczyzna z brodą w słuchawkach siedzi na fotelu przy biurku i patrzy w górę" shape="tall" focus="50% 35%">
+            <p>Pomocnik odstawiony, słuchawki na uszach, fotel znowu zajęty. Wspólna akcja z B. z helpdesku i Ekran Logowania w końcu odpuszcza. Kapitan jest z powrotem w pracy.</p>
+          </LogEntry>
+          <LogEntry time="11:34" tone="ok" status="Legenda!" title="Tytuł wraca do właściciela." flip>
+            <p>Mail ze Stravy: Kapitan znowu jest Local Legend w mieście. Osiem prób w 90 dni, więcej niż ktokolwiek. Wózek liczy się jak peleryna.</p>
+            <AwardCard title="Local Legend" place="Odcinek Taczaka" note="Najwięcej prób na tym odcinku w ciągu ostatnich 90 dni." score="8" scoreLabel="prób w 90 dni" />
+          </LogEntry>
+          <LogEntry time="Przerwa" tone="ok" status="Prowiant" title="Kabanos w zębach jak cygaro." image={kitchen} alt="Mężczyzna z brodą w słuchawkach trzyma w ustach kabanosa i patrzy groźnie, obok miska z przyprawami i kurczak w naczyniu do pieczenia">
+            <p>Zapasy z wczorajszej tajnej bazy wciąż działają. Mina twarda, kurczak w przyprawach. Tak wygląda przerwa obiadowa bohatera.</p>
+          </LogEntry>
+          <LogEntry time="12:52" tone="down" status="Pokusa!" title="Dwie wieże muszą poczekać." image={towers} alt="Mężczyzna z brodą patrzy z boku na telewizor ze stroną filmu Władca Pierścieni: Dwie wieże w wersji rozszerzonej, budzik pokazuje 12:52" shape="tall" focus="50% 60%" flip>
+            <p>Dwie wieże, wersja rozszerzona, 236 minut. Pilot w zasięgu ręki. Ale Kapitan jest już w pracy, a 236 minut to dłużej niż każda przerwa.</p>
+            <p>Pokusa odparta. Na razie.</p>
+          </LogEntry>
+        </Timeline>
+      </div>
+    </section>
+
+    <section class="ds-section ds-section--dark ds-powers" id="bilans" aria-labelledby="bilans-title">
+      <div class="ds-container">
+        <div class="ds-powers__head">
+          <h2 class="ds-section__title" id="bilans-title" data-reveal>Bilans odcinka</h2>
+          <ComicBurst text="POW!" tone="yellow" className="ds-powers__burst" />
+        </div>
+        <p class="ds-section__lede" data-reveal>Jeden złoczyńca mniej, jeden tytuł więcej. I jeden film, który dalej czeka.</p>
+        <MetricGrid metrics={metrics} />
+      </div>
+    </section>
+
+    <PostMortem
+      title="Raport z misji"
+      items={postMortem}
+      tags={tags}
+      closing="Dwie wieże czekają. Ciąg dalszy nastąpi…"
+      link={{ href: '../', text: '← Odcinek 1: Nie wpuszcza!' }}
+    />
+  </main>
+  <script src="../scripts/incident.js"></script>
+</Sample>

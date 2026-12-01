@@ -1,0 +1,81 @@
+/* Award card: a yellow comic panel with a round blue medal, the title in Bangers and the score as a big number. */
+.ds-award-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-16) var(--space-20);
+  align-items: center;
+  margin-top: var(--space-20);
+  padding: var(--space-20);
+  background: var(--palette-accent-400);
+  color: var(--palette-neutral-900);
+  border: var(--space-6) solid var(--palette-neutral-900);
+  box-shadow: var(--space-10) var(--space-10) 0 var(--palette-neutral-900);
+  transform: rotate(-1deg);
+}
+
+.ds-award-card__medal {
+  display: grid;
+  place-items: center;
+  width: calc(var(--size-52) * 1.5);
+  height: calc(var(--size-52) * 1.5);
+  border: var(--space-6) solid var(--palette-neutral-900);
+  border-radius: var(--radius-full);
+  background: var(--palette-primary-600);
+  color: var(--palette-accent-400);
+  font-size: var(--font-size-3xl);
+}
+
+.ds-award-card__text p {
+  margin: 0;
+}
+
+.ds-award-card__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  line-height: 1;
+}
+
+.ds-award-card__place {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.ds-award-card__note {
+  font-size: var(--font-size-body);
+}
+
+.ds-award-card__score {
+  margin: 0;
+  max-width: calc(var(--size-160) * 0.8);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ds-award-card__score b {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-regular);
+  font-size: calc(var(--font-size-4xl) * 1.6);
+  line-height: 1;
+  color: var(--palette-danger-700);
+  -webkit-text-stroke: var(--space-2) var(--palette-neutral-900);
+  paint-order: stroke fill;
+}
+
+@media (max-width: 560px) {
+  .ds-award-card {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .ds-award-card__score {
+    grid-column: 1 / -1;
+    max-width: none;
+    text-align: left;
+  }
+
+  .ds-award-card__score b {
+    display: inline;
+    margin-right: var(--space-8);
+  }
+}

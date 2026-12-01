@@ -1,9 +1,17 @@
 ---
-// Mission report: the formal part of the story as a ruled two-column list, closed with a status stamp line.
+// Mission report: the formal part of the story as a ruled two-column list, closed with status captions, a "to be
+// continued" line and an optional link to another episode.
 import StatusTag from '../../atoms/status-tag/StatusTag.astro';
 interface Item { term: string; text: string }
-interface Props { title: string; items: Item[]; closing: string }
-const { title, items, closing } = Astro.props;
+interface Tag { tone: 'down' | 'waiting' | 'ok'; text: string; pulse?: boolean }
+interface Link { href: string; text: string }
+interface Props { title: string; items: Item[]; closing: string; tags?: Tag[]; link?: Link }
+const defaultTags: Tag[] = [
+  { tone: 'down', text: 'Złoczyńca: na wolności' },
+  { tone: 'waiting', text: 'Pomoc: w drodze', pulse: true },
+  { tone: 'ok', text: 'Plan B: w akcji', pulse: true },
+];
+const { title, items, closing, tags = defaultTags, link } = Astro.props;
 ---
 <section class="ds-post-mortem ds-section" aria-labelledby="post-mortem-title">
   <div class="ds-container">
@@ -18,11 +26,10 @@ const { title, items, closing } = Astro.props;
     </dl>
     <div class="ds-post-mortem__close" data-reveal>
       <div class="ds-post-mortem__tags">
-        <StatusTag tone="down" text="Złoczyńca: na wolności" />
-        <StatusTag tone="waiting" text="Pomoc: w drodze" pulse />
-        <StatusTag tone="ok" text="Plan B: w akcji" pulse />
+        {tags.map((tag) => <StatusTag tone={tag.tone} text={tag.text} pulse={tag.pulse} />)}
       </div>
       <p>{closing}</p>
+      {link && <a class="ds-post-mortem__link" href={link.href}>{link.text}</a>}
     </div>
   </div>
 </section>

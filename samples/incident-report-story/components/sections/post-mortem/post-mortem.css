@@ -54,6 +54,29 @@
   line-height: 1.2;
 }
 
+/* Link to the other episode: a red comic button under the "to be continued" line. */
+.ds-post-mortem__link {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: var(--size-52);
+  margin-top: var(--space-28);
+  padding-inline: var(--space-24);
+  background: var(--palette-danger-700);
+  color: var(--palette-neutral-0);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  box-shadow: var(--space-6) var(--space-6) 0 var(--palette-neutral-900);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ds-post-mortem__link:hover {
+  transform: translate(calc(var(--space-3) * -1), calc(var(--space-3) * -1)) rotate(-2deg);
+  box-shadow: var(--space-10) var(--space-10) 0 var(--palette-neutral-900);
+}
+
 @media (max-width: 720px) {
   .ds-post-mortem__list {
     padding: var(--space-4) var(--space-16);
