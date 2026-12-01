@@ -9,7 +9,7 @@ walking-app title won back and a film left for later. The two episodes link to e
 **Stack:** Astro (no CMS needed). The design system copy (`ds/VERSION`) gives the tokens only; every component is new.
 
 **Visual direction:** superhero comic. Cream paper with faint red halftone dots, a hero-blue halftone band, alarm red,
-burst yellow and black ink. Bangers for titles, times and captions (ink outline, hard drop shadow), Comic Neue for text.
+burst yellow and black ink. Bangers for titles, times and captions (ink outline, hard drop shadow), Comic Relief for text.
 Thick-framed tilted photo panels, caption boxes, speech balloons, BZZT!/POW! bursts.
 
 ## Motion (`scripts/incident.js`)
@@ -30,7 +30,7 @@ Thick-framed tilted photo panels, caption boxes, speech balloons, BZZT!/POW! bur
 
 ## Client look
 `brand.css` changes the palette (primary = hero blue, accent = burst yellow, danger = alarm red, neutrals = cream paper and
-ink) and the fonts (Bangers, Comic Neue).
+ink) and the fonts (Bangers, Comic Relief: Comic Neue has no Polish letters on Google Fonts).
 
 ## Content
 Photos are the owner's own. Number plates are blurred. The photos are given an old newspaper-comic look once, before they

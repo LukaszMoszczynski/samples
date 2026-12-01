@@ -1,5 +1,5 @@
 /* Kapitan Plan B: a superhero comic. Cream paper with halftone dots, hero blue, alarm red, burst yellow, black ink;
-   Bangers for titles and captions, Comic Neue for text.
+   Bangers for titles and captions, Comic Relief for text (Comic Neue had no Polish letters).
    The client look. Change values only, never names: every name here is a design-system primitive token. */
 :root {
   --palette-primary-50: #e6ecff;
@@ -68,7 +68,7 @@
   --size-52: 52px;
   --size-160: 160px;
   --font-heading: "Bangers", Impact, "Arial Black", sans-serif;
-  --font-body: "Comic Neue", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Comic Relief", "Trebuchet MS", system-ui, sans-serif;
   --font-mono: "Bangers", Impact, sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
