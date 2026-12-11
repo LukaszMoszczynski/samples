@@ -1,0 +1,100 @@
+/* Night sky behind everything. The moon and Santa's flight share one height, so the sleigh crosses the moon. */
+.ds-sky {
+  --sky-moon-size: calc(var(--size-160) * 0.6);
+  --sky-moon-top: var(--space-24);
+  --sky-sleigh-height: var(--size-52);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 82% 8%, color-mix(in oklab, var(--palette-secondary-600) 55%, transparent), transparent 55%),
+    radial-gradient(ellipse at 10% 100%, color-mix(in oklab, var(--palette-primary-800) 60%, transparent), transparent 50%),
+    linear-gradient(180deg, var(--palette-secondary-950) 0%, var(--palette-secondary-900) 55%, var(--palette-secondary-800) 100%);
+}
+
+.ds-sky__stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-sky__star {
+  fill: var(--palette-neutral-0);
+  opacity: 0.85;
+}
+
+.ds-sky__star--sparkle {
+  fill: var(--palette-accent-400);
+  opacity: 1;
+}
+
+.ds-sky__moon {
+  position: absolute;
+  top: var(--sky-moon-top);
+  right: 12%;
+  width: var(--sky-moon-size);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 var(--space-32) color-mix(in oklab, var(--palette-accent-400) 45%, transparent));
+}
+
+.ds-sky__moon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-sky__moon-disc {
+  fill: var(--palette-neutral-50);
+}
+
+.ds-sky__moon-crater {
+  fill: var(--palette-neutral-100);
+}
+
+/* Without motion the sleigh rests in front of the moon; the script flies it across the whole sky. */
+.ds-sky__flight {
+  position: absolute;
+  top: calc(var(--sky-moon-top) + var(--sky-moon-size) / 2 - var(--sky-sleigh-height) / 2);
+  right: 8%;
+  height: var(--sky-sleigh-height);
+  aspect-ratio: 300 / 100;
+}
+
+[data-motion] .ds-sky__flight {
+  right: auto;
+  left: 0;
+  visibility: hidden;
+}
+
+.ds-sky__sleigh {
+  width: 100%;
+  height: 100%;
+}
+
+.ds-sky__hills {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 18%;
+}
+
+.ds-sky__hill--far {
+  fill: var(--palette-secondary-100);
+  opacity: 0.35;
+}
+
+.ds-sky__hill--near {
+  fill: var(--palette-neutral-50);
+  opacity: 0.9;
+}
+
+@media (min-width: 720px) {
+  .ds-sky {
+    --sky-moon-size: var(--size-160);
+    --sky-moon-top: var(--space-48);
+    --sky-sleigh-height: calc(var(--size-40) * 1.8);
+  }
+}

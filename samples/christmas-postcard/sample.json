@@ -1,0 +1,18 @@
+{
+  "slug": "christmas-postcard",
+  "stack": "astro",
+  "lang": "en",
+  "title": "Christmas postcard",
+  "pages": [
+    "index"
+  ],
+  "summary": "A one-screen Christmas card: a gift box under the night sky bursts open into a postcard with a lit tree, falling snow and Santa’s sleigh.",
+  "direction": "Midnight gift: navy night sky, pine green, berry red, warm gold foil, cream card paper",
+  "tags": [
+    "Astro",
+    "GSAP",
+    "SVG illustration",
+    "Interactive"
+  ],
+  "date": "2026-12-11"
+}

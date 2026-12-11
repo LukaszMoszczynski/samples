@@ -1,0 +1,59 @@
+---
+// A pine tree with three tiers, gold garlands and bulbs along them (the script chases the lights in a loop), a few
+// baubles and a star on top. Decorative: hidden from screen readers.
+const tiers = [
+  { apex: [100, 24], left: [64, 98], right: [136, 98], sag: 104 },
+  { apex: [100, 58], left: [46, 152], right: [154, 152], sag: 162 },
+  { apex: [100, 94], left: [28, 212], right: [172, 212], sag: 224 },
+];
+const garlands = [
+  { from: [72, 82], control: [100, 100], to: [130, 72], bulbs: 5 },
+  { from: [56, 136], control: [100, 158], to: [148, 118], bulbs: 7 },
+  { from: [38, 198], control: [100, 222], to: [166, 178], bulbs: 9 },
+];
+const colours = ['red', 'gold', 'cream', 'green'];
+const point = (from: number[], control: number[], to: number[], step: number) => {
+  const rest = 1 - step;
+  return [
+    rest * rest * from[0] + 2 * rest * step * control[0] + step * step * to[0],
+    rest * rest * from[1] + 2 * rest * step * control[1] + step * step * to[1],
+  ].map((value) => Number(value.toFixed(1)));
+};
+let bulbIndex = 0;
+const bulbs = garlands.flatMap(({ from, control, to, bulbs: count }) =>
+  Array.from({ length: count }, (_, position) => {
+    const [x, y] = point(from, control, to, (position + 0.5) / count);
+    const colour = colours[bulbIndex % colours.length];
+    bulbIndex += 1;
+    return { x, y, colour };
+  }),
+);
+const starPoints = Array.from({ length: 10 }, (_, corner) => {
+  const angle = (Math.PI / 5) * corner - Math.PI / 2;
+  const radius = corner % 2 === 0 ? 15 : 6.5;
+  return `${(100 + radius * Math.cos(angle)).toFixed(1)},${(22 + radius * Math.sin(angle)).toFixed(1)}`;
+}).join(' ');
+const baubles = [
+  { x: 84, y: 120, colour: 'red' },
+  { x: 122, y: 140, colour: 'gold' },
+  { x: 70, y: 176, colour: 'gold' },
+  { x: 134, y: 196, colour: 'red' },
+  { x: 106, y: 82, colour: 'red' },
+];
+---
+<svg class="ds-tree" viewBox="0 0 200 260" focusable="false" aria-hidden="true">
+  <ellipse class="ds-tree__snow" cx="100" cy="242" rx="92" ry="13" />
+  <rect class="ds-tree__trunk" x="88" y="204" width="24" height="38" rx="3" />
+  {tiers.slice().reverse().map(({ apex, left, right, sag }) => (
+    <g>
+      <path class="ds-tree__tier" d={`M${apex[0]} ${apex[1]} L${right[0]} ${right[1]} Q100 ${sag} ${left[0]} ${left[1]}Z`} />
+      <path class="ds-tree__shade" d={`M${apex[0]} ${apex[1]} L${right[0]} ${right[1]} Q${(right[0] + 100) / 2} ${sag - 2} 100 ${sag - 6}Z`} />
+    </g>
+  ))}
+  {garlands.map(({ from, control, to }) => (
+    <path class="ds-tree__garland" d={`M${from[0]} ${from[1]} Q${control[0]} ${control[1]} ${to[0]} ${to[1]}`} />
+  ))}
+  {baubles.map(({ x, y, colour }) => <circle class={`ds-tree__bauble ds-tree__bauble--${colour}`} cx={x} cy={y} r="6" />)}
+  {bulbs.map(({ x, y, colour }) => <circle class={`ds-tree__light ds-tree__light--${colour}`} data-tree-light cx={x} cy={y} r="4.2" />)}
+  <polygon class="ds-tree__star" data-tree-star points={starPoints} />
+</svg>

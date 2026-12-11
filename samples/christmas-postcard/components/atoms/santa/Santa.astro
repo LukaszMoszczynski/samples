@@ -1,0 +1,73 @@
+---
+// Santa, drawn for this card (no borrowed character look): "sleigh" flies right with two reindeer and waves;
+// "wave" is a bust that waves from the postcard's stamp. Decorative: the parent hides it from screen readers.
+interface Props {
+  variant?: 'sleigh' | 'wave';
+}
+const { variant = 'sleigh' } = Astro.props;
+const reindeer = [
+  { shift: 0, lead: false },
+  { shift: 78, lead: true },
+];
+---
+{variant === 'sleigh' ? (
+  <svg class="ds-santa ds-santa--sleigh" viewBox="0 0 300 100" focusable="false" aria-hidden="true">
+    <path class="ds-santa__rein" d="M80 50 Q140 70 196 52 M80 50 Q170 64 274 46" />
+    {reindeer.map(({ shift, lead }) => (
+      <g transform={`translate(${shift} ${lead ? -6 : 0})`}>
+        <g class="ds-santa__leg ds-santa__leg--back" data-santa-leg>
+          <path class="ds-santa__limb" d="M168 60 L156 70 M174 61 L164 73" />
+        </g>
+        <g class="ds-santa__leg ds-santa__leg--front" data-santa-leg>
+          <path class="ds-santa__limb" d="M190 60 L202 68 M196 58 L208 64" />
+        </g>
+        <path class="ds-santa__brown" d="M160 56 Q162 46 180 46 Q196 46 198 52 Q200 62 182 64 Q162 66 160 56Z" />
+        <path class="ds-santa__tail" d="M160 52 Q152 48 154 44" />
+        <path class="ds-santa__brown" d="M190 50 Q196 40 202 34 L208 38 Q202 46 198 54Z" />
+        <ellipse class="ds-santa__brown" cx="207" cy="34" rx="9" ry="5.5" transform="rotate(-12 207 34)" />
+        <path class="ds-santa__antler" d="M203 30 L199 18 M200 22 L193 18 M201 26 L206 16 M209 30 L214 21 M212 25 L218 24" />
+        <circle class="ds-santa__ink" cx="208" cy="32" r="1.3" />
+        <circle class={lead ? 'ds-santa__nose' : 'ds-santa__ink'} cx="215.5" cy="34.5" r={lead ? 3 : 2} />
+        <path class="ds-santa__harness" d="M184 46 Q188 56 184 64" />
+      </g>
+    ))}
+    <circle class="ds-santa__sack" cx="30" cy="44" r="14" />
+    <path class="ds-santa__sack-tie" d="M26 31 Q30 26 36 30" />
+    <circle class="ds-santa__red" cx="64" cy="50" r="16" />
+    <g class="ds-santa__arm" data-santa-arm>
+      <path class="ds-santa__sleeve" d="M74 46 L86 32" />
+      <circle class="ds-santa__mitten" cx="88" cy="29" r="4.5" />
+    </g>
+    <circle class="ds-santa__skin" cx="66" cy="30" r="9" />
+    <path class="ds-santa__white" d="M57 30 Q57 46 66 48 Q75 46 75 30 Q66 37 57 30Z" />
+    <path class="ds-santa__red" d="M56 26 Q60 12 74 13 Q86 15 89 27 L78 24 Q66 21 56 26Z" />
+    <path class="ds-santa__brim" d="M56 27 Q66 22 77 26" />
+    <circle class="ds-santa__white" cx="89" cy="28" r="4" />
+    <path class="ds-santa__body" d="M10 34 Q4 34 6 44 L14 74 Q17 82 28 82 L100 82 Q113 82 117 70 L122 56 L44 56 L37 40 Q33 34 24 34Z" />
+    <path class="ds-santa__trim" d="M14 74 Q17 82 28 82 L100 82 Q113 82 117 70" />
+    <path class="ds-santa__runner" d="M30 82 L30 92 M92 82 L92 92 M4 92 L112 92 Q128 92 130 78" />
+  </svg>
+) : (
+  <svg class="ds-santa ds-santa--wave" viewBox="0 0 100 120" focusable="false" aria-hidden="true">
+    <path class="ds-santa__sleeve ds-santa__sleeve--down" d="M26 88 L20 112" />
+    <path class="ds-santa__red" d="M16 120 Q18 76 50 72 Q82 76 84 120Z" />
+    <rect class="ds-santa__white" x="45" y="76" width="10" height="44" />
+    <rect class="ds-santa__ink" x="18" y="100" width="64" height="8" />
+    <rect class="ds-santa__buckle" x="44" y="98" width="12" height="12" rx="2" />
+    <g class="ds-santa__arm" data-santa-arm>
+      <path class="ds-santa__sleeve" d="M74 88 L88 62" />
+      <circle class="ds-santa__mitten" cx="90" cy="57" r="7" />
+    </g>
+    <circle class="ds-santa__skin" cx="50" cy="52" r="16" />
+    <circle class="ds-santa__cheek" cx="40" cy="56" r="3.5" />
+    <circle class="ds-santa__cheek" cx="60" cy="56" r="3.5" />
+    <circle class="ds-santa__ink" cx="44" cy="49" r="1.8" />
+    <circle class="ds-santa__ink" cx="56" cy="49" r="1.8" />
+    <path class="ds-santa__white" d="M33 54 Q34 82 50 86 Q66 82 67 54 Q62 64 50 63 Q38 64 33 54Z" />
+    <path class="ds-santa__white" d="M38 61 Q44 56 50 60 Q56 56 62 61 Q56 65 50 62 Q44 65 38 61Z" />
+    <circle class="ds-santa__nose-soft" cx="50" cy="57" r="3" />
+    <path class="ds-santa__red" d="M33 42 Q36 16 60 15 Q80 15 88 36 L80 38 Q68 29 67 42Z" />
+    <path class="ds-santa__brim ds-santa__brim--wide" d="M33 43 Q50 37 67 43" />
+    <circle class="ds-santa__white" cx="86" cy="38" r="6" />
+  </svg>
+)}

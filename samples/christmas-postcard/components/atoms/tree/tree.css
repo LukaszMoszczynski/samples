@@ -1,0 +1,70 @@
+/* Pine tree in two greens with gold garlands; the bulbs glow in four colours. */
+.ds-tree {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ds-tree__snow {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-tree__trunk {
+  fill: var(--palette-neutral-600);
+}
+
+.ds-tree__tier {
+  fill: var(--palette-primary-600);
+}
+
+.ds-tree__shade {
+  fill: var(--palette-primary-800);
+  opacity: 0.55;
+}
+
+.ds-tree__garland {
+  fill: none;
+  stroke: var(--palette-accent-400);
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+.ds-tree__bauble--red {
+  fill: var(--palette-danger-700);
+}
+
+.ds-tree__bauble--gold {
+  fill: var(--palette-accent-500);
+}
+
+.ds-tree__light {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ds-tree__light--red {
+  fill: var(--palette-danger-400);
+}
+
+.ds-tree__light--gold {
+  fill: var(--palette-accent-400);
+}
+
+.ds-tree__light--cream {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-tree__light--green {
+  fill: var(--palette-primary-50);
+}
+
+.ds-tree__star {
+  fill: var(--palette-accent-400);
+  stroke: var(--palette-accent-500);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 var(--space-6) var(--palette-accent-400));
+}
