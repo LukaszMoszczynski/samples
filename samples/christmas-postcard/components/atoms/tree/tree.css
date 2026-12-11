@@ -1,4 +1,4 @@
-/* Pine tree in two greens with gold garlands; the bulbs glow in four colours. */
+/* Pine tree in two greens with gold garlands; the bulbs glow in four colours (fill set on the bulb group). */
 .ds-tree {
   display: block;
   width: 100%;
@@ -39,9 +39,10 @@
   fill: var(--palette-accent-500);
 }
 
-.ds-tree__light {
-  transform-box: fill-box;
-  transform-origin: center;
+/* Each bulb: a soft blurred halo behind a solid bulb. Steady on without motion; the script blinks them. */
+.ds-tree__halo {
+  filter: url(#ds-tree-glow);
+  opacity: 0.6;
 }
 
 .ds-tree__light--red {

@@ -20,19 +20,24 @@ headings, Nunito text, Courier Prime for the tag and postmark.
   pointer (read on the steady wrapper).
 - Opening: the bow unties, the tag drops, the lid pops and spins away, confetti, smoke puffs and gold sparks burst from
   the box, the walls fall open, the card rises out and flips to face you, its lines rise in. Focus moves to the heading.
-- On the card: the tree lights chase in a loop, the star pulses, Santa waves from the stamp, the card tilts slightly.
+- On the card: each tree light blinks on its own random timing (fade on with a glow, hold, fade off), the star pulses, Santa waves from the stamp, the card tilts slightly.
+- Winter landscape along the bottom: two forest layers drifting slowly, big pines at the edges and a small town with
+  snowy roofs, flickering warm windows and smoking chimneys. On each pass the sleigh throws two or three gifts that arc
+  down and land in chimneys with a small glow (a pool of three gifts, reused).
 - Always: stars twinkle, snow falls on a canvas (45 flakes on phones, up to 130 on desktop, paused in background
   tabs), Santa's sleigh with two reindeer crosses the sky past the moon in a loop.
 - "Zapakuj ponownie" (wrap it again) packs everything back and returns focus to the gift.
 - Reduced motion: the gift opens and closes as a quick fade, snow and stars stand still, the sleigh rests in front of
-  the moon. Without JS the postcard is simply there (the gift and the replay button are hidden).
+  the moon, the town is still and no gifts fall. Without JS the postcard is simply there (the gift and the replay
+  button are hidden).
 
 ## Design system parts
 - Tokens (`ds/tokens/shared.css`) and base styles; no DS components (the card has its own look).
 
 ## New in this sample
 - Stage (`components/sections/stage/`): the fixed one-screen stage, snow canvas and the clipped burst layer.
-- Sky (`components/molecules/sky/`): night gradient, seeded stars, moon, the sleigh's flight path, snowy hills.
+- Sky (`components/molecules/sky/`): night gradient, seeded stars, moon, the sleigh's flight path, the gift pool.
+- Landscape (`components/molecules/landscape/`): forests, town (houses, church, windows, chimneys, smoke), snow.
 - Gift box (`components/organisms/gift-box/`): the box as one button with bow, lid, walls and tag.
 - Postcard (`components/organisms/postcard/`): picture side, greeting, stamp with postmark, replay button.
 - Tree (`components/atoms/tree/`): pine with garlands, chasing bulbs, baubles and a star.
@@ -40,11 +45,14 @@ headings, Nunito text, Courier Prime for the tag and postmark.
 
 ## Client look
 `brand.css` changes these values: palette (primary = pine green, secondary = night navy, accent = gold, neutral = cream
-paper to ink, danger = berry red, used for the ribbon, Santa and the headline), fonts, `--radius-xl`. Colours adjusted
-for contrast: none needed (axe clean, closed and open).
+paper to ink, danger = berry red, used for the ribbon, Santa and the headline), fonts, `--radius-xl`.
+Signature slots, unused elsewhere: `--palette-neutral-400` = Łukasz's orange (the #eb6126 hue darkened to #bc4e1e for
+AA on cream), `--palette-secondary-50` = Daria's raspberry #d92558. Colours adjusted for contrast: the orange
+signature only (axe clean, closed and open).
 
 ## Placeholders to replace
-- The greeting is a business greeting to clients, written in the first person as the sender (example copy in Polish).
+- The greeting is a business greeting to clients from two senders, written in the first person plural and
+  signed with first names only, each in its own colour (example copy in Polish).
 
 ## To Figma (after a win)
 1. Add a brand mode in the Primitives collection with the values from `brand.css`.

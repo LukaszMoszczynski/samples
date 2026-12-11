@@ -102,3 +102,10 @@
   background: var(--palette-accent-400);
   clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
 }
+
+/* On tall desktop screens the card sits higher, so the town stays in view below it. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .ds-stage__centre {
+    padding-block: var(--space-32) calc(var(--size-160) * 1.25);
+  }
+}

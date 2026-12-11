@@ -1,7 +1,8 @@
 ---
-// The night sky: a deep navy gradient, a field of stars that twinkle, the moon with Santa's sleigh crossing it, and
-// snowy hills along the bottom. Stars come from a fixed seed, so every build draws the same sky.
+// The night sky: a deep navy gradient, a field of stars that twinkle, the moon with Santa's sleigh crossing it, the
+// winter landscape with the town along the bottom, and a small pool of gifts the sleigh drops into the chimneys. Stars come from a fixed seed, so every build draws the same sky.
 import Santa from '../../atoms/santa/Santa.astro';
+import Landscape from '../landscape/Landscape.astro';
 
 function seeded(seed: number) {
   let state = seed;
@@ -42,13 +43,18 @@ const sparklePath = (x: number, y: number, size: number) => {
       <circle class="ds-sky__moon-crater" cx="30" cy="68" r="4" />
     </svg>
   </div>
+  <Landscape />
   <div class="ds-sky__flight" data-santa-flight>
     <div class="ds-sky__sleigh" data-santa-bob>
       <Santa variant="sleigh" />
     </div>
   </div>
-  <svg class="ds-sky__hills" viewBox="0 0 1600 220" preserveAspectRatio="none" focusable="false">
-    <path class="ds-sky__hill ds-sky__hill--far" d="M0 120 C220 60 380 70 560 110 C760 150 900 60 1120 70 C1300 78 1460 120 1600 100 L1600 220 L0 220Z" />
-    <path class="ds-sky__hill ds-sky__hill--near" d="M0 170 C180 130 340 120 520 150 C700 180 860 140 1040 132 C1240 124 1420 170 1600 150 L1600 220 L0 220Z" />
-  </svg>
+  <div class="ds-sky__drops" data-gift-drops>
+    <span class="ds-sky__parcel ds-sky__parcel--red" data-gift-drop></span>
+    <span class="ds-sky__parcel ds-sky__parcel--green" data-gift-drop></span>
+    <span class="ds-sky__parcel ds-sky__parcel--gold" data-gift-drop></span>
+    <span class="ds-sky__landing" data-gift-landing></span>
+    <span class="ds-sky__landing" data-gift-landing></span>
+    <span class="ds-sky__landing" data-gift-landing></span>
+  </div>
 </div>

@@ -1,0 +1,136 @@
+---
+// The winter landscape along the bottom of the stage: two forest layers on snowy hills, a small town with snowy roofs,
+// warm windows and smoking chimneys (Santa drops gifts into them), big pines at the edges and the snow in front.
+// Drawn wide (1600 units) and cropped from the middle on narrow screens, so phones see the heart of the town.
+// Everything comes from a fixed seed, so every build draws the same scene. Decorative: hidden from screen readers.
+
+function seeded(seed: number) {
+  let state = seed;
+  return () => {
+    state = (state * 16807) % 2147483647;
+    return (state - 1) / 2147483646;
+  };
+}
+const random = seeded(2412);
+const round = (value: number) => Number(value.toFixed(1));
+
+// A pine silhouette: three tiers and a short trunk, standing on `base`.
+function pine(x: number, base: number, height: number) {
+  const half = height * 0.21;
+  const top = base - height;
+  const at = (share: number) => round(base - height * share);
+  const points = [
+    [x, top],
+    [x + half * 0.55, at(0.55)], [x + half * 0.25, at(0.55)],
+    [x + half * 0.8, at(0.28)], [x + half * 0.38, at(0.28)],
+    [x + half, at(0.07)], [x + half * 0.16, at(0.07)], [x + half * 0.16, base],
+    [x - half * 0.16, base], [x - half * 0.16, at(0.07)], [x - half, at(0.07)],
+    [x - half * 0.38, at(0.28)], [x - half * 0.8, at(0.28)],
+    [x - half * 0.25, at(0.55)], [x - half * 0.55, at(0.55)],
+  ];
+  return `M${points.map(([pointX, pointY]) => `${round(pointX)} ${round(pointY)}`).join(' L')}Z`;
+}
+
+function forestRow(from: number, to: number, step: number, base: number, minHeight: number, maxHeight: number) {
+  const paths: string[] = [];
+  for (let x = from; x < to; x += step * (0.7 + random() * 0.6)) {
+    paths.push(pine(x, base + random() * 8, minHeight + random() * (maxHeight - minHeight)));
+  }
+  return paths.join(' ');
+}
+
+const farForest = forestRow(-30, 1640, 26, 214, 48, 92);
+const midForest = forestRow(-20, 1630, 40, 238, 64, 120);
+const nearPines = [
+  [30, 330, 190], [96, 334, 150], [150, 336, 120], [1452, 336, 124], [1510, 332, 160], [1574, 330, 196],
+].map(([x, base, height]) => pine(x, base, height)).join(' ');
+
+// Houses sit on one street (base 270). The church in the middle has a steeple and no chimney.
+const BASE = 270;
+const colours = ['red', 'blue', 'brown', 'green'];
+const houses = [
+  { x: 292, width: 64, height: 46, roof: 30 },
+  { x: 372, width: 52, height: 58, roof: 26 },
+  { x: 440, width: 72, height: 44, roof: 32 },
+  { x: 528, width: 56, height: 62, roof: 28 },
+  { x: 600, width: 66, height: 48, roof: 30 },
+  { x: 682, width: 54, height: 56, roof: 26 },
+  { x: 752, width: 44, height: 84, roof: 64, church: true },
+  { x: 812, width: 62, height: 50, roof: 30 },
+  { x: 890, width: 54, height: 60, roof: 28 },
+  { x: 960, width: 70, height: 46, roof: 32 },
+  { x: 1046, width: 52, height: 56, roof: 26 },
+  { x: 1114, width: 64, height: 48, roof: 30 },
+  { x: 1194, width: 56, height: 58, roof: 28 },
+  { x: 1266, width: 62, height: 44, roof: 30 },
+].map((house, index) => {
+  const top = BASE - house.height;
+  const apexX = house.x + house.width / 2;
+  const apexY = top - house.roof;
+  const eaveLeft = house.x - 5;
+  const eaveRight = house.x + house.width + 5;
+  const chimneyOnLeft = index % 3 === 1;
+  const chimneyX = chimneyOnLeft ? house.x + house.width * 0.22 : house.x + house.width * 0.72;
+  const slope = house.roof / (house.width / 2 + 5);
+  const roofAtChimney = apexY + Math.abs(chimneyX - apexX) * slope;
+  const windowsAcross = house.width > 60 ? 2 : 1;
+  const windowRows = house.height > 54 ? 2 : 1;
+  const windows: { x: number; y: number; width: number; height: number }[] = [];
+  if (!house.church) {
+    for (let row = 0; row < windowRows; row += 1) {
+      for (let column = 0; column < windowsAcross; column += 1) {
+        const share = windowsAcross === 1 ? 0.3 : 0.18 + column * 0.5;
+        windows.push({ x: round(house.x + house.width * share), y: round(top + 10 + row * 22), width: 11, height: 13 });
+      }
+    }
+  }
+  return {
+    ...house,
+    colour: house.church ? 'cream' : colours[index % colours.length],
+    top,
+    roofPath: `M${eaveLeft} ${top} L${apexX} ${apexY} L${eaveRight} ${top}Z`,
+    snowPath: `M${eaveLeft} ${top + 1} L${apexX} ${apexY} L${eaveRight} ${top + 1}`,
+    chimney: house.church ? null : { x: round(chimneyX - 5), y: round(roofAtChimney - 18), width: 10, height: 20 },
+    windows,
+    door: house.church
+      ? { x: house.x + house.width / 2 - 7, y: BASE - 22, width: 14, height: 22 }
+      : { x: round(house.x + house.width * (windowsAcross === 1 ? 0.62 : 0.42)), y: BASE - 18, width: 10, height: 18 },
+    rose: house.church ? { x: apexX, y: top + 18 } : null,
+  };
+});
+---
+<svg class="ds-landscape" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice" focusable="false" aria-hidden="true">
+  <path class="ds-landscape__hill ds-landscape__hill--far" d="M0 206 C200 180 380 186 560 200 C760 216 900 178 1120 182 C1300 186 1460 204 1600 196 L1600 320 L0 320Z" />
+  <g class="ds-landscape__forest ds-landscape__forest--far" data-forest="far"><path d={farForest} /></g>
+  <path class="ds-landscape__hill ds-landscape__hill--mid" d="M0 236 C180 222 340 218 520 230 C700 242 860 226 1040 224 C1240 222 1420 240 1600 232 L1600 320 L0 320Z" />
+  <g class="ds-landscape__forest ds-landscape__forest--mid" data-forest="mid"><path d={midForest} /></g>
+  <g class="ds-landscape__town" data-town>
+    {houses.map((house) => (
+      <g class={`ds-landscape__house ds-landscape__house--${house.colour}`}>
+        {house.chimney && (
+          <g>
+            <g class="ds-landscape__smoke" data-smoke>
+              <circle cx={house.chimney.x + 5} cy={house.chimney.y - 6} r="4" />
+              <circle cx={house.chimney.x + 8} cy={house.chimney.y - 15} r="5.5" />
+              <circle cx={house.chimney.x + 4} cy={house.chimney.y - 26} r="7" />
+            </g>
+            <rect class="ds-landscape__chimney" data-chimney x={house.chimney.x} y={house.chimney.y} width={house.chimney.width} height={house.chimney.height} />
+            <rect class="ds-landscape__snow" x={house.chimney.x - 1.5} y={house.chimney.y - 3} width={house.chimney.width + 3} height="4" rx="2" />
+          </g>
+        )}
+        <rect class="ds-landscape__wall" x={house.x} y={house.top} width={house.width} height={house.height} />
+        <path class="ds-landscape__roof" d={house.roofPath} />
+        <path class="ds-landscape__roof-snow" d={house.snowPath} />
+        {house.rose && <circle class="ds-landscape__window" data-window cx={house.rose.x} cy={house.rose.y} r="6" />}
+        {house.church && <path class="ds-landscape__cross" d={`M${house.x + house.width / 2} ${house.top - house.roof - 16} v14 M${house.x + house.width / 2 - 5} ${house.top - house.roof - 11} h10`} />}
+        {house.windows.map((pane) => (
+          <rect class="ds-landscape__window" data-window x={pane.x} y={pane.y} width={pane.width} height={pane.height} rx="1.5" />
+        ))}
+        <rect class="ds-landscape__door" x={house.door.x} y={house.door.y} width={house.door.width} height={house.door.height} rx="2" />
+      </g>
+    ))}
+  </g>
+  <path class="ds-landscape__ground" d="M0 268 C220 258 420 262 640 268 C860 274 1040 260 1260 262 C1420 264 1520 270 1600 266 L1600 320 L0 320Z" />
+  <path class="ds-landscape__ground-shade" d="M0 296 C260 286 520 300 800 294 C1080 288 1340 300 1600 292 L1600 320 L0 320Z" />
+  <g class="ds-landscape__forest ds-landscape__forest--near" data-forest="near"><path d={nearPines} /></g>
+</svg>

@@ -8,6 +8,7 @@ import sample from '../sample.json';
 import '../components/base/page/page.css';
 import '../components/sections/stage/stage.css';
 import '../components/molecules/sky/sky.css';
+import '../components/molecules/landscape/landscape.css';
 import '../components/atoms/santa/santa.css';
 import '../components/atoms/tree/tree.css';
 import '../components/organisms/gift-box/gift-box.css';
@@ -28,11 +29,13 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wg
       title="Wesołych Świąt"
       subtitle={'i\u00a0pomyślnego Nowego Roku'}
       wishes={[
-        'Dziękuję Ci za zaufanie i\u00a0wspólnie zrealizowane w\u00a0tym roku projekty.',
-        'Życzę spokojnych Świąt i\u00a0Nowego Roku pełnego udanych pomysłów, które razem zamienimy w\u00a0działające strony.',
+        'Dziękujemy Ci za zaufanie i\u00a0wspólnie zrealizowane w\u00a0tym roku projekty.',
+        'Życzymy spokojnych Świąt i\u00a0Nowego Roku pełnego udanych pomysłów, które razem zamienimy w\u00a0działające strony i\u00a0wyraziste marki.',
       ]}
-      signature={'–\u00a0Łukasz Moszczyński'}
-      signatureNote={'Strony i\u00a0sklepy internetowe'}
+      signatures={[
+        { name: 'Łukasz', tone: 'lukasz' },
+        { name: 'Daria', tone: 'daria' },
+      ]}
       contact="Zbudujmy coś razem."
       postmark={['Poczta', 'zimowa', '25 XII']}
       replay="Zapakuj ponownie"

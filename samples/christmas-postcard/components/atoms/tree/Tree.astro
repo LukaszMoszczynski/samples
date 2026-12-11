@@ -1,5 +1,5 @@
 ---
-// A pine tree with three tiers, gold garlands and bulbs along them (the script chases the lights in a loop), a few
+// A pine tree with three tiers, gold garlands and bulbs along them (each bulb blinks on its own timing), a few
 // baubles and a star on top. Decorative: hidden from screen readers.
 const tiers = [
   { apex: [100, 24], left: [64, 98], right: [136, 98], sag: 104 },
@@ -42,6 +42,9 @@ const baubles = [
 ];
 ---
 <svg class="ds-tree" viewBox="0 0 200 260" focusable="false" aria-hidden="true">
+  <defs>
+    <filter id="ds-tree-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6" /></filter>
+  </defs>
   <ellipse class="ds-tree__snow" cx="100" cy="242" rx="92" ry="13" />
   <rect class="ds-tree__trunk" x="88" y="204" width="24" height="38" rx="3" />
   {tiers.slice().reverse().map(({ apex, left, right, sag }) => (
@@ -54,6 +57,11 @@ const baubles = [
     <path class="ds-tree__garland" d={`M${from[0]} ${from[1]} Q${control[0]} ${control[1]} ${to[0]} ${to[1]}`} />
   ))}
   {baubles.map(({ x, y, colour }) => <circle class={`ds-tree__bauble ds-tree__bauble--${colour}`} cx={x} cy={y} r="6" />)}
-  {bulbs.map(({ x, y, colour }) => <circle class={`ds-tree__light ds-tree__light--${colour}`} data-tree-light cx={x} cy={y} r="4.2" />)}
+  {bulbs.map(({ x, y, colour }) => (
+    <g class={`ds-tree__light ds-tree__light--${colour}`} data-tree-light>
+      <circle class="ds-tree__halo" data-light-halo cx={x} cy={y} r="8" />
+      <circle class="ds-tree__bulb" data-light-bulb cx={x} cy={y} r="4.2" />
+    </g>
+  ))}
   <polygon class="ds-tree__star" data-tree-star points={starPoints} />
 </svg>

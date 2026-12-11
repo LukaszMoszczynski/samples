@@ -1,12 +1,14 @@
 /* Midnight gift: navy night sky, pine green (primary), berry red (danger slot: ribbon, Santa, headline), warm gold
    foil (accent), cream card paper (neutral-0). Playfair Display headings, Nunito text, Courier Prime postmark.
+   Signature slots (unused elsewhere): neutral-400 = Łukasz orange (#eb6126 hue, darkened to #bc4e1e to pass AA on
+   cream), secondary-50 = Daria's raspberry (#d92558).
    The client look. Change values only, never names: every name here is a design-system primitive token. */
 :root {
   --palette-primary-50: #e4f0e8;
   --palette-primary-400: #5aa676;
   --palette-primary-600: #22613f;
   --palette-primary-800: #143b27;
-  --palette-secondary-50: #eef0f8;
+  --palette-secondary-50: #d92558;
   --palette-secondary-100: #c8cfe6;
   --palette-secondary-600: #3c4b82;
   --palette-secondary-700: #222d5c;
@@ -18,7 +20,7 @@
   --palette-neutral-0: #fffaf0;
   --palette-neutral-50: #f8efdc;
   --palette-neutral-100: #efe2c4;
-  --palette-neutral-400: #8c7f66;
+  --palette-neutral-400: #bc4e1e;
   --palette-neutral-600: #5f5442;
   --palette-neutral-900: #241d14;
   --palette-neutral-1000: #04060f;

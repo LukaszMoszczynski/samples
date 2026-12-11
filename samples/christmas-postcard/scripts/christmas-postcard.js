@@ -1,8 +1,8 @@
 // Behaviour and motion for the Christmas postcard (GSAP).
 // The page is complete without JS: the postcard is simply there. With the script, a gift box waits closed
 // (html[data-gift="closed"]); opening it unties the bow, pops the lid, bursts confetti and flips the card in.
-// "Wrap it again" packs everything back. With reduced motion the gift opens and closes as a quick fade, the snow
-// stands still and nothing flies.
+// "Wrap it again" packs everything back. Around it: blinking tree lights, a winter town, Santa dropping gifts. With reduced motion the gift opens and closes as a quick fade, the snow
+// stands still and nothing flies. Around the card: tree lights blink, the town glows, the sleigh drops gifts.
 import { gsap } from 'gsap';
 
 const root = document.documentElement;
@@ -314,7 +314,7 @@ function startSnow() {
 
 startSnow();
 
-// --- Ambient motion: stars, tree lights, Santa -------------------------------------------------------------------------
+// --- Ambient motion: stars, tree lights, the town, Santa ---------------------------------------------------------
 
 function twinkleStars() {
   document.querySelectorAll('[data-star]').forEach((star) => {
@@ -323,12 +323,94 @@ function twinkleStars() {
   gsap.to('[data-sparkle]', { scale: 0.45, rotation: 45, transformOrigin: '50% 50%', duration: random(1.2, 2.2, true), repeat: -1, yoyo: true, ease: 'sine.inOut', stagger: { each: 0.3, from: 'random' } });
 }
 
-function chaseLights() {
-  const lights = document.querySelectorAll('[data-tree-light]');
-  gsap.fromTo(lights,
-    { opacity: 0.3, scale: 0.75 },
-    { opacity: 1, scale: 1.3, transformOrigin: '50% 50%', duration: 0.35, ease: 'sine.inOut', stagger: { each: 0.08, repeat: -1, yoyo: true } });
-  gsap.to('[data-tree-star]', { scale: 1.15, rotation: 10, transformOrigin: '50% 50%', duration: 1.2, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+// Each bulb blinks on its own: fade on with its glow, hold, fade off, wait a random while. No travelling wave.
+function blinkLights() {
+  document.querySelectorAll('[data-tree-light]').forEach((light) => {
+    const bulb = light.querySelector('[data-light-bulb]');
+    const halo = light.querySelector('[data-light-halo]');
+    gsap.set(bulb, { opacity: 0.35 });
+    gsap.set(halo, { opacity: 0 });
+    const blinkOnce = () => {
+      const fadeOn = random(0.12, 0.35);
+      gsap.timeline({ delay: random(0.2, 2.6), onComplete: blinkOnce })
+        .to(bulb, { opacity: 1, duration: fadeOn, ease: 'power1.out' })
+        .to(halo, { opacity: random(0.6, 0.95), duration: fadeOn, ease: 'power1.out' }, '<')
+        .to([bulb, halo], { opacity: (index) => (index ? 0 : 0.35), duration: random(0.25, 0.6), ease: 'power1.in' }, `+=${random(0.5, 2.4)}`);
+    };
+    blinkOnce();
+  });
+  gsap.to('[data-tree-star]', { scale: 1.08, transformOrigin: '50% 50%', duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+}
+
+// The town: windows flicker gently, chimneys smoke, the two back forest layers drift a little.
+function animateTown() {
+  document.querySelectorAll('[data-window]').forEach((pane) => {
+    const flicker = () => gsap.to(pane, { opacity: random(0.72, 1), duration: random(0.4, 1.6), delay: random(0, 1.2), ease: 'sine.inOut', onComplete: flicker });
+    flicker();
+  });
+  document.querySelectorAll('[data-smoke]').forEach((smoke) => {
+    gsap.fromTo(smoke.querySelectorAll('circle'),
+      { x: 0, y: 0, scale: 0.5, opacity: 1 },
+      { x: 6, y: -18, scale: 1.6, opacity: 0, transformOrigin: '50% 50%', duration: 3, ease: 'sine.out', delay: random(0, 2), stagger: { each: 1, repeat: -1 } });
+  });
+  gsap.to('[data-forest="far"]', { x: 10, duration: 9, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.to('[data-forest="mid"]', { x: -14, duration: 12, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+}
+
+// --- Gift drops: on each pass the sleigh throws a few gifts into chimneys (a pool of three, reused) ------------------
+
+const dropLayer = document.querySelector('[data-gift-drops]');
+const parcels = [...document.querySelectorAll('[data-gift-drop]')];
+const landings = [...document.querySelectorAll('[data-gift-landing]')];
+const chimneys = [...document.querySelectorAll('[data-chimney]')];
+const GIFT_FALL = 1.7; // seconds from the sleigh to the chimney
+const GIFT_CARRY = 0.45; // share of the sleigh's speed a thrown gift keeps
+let nextParcel = 0;
+
+function throwGift(flight, chimney) {
+  const parcel = parcels[nextParcel % parcels.length];
+  const landing = landings[nextParcel % landings.length];
+  nextParcel += 1;
+  if (gsap.isTweening(parcel)) return; // never more than three in flight
+  const layer = dropLayer.getBoundingClientRect();
+  const sleigh = flight.getBoundingClientRect();
+  const target = chimney.getBoundingClientRect();
+  const fromX = sleigh.left + sleigh.width * 0.1 - layer.left;
+  const fromY = sleigh.top + sleigh.height * 0.45 - layer.top;
+  const toX = target.left + target.width / 2 - layer.left;
+  const toY = target.top - layer.top;
+  gsap.timeline()
+    .set(parcel, { x: fromX, y: fromY, rotation: 0, scale: 0.6, autoAlpha: 1 })
+    .to(parcel, { x: toX, duration: GIFT_FALL, ease: 'none' })
+    .to(parcel, {
+      keyframes: [
+        { y: fromY - 24, duration: GIFT_FALL * 0.22, ease: 'power1.out' },
+        { y: toY, duration: GIFT_FALL * 0.78, ease: 'power2.in' },
+      ],
+    }, 0)
+    .to(parcel, { scale: 1, rotation: random([-1, 1]) * random(60, 160), duration: GIFT_FALL, ease: 'none' }, 0)
+    .to(parcel, { scale: 0.3, autoAlpha: 0, duration: 0.15, ease: 'power1.in' }, GIFT_FALL - 0.05)
+    .fromTo(landing, { x: toX, y: toY, scale: 0.2, autoAlpha: 1 }, { scale: 1.3, autoAlpha: 0, duration: 0.7, ease: 'power2.out' }, GIFT_FALL);
+}
+
+// Times each throw so the gift, keeping part of the sleigh's speed, lands in a chimney that is on screen.
+function scheduleDrops(flight, start, end, duration) {
+  if (!dropLayer || !chimneys.length) return;
+  const speed = (end - start) / duration;
+  const layer = dropLayer.getBoundingClientRect();
+  const onScreen = chimneys
+    .map((chimney) => {
+      const bounds = chimney.getBoundingClientRect();
+      return { chimney, x: bounds.left + bounds.width / 2 - layer.left };
+    })
+    .filter(({ x }) => x > 24 && x < layer.width - 24);
+  const picks = gsap.utils.shuffle(onScreen).slice(0, window.innerWidth < 720 ? 2 : 3);
+  picks.forEach(({ chimney, x }) => {
+    const launchX = x - speed * GIFT_CARRY * GIFT_FALL;
+    const time = (launchX - start - flight.offsetWidth * 0.1) / speed;
+    if (time < 0.2 || time > duration - 0.2) return;
+    gsap.delayedCall(time, () => throwGift(flight, chimney));
+  });
 }
 
 function flySanta() {
@@ -340,9 +422,11 @@ function flySanta() {
   const crossSky = () => {
     const start = -flight.offsetWidth;
     const end = stage.clientWidth;
+    const duration = gsap.utils.clamp(8, 18, (end - start) / 90);
     gsap.fromTo(flight,
       { x: start, autoAlpha: 1 },
-      { x: end, duration: gsap.utils.clamp(8, 18, (end - start) / 90), ease: 'none', onComplete: () => gsap.delayedCall(random(2.5, 5), crossSky) });
+      { x: end, duration, ease: 'none', onComplete: () => gsap.delayedCall(random(2.5, 5), crossSky) });
+    scheduleDrops(flight, start, end, duration);
   };
   gsap.delayedCall(1.6, crossSky);
 }
@@ -355,7 +439,8 @@ function waveSanta() {
 
 if (!reduceMotion) {
   twinkleStars();
-  chaseLights();
+  blinkLights();
+  animateTown();
   flySanta();
   waveSanta();
   gsap.fromTo('[data-moon]', { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 1.4, ease: 'power2.out' });

@@ -1,6 +1,6 @@
 ---
 // The postcard inside the gift: a night picture with the lit tree on one side, the greeting on the other, a stamp
-// where Santa waves, and a button that wraps the gift again. Complete without JS (then the replay button is hidden).
+// where Santa waves, two signatures in their owners' colours, and a button that wraps the gift again. Complete without JS (then the replay button is hidden).
 import Tree from '../../atoms/tree/Tree.astro';
 import Santa from '../../atoms/santa/Santa.astro';
 
@@ -8,13 +8,12 @@ interface Props {
   title: string;
   subtitle: string;
   wishes: string[];
-  signature: string;
-  signatureNote?: string;
+  signatures: { name: string; note?: string; tone: 'lukasz' | 'daria' }[];
   contact?: string;
   postmark: string[];
   replay: string;
 }
-const { title, subtitle, wishes, signature, signatureNote, contact, postmark, replay } = Astro.props;
+const { title, subtitle, wishes, signatures, contact, postmark, replay } = Astro.props;
 const pictureStars = [
   [14, 12], [30, 26], [52, 9], [72, 20], [88, 11], [20, 44], [82, 40], [62, 34], [40, 16], [92, 28],
 ];
@@ -34,8 +33,14 @@ const pictureStars = [
         {wishes.map((line) => <p>{line}</p>)}
       </div>
       <div class="ds-postcard__sign" data-reveal>
-        <p class="ds-postcard__signature">{signature}</p>
-        {signatureNote && <p class="ds-postcard__signature-note">{signatureNote}</p>}
+        <div class="ds-postcard__signers">
+          {signatures.map(({ name, note, tone }) => (
+            <div class={`ds-postcard__signer ds-postcard__signer--${tone}`}>
+              <p class="ds-postcard__signature">{name}</p>
+              {note && <p class="ds-postcard__signature-note">{note}</p>}
+            </div>
+          ))}
+        </div>
         {contact && <p class="ds-postcard__contact">{contact}</p>}
       </div>
       <button class="ds-postcard__replay" type="button" data-gift-replay data-reveal>

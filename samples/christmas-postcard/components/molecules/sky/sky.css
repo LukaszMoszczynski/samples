@@ -74,21 +74,55 @@
   height: 100%;
 }
 
-.ds-sky__hills {
+/* Gifts the sleigh drops into chimneys (a pool of three, reused) and the puff where each one lands. Hidden until the
+   script throws them. */
+.ds-sky__drops {
   position: absolute;
-  inset: auto 0 0;
-  width: 100%;
-  height: 18%;
+  inset: 0;
+  overflow: clip;
 }
 
-.ds-sky__hill--far {
-  fill: var(--palette-secondary-100);
-  opacity: 0.35;
+.ds-sky__parcel,
+.ds-sky__landing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  will-change: transform;
 }
 
-.ds-sky__hill--near {
-  fill: var(--palette-neutral-50);
-  opacity: 0.9;
+.ds-sky__parcel {
+  --parcel-ribbon: var(--palette-accent-400);
+  width: var(--size-16);
+  height: var(--size-16);
+  margin: calc(var(--size-16) / -2) 0 0 calc(var(--size-16) / -2);
+  border-radius: var(--space-2);
+  background:
+    linear-gradient(90deg, transparent 40%, var(--parcel-ribbon) 40% 60%, transparent 60%),
+    linear-gradient(0deg, transparent 40%, var(--parcel-ribbon) 40% 60%, transparent 60%),
+    var(--parcel-paper);
+  box-shadow: 0 0 var(--space-8) color-mix(in oklab, var(--palette-accent-400) 50%, transparent);
+}
+
+.ds-sky__parcel--red {
+  --parcel-paper: var(--palette-danger-700);
+}
+
+.ds-sky__parcel--green {
+  --parcel-paper: var(--palette-primary-600);
+}
+
+.ds-sky__parcel--gold {
+  --parcel-paper: var(--palette-accent-400);
+  --parcel-ribbon: var(--palette-danger-700);
+}
+
+.ds-sky__landing {
+  width: var(--size-40);
+  height: var(--size-40);
+  margin: calc(var(--size-40) / -2) 0 0 calc(var(--size-40) / -2);
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, var(--palette-accent-400), color-mix(in oklab, var(--palette-neutral-0) 60%, transparent) 45%, transparent);
 }
 
 @media (min-width: 720px) {

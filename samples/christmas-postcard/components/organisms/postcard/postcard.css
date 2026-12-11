@@ -114,12 +114,48 @@
 
 .ds-postcard__sign {
   display: grid;
+  justify-self: start;
   gap: var(--space-2);
   margin-top: var(--space-4);
 }
 
 .ds-postcard__sign p {
   margin: 0;
+}
+
+/* Two signatures side by side, each in its owner's colour, centred over the contact line (the block is as wide as
+   its widest line). */
+.ds-postcard__signers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8) var(--space-32);
+}
+
+.ds-postcard__signer {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.ds-postcard__signer--lukasz {
+  --signer-name: var(--palette-neutral-400);
+  --signer-note: var(--palette-neutral-400);
+}
+
+.ds-postcard__signer--daria {
+  --signer-name: var(--palette-secondary-50);
+  --signer-note: color-mix(in oklab, var(--palette-secondary-50) 45%, var(--palette-neutral-1000));
+}
+
+.ds-postcard__signer .ds-postcard__signature {
+  color: var(--signer-name);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-xl);
+}
+
+.ds-postcard__signer .ds-postcard__signature-note {
+  color: var(--signer-note);
 }
 
 .ds-postcard__signature-note {
@@ -133,6 +169,7 @@
 
 .ds-postcard__contact {
   margin-top: var(--space-6);
+  text-align: center;
   color: var(--palette-danger-700);
   font-weight: var(--font-weight-bold);
 }
@@ -232,6 +269,11 @@
 @media (min-width: 600px) {
   .ds-postcard {
     --postcard-picture-height: calc(var(--size-160) * 1.4);
+  }
+
+  .ds-postcard__signer .ds-postcard__signature-note {
+    letter-spacing: 0;
+    white-space: nowrap;
   }
 }
 
