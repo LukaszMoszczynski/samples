@@ -1,0 +1,20 @@
+{
+  "slug": "christmas-postcard-family",
+  "stack": "astro",
+  "lang": "pl",
+  "title": "Kartka świąteczna dla rodziny i\u00a0przyjaciół",
+  "pages": [
+    "index"
+  ],
+  "summary": "Rodzinna kartka świąteczna: prezent otwiera się z\u00a0wybuchem konfetti, a\u00a0w\u00a0środku czekają życzenia od całej czwórki.",
+  "direction": "Prezent o północy: granatowe nocne niebo, sosnowa zieleń, czerwień jarzębiny, ciepłe złoto, kremowy papier",
+  "tags": [
+    "Astro",
+    "GSAP",
+    "Ilustracje SVG",
+    "Interaktywna kartka"
+  ],
+  "date": "2026-12-11",
+  "unlisted": true,
+  "ogLabel": "Życzenia świąteczne"
+}

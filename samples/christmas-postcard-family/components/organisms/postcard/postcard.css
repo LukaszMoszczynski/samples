@@ -1,0 +1,279 @@
+/* Cream postcard with a gold foil frame. The outer .ds-postcard is the steady parent the tilt reads the pointer on;
+   the inner card tilts and flips. While the gift is closed the card waits invisible and inert. */
+.ds-postcard {
+  --postcard-picture-height: calc(var(--size-160) * 1.1);
+  width: min(100%, calc(var(--size-160) * 5.6));
+  perspective: calc(var(--size-160) * 8);
+}
+
+[data-gift="closed"] .ds-postcard {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ds-postcard__card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(circle at 15% 20%, color-mix(in oklab, var(--palette-neutral-100) 45%, transparent), transparent 40%),
+    radial-gradient(circle at 85% 90%, color-mix(in oklab, var(--palette-neutral-100) 55%, transparent), transparent 45%),
+    var(--palette-neutral-0);
+  color: var(--palette-neutral-900);
+  box-shadow:
+    inset 0 0 0 var(--space-6) var(--palette-neutral-0),
+    inset 0 0 0 var(--space-8) var(--palette-accent-500),
+    0 var(--space-24) var(--space-64) color-mix(in oklab, var(--palette-neutral-1000) 60%, transparent);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ds-postcard__picture {
+  position: relative;
+  height: var(--postcard-picture-height);
+  margin: var(--space-12) var(--space-12) 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 50% 30%, color-mix(in oklab, var(--palette-accent-400) 14%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--palette-secondary-950), var(--palette-secondary-700));
+}
+
+.ds-postcard__stars {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ds-postcard__star {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-postcard__tree {
+  position: absolute;
+  inset: 6% 0 0;
+  display: flex;
+  justify-content: center;
+}
+
+.ds-postcard__tree svg {
+  width: auto;
+  height: 100%;
+}
+
+.ds-postcard__message {
+  display: grid;
+  align-content: center;
+  gap: var(--space-8);
+  padding: var(--space-20) var(--space-24) var(--space-24);
+}
+
+.ds-postcard__title {
+  margin: 0;
+  padding-right: var(--space-56);
+  color: var(--palette-danger-700);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-style: italic;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-4xl);
+}
+
+.ds-postcard__title:focus {
+  outline: none;
+}
+
+.ds-postcard__title:focus-visible {
+  outline: var(--space-2) dashed var(--palette-accent-500);
+  outline-offset: var(--space-4);
+}
+
+.ds-postcard__subtitle {
+  margin: 0;
+  color: var(--palette-primary-600);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  line-height: var(--font-line-height-xl);
+}
+
+.ds-postcard__wishes {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.ds-postcard__wishes p {
+  margin: 0;
+}
+
+/* The family signature: one centred line (two on phones), every name in its own festive colour, all AA on cream. */
+.ds-postcard__sign {
+  justify-self: center;
+  margin: var(--space-8) 0 0;
+  color: var(--palette-neutral-900);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  line-height: var(--font-line-height-xl);
+  text-align: center;
+}
+
+.ds-postcard__name {
+  font-weight: var(--font-weight-bold);
+}
+
+.ds-postcard__name--berry {
+  color: var(--palette-danger-700);
+}
+
+.ds-postcard__name--pine {
+  color: var(--palette-primary-600);
+}
+
+.ds-postcard__name--gold {
+  color: var(--palette-secondary-50);
+}
+
+.ds-postcard__name--orange {
+  color: var(--palette-neutral-400);
+}
+
+.ds-postcard__replay {
+  display: none;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-8);
+  min-height: var(--size-44);
+  margin-top: var(--space-8);
+  padding: var(--space-8) var(--space-20);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--palette-primary-600);
+  color: var(--palette-neutral-0);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+  transition: background-color 0.2s ease, translate 0.2s ease;
+}
+
+/* The replay button only means something when the script can wrap the gift. */
+[data-gift] .ds-postcard__replay {
+  display: inline-flex;
+}
+
+.ds-postcard__replay:hover {
+  background: var(--palette-primary-800);
+  translate: 0 calc(var(--space-2) * -1);
+}
+
+.ds-postcard__replay:focus-visible {
+  outline: var(--space-3) solid var(--palette-accent-500);
+  outline-offset: var(--space-3);
+}
+
+.ds-postcard__replay-icon {
+  width: var(--size-18);
+  height: var(--size-18);
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.ds-postcard__stamp {
+  position: absolute;
+  top: calc(var(--postcard-picture-height) - var(--space-40));
+  right: var(--space-24);
+  width: var(--size-52);
+  padding: var(--space-4);
+  background: var(--palette-neutral-0);
+  outline: var(--space-3) dotted var(--palette-neutral-0);
+  outline-offset: calc(var(--space-2) * -1);
+  rotate: 4deg;
+  filter: drop-shadow(0 var(--space-2) var(--space-4) color-mix(in oklab, var(--palette-neutral-1000) 30%, transparent));
+}
+
+.ds-postcard__stamp-art {
+  aspect-ratio: 5 / 6;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--palette-secondary-700), var(--palette-secondary-600));
+}
+
+.ds-postcard__postmark {
+  position: absolute;
+  bottom: -32%;
+  left: -52%;
+  display: grid;
+  place-content: center;
+  width: var(--space-64);
+  aspect-ratio: 1;
+  margin: 0;
+  border: var(--space-2) solid var(--palette-neutral-600);
+  border-radius: var(--radius-full);
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--space-10);
+  line-height: var(--space-12);
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.7;
+  rotate: -14deg;
+}
+
+@media (min-width: 600px) {
+  .ds-postcard {
+    --postcard-picture-height: calc(var(--size-160) * 1.4);
+  }
+}
+
+@media (min-width: 900px) {
+  .ds-postcard__card {
+    grid-template-columns: 2fr 3fr;
+    grid-template-rows: none;
+    min-height: calc(var(--size-160) * 3.2);
+  }
+
+  .ds-postcard__picture {
+    height: auto;
+    margin: var(--space-16) 0 var(--space-16) var(--space-16);
+  }
+
+  .ds-postcard__tree {
+    inset: 10% 2% 2%;
+  }
+
+  .ds-postcard__message {
+    gap: var(--space-12);
+    padding: var(--space-48) var(--space-48) var(--space-40) var(--space-40);
+  }
+
+  .ds-postcard__title {
+    padding-right: var(--size-160);
+    font-size: calc(var(--font-size-4xl) * 1.25);
+    line-height: calc(var(--font-line-height-4xl) * 1.2);
+  }
+
+  .ds-postcard__wishes {
+    font-size: var(--font-size-lg);
+    line-height: var(--font-line-height-lg);
+  }
+
+  .ds-postcard__wishes p {
+    line-height: 1.6;
+  }
+
+  .ds-postcard__stamp {
+    top: var(--space-32);
+    right: var(--space-32);
+    width: calc(var(--size-40) * 2.2);
+  }
+
+}

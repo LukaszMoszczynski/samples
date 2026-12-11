@@ -1,0 +1,58 @@
+---
+// The postcard inside the gift: a night picture with the lit tree on one side, the greeting on the other, a stamp
+// where Santa waves, a family signature with every name in its own colour, and a button that wraps the gift again.
+// Complete without JS (then the replay button is hidden).
+import Tree from '../../atoms/tree/Tree.astro';
+import Santa from '../../atoms/santa/Santa.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  wishes: string[];
+  signatures: { name: string; tone: 'berry' | 'pine' | 'gold' | 'orange' }[];
+  postmark: string[];
+  replay: string;
+}
+const { title, subtitle, wishes, signatures, postmark, replay } = Astro.props;
+// "A, B, C i D": commas between names, "i" with a non-breaking space before the last one.
+const separatorAfter = (index: number) => {
+  if (index === signatures.length - 1) return '';
+  return index === signatures.length - 2 ? ' i\u00a0' : ', ';
+};
+const pictureStars = [
+  [14, 12], [30, 26], [52, 9], [72, 20], [88, 11], [20, 44], [82, 40], [62, 34], [40, 16], [92, 28],
+];
+---
+<div class="ds-postcard" data-postcard>
+  <article class="ds-postcard__card" data-postcard-card aria-labelledby="postcard-title">
+    <div class="ds-postcard__picture" aria-hidden="true">
+      <svg class="ds-postcard__stars" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" focusable="false">
+        {pictureStars.map(([x, y]) => <circle class="ds-postcard__star" data-star cx={x} cy={y} r="0.4" />)}
+      </svg>
+      <div class="ds-postcard__tree"><Tree /></div>
+    </div>
+    <div class="ds-postcard__message">
+      <h1 class="ds-postcard__title" id="postcard-title" tabindex="-1" data-card-heading data-reveal>{title}</h1>
+      <p class="ds-postcard__subtitle" data-reveal>{subtitle}</p>
+      <div class="ds-postcard__wishes" data-reveal>
+        {wishes.map((line) => <p>{line}</p>)}
+      </div>
+      <p class="ds-postcard__sign" data-reveal>
+        {signatures.map(({ name, tone }, index) => (
+          <Fragment><span class={`ds-postcard__name ds-postcard__name--${tone}`}>{name}</span>{separatorAfter(index)}</Fragment>
+        ))}
+      </p>
+      <button class="ds-postcard__replay" type="button" data-gift-replay data-reveal>
+        <svg class="ds-postcard__replay-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path d="M5 11a7 7 0 1 1 2 5" />
+          <path d="M5 5v6h6" />
+        </svg>
+        <span>{replay}</span>
+      </button>
+    </div>
+    <div class="ds-postcard__stamp" aria-hidden="true">
+      <div class="ds-postcard__stamp-art"><Santa variant="wave" /></div>
+      <p class="ds-postcard__postmark">{postmark.map((line) => <span>{line}</span>)}</p>
+    </div>
+  </article>
+</div>

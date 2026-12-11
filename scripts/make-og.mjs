@@ -98,7 +98,7 @@ try {
       brandName: isIndex ? 'Łukasz Moszczyński' : sample.title.split(' – ')[0],
       title: isIndex ? 'Przykładowe strony' : read.title,
       summary: isIndex ? read.description : sample.summary ?? read.description,
-      label: isIndex ? 'Strony pod konkretne briefy' : 'Przykładowa strona',
+      label: isIndex ? 'Strony pod konkretne briefy' : (sample?.ogLabel ?? 'Przykładowa strona'),
       shot,
     });
     if (isIndex) Object.assign(read.colours, { dark: '#161a22', primary: '#d92558', accent: '#e6b874' });

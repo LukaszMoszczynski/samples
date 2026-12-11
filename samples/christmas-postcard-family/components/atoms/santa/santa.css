@@ -1,0 +1,117 @@
+/* Santa's paint: berry red suit, cream fur, gold trim, pine mittens, brown reindeer. Strokes are in the drawing's
+   own units (no non-scaling strokes). */
+.ds-santa {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ds-santa__red,
+.ds-santa__body {
+  fill: var(--palette-danger-700);
+}
+
+.ds-santa__white {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-santa__skin {
+  fill: color-mix(in oklab, var(--palette-neutral-50) 78%, var(--palette-danger-400));
+}
+
+.ds-santa__cheek {
+  fill: var(--palette-danger-400);
+  opacity: 0.55;
+}
+
+.ds-santa__nose-soft {
+  fill: color-mix(in oklab, var(--palette-neutral-50) 55%, var(--palette-danger-400));
+}
+
+.ds-santa__ink {
+  fill: var(--palette-neutral-900);
+}
+
+.ds-santa__buckle {
+  fill: none;
+  stroke: var(--palette-accent-400);
+  stroke-width: 2.5;
+}
+
+.ds-santa__brown {
+  fill: var(--palette-neutral-600);
+}
+
+.ds-santa__nose {
+  fill: var(--palette-danger-400);
+}
+
+.ds-santa__sack {
+  fill: var(--palette-primary-600);
+}
+
+.ds-santa__sack-tie,
+.ds-santa__rein,
+.ds-santa__harness,
+.ds-santa__trim,
+.ds-santa__runner {
+  fill: none;
+  stroke: var(--palette-accent-400);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.ds-santa__trim {
+  stroke-width: 4;
+}
+
+.ds-santa__runner {
+  stroke-width: 3.5;
+}
+
+.ds-santa__rein {
+  stroke-width: 1.2;
+  opacity: 0.85;
+}
+
+.ds-santa__antler,
+.ds-santa__tail {
+  fill: none;
+  stroke: var(--palette-neutral-100);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.ds-santa__limb {
+  fill: none;
+  stroke: var(--palette-neutral-600);
+  stroke-linecap: round;
+  stroke-width: 3.5;
+}
+
+.ds-santa__sleeve {
+  fill: none;
+  stroke: var(--palette-danger-700);
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.ds-santa--wave .ds-santa__sleeve {
+  stroke-width: 11;
+}
+
+.ds-santa__mitten {
+  fill: var(--palette-primary-600);
+}
+
+.ds-santa__brim {
+  fill: none;
+  stroke: var(--palette-neutral-0);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.ds-santa__brim--wide {
+  stroke-width: 8;
+}

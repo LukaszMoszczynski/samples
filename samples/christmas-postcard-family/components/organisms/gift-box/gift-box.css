@@ -1,0 +1,181 @@
+/* The gift box. Proportions come from percentages of the box width (padding and aspect ratios), so it scales as one
+   piece. The wrapper (.ds-gift) is the steady parent the tilt reads the pointer on. */
+.ds-gift {
+  position: relative;
+  display: none;
+  justify-items: center;
+  gap: var(--space-24);
+  width: min(100%, calc(var(--size-160) * 2));
+  perspective: calc(var(--size-160) * 6);
+}
+
+[data-gift]:not([data-gift="open"]) .ds-gift {
+  display: grid;
+}
+
+.ds-gift__glow {
+  position: absolute;
+  inset: -20% -30% 0;
+  z-index: -1;
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--palette-accent-400) 38%, transparent), transparent);
+  pointer-events: none;
+}
+
+.ds-gift__button {
+  display: block;
+  width: 78%;
+  padding: var(--space-16);
+  border: 0;
+  border-radius: var(--radius-2xl);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ds-gift__button:focus-visible {
+  outline: var(--space-3) solid var(--palette-accent-400);
+  outline-offset: var(--space-4);
+}
+
+.ds-gift__box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.ds-gift__bow {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 62%;
+  margin-bottom: -12%;
+  overflow: visible;
+}
+
+.ds-gift__ribbon-paint,
+.ds-gift__tail {
+  fill: var(--palette-accent-400);
+  stroke: var(--palette-accent-500);
+  stroke-width: 1.5;
+}
+
+.ds-gift__ribbon-fold {
+  fill: var(--palette-accent-500);
+  opacity: 0.7;
+}
+
+.ds-gift__loop,
+.ds-gift__tail,
+.ds-gift__knot {
+  transform-box: fill-box;
+}
+
+.ds-gift__lid {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 112%;
+  aspect-ratio: 112 / 22;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(90deg, transparent 0 43%, var(--palette-accent-400) 43% 57%, transparent 57%),
+    linear-gradient(180deg, color-mix(in oklab, var(--palette-danger-700) 86%, var(--palette-neutral-0)), var(--palette-danger-700));
+  box-shadow: 0 var(--space-6) var(--space-12) color-mix(in oklab, var(--palette-neutral-1000) 45%, transparent);
+}
+
+.ds-gift__base {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 100 / 78;
+}
+
+.ds-gift__wall {
+  display: block;
+  flex: 1 1 50%;
+  background-color: var(--palette-danger-700);
+  background-image:
+    radial-gradient(circle, color-mix(in oklab, var(--palette-accent-400) 55%, transparent) 0 var(--space-3), transparent calc(var(--space-3) + 1px)),
+    linear-gradient(180deg, color-mix(in oklab, var(--palette-neutral-1000) 30%, transparent), transparent 22%);
+  background-size: var(--size-24) var(--size-24), 100% 100%;
+}
+
+.ds-gift__wall--left {
+  border-radius: 0 0 0 var(--radius-sm);
+  background-image:
+    linear-gradient(90deg, transparent 0 86%, var(--palette-accent-400) 86%),
+    radial-gradient(circle, color-mix(in oklab, var(--palette-accent-400) 55%, transparent) 0 var(--space-3), transparent calc(var(--space-3) + 1px)),
+    linear-gradient(180deg, color-mix(in oklab, var(--palette-neutral-1000) 30%, transparent), transparent 22%);
+  background-size: 100% 100%, var(--size-24) var(--size-24), 100% 100%;
+  transform-origin: 0 100%;
+}
+
+.ds-gift__wall--right {
+  border-radius: 0 0 var(--radius-sm) 0;
+  background-image:
+    linear-gradient(90deg, var(--palette-accent-400) 0 14%, transparent 14%),
+    radial-gradient(circle, color-mix(in oklab, var(--palette-accent-400) 55%, transparent) 0 var(--space-3), transparent calc(var(--space-3) + 1px)),
+    linear-gradient(180deg, color-mix(in oklab, var(--palette-neutral-1000) 22%, transparent), transparent 22%),
+    linear-gradient(90deg, transparent, color-mix(in oklab, var(--palette-neutral-1000) 18%, transparent));
+  background-size: 100% 100%, var(--size-24) var(--size-24), 100% 100%, 100% 100%;
+  transform-origin: 100% 100%;
+}
+
+/* The tag hangs on a string from the lid's right corner. */
+.ds-gift__tag {
+  position: absolute;
+  top: 30%;
+  right: -16%;
+  z-index: 4;
+  display: grid;
+  justify-items: center;
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-20);
+  background: var(--palette-neutral-0);
+  color: var(--palette-danger-700);
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
+  transform: rotate(10deg);
+  transform-origin: 0 50%;
+  filter: drop-shadow(0 var(--space-4) var(--space-6) color-mix(in oklab, var(--palette-neutral-1000) 40%, transparent));
+}
+
+.ds-gift__tag::before {
+  position: absolute;
+  top: 50%;
+  left: 7%;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--palette-danger-700);
+  content: "";
+  translate: -50% -50%;
+}
+
+.ds-gift__tag-top {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  letter-spacing: var(--space-1);
+  text-transform: uppercase;
+}
+
+.ds-gift__tag-text {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-line-height-xl);
+  white-space: nowrap;
+}
+
+.ds-gift__hint {
+  margin: 0;
+  color: var(--palette-neutral-100);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  letter-spacing: var(--space-2);
+  text-transform: uppercase;
+}

@@ -1,0 +1,111 @@
+/* One screen: fixed to the visible viewport (follows the phone's toolbars like 100dvh), clipped sideways, scrolling
+   inside only when a very short screen cannot hold the card. */
+.ds-stage {
+  position: fixed;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  isolation: isolate;
+  background: var(--palette-secondary-950);
+}
+
+.ds-stage__snow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ds-stage__centre {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-height: 100%;
+  padding: var(--space-64) var(--space-16) var(--space-64);
+  perspective: calc(var(--size-160) * 8);
+}
+
+/* The gift and the postcard share the centre cell. */
+.ds-stage__centre > * {
+  grid-area: 1 / 1;
+}
+
+.ds-stage__burst {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: clip;
+  pointer-events: none;
+}
+
+@media (min-width: 720px) {
+  .ds-stage__centre {
+    padding: var(--space-48) var(--space-gutter);
+  }
+}
+
+/* Burst pieces, made by the script at the lid: confetti, smoke puffs and gold sparks. */
+.ds-burst__piece,
+.ds-burst__puff,
+.ds-burst__spark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform, opacity;
+}
+
+.ds-burst__piece {
+  width: var(--space-8);
+  height: var(--space-14);
+  border-radius: var(--space-2);
+}
+
+.ds-burst__piece--round {
+  width: var(--space-10);
+  height: var(--space-10);
+  border-radius: var(--radius-full);
+}
+
+.ds-burst__piece--red {
+  background: var(--palette-danger-400);
+}
+
+.ds-burst__piece--gold {
+  background: var(--palette-accent-400);
+}
+
+.ds-burst__piece--green {
+  background: var(--palette-primary-400);
+}
+
+.ds-burst__piece--cream {
+  background: var(--palette-neutral-0);
+}
+
+.ds-burst__puff {
+  width: var(--size-160);
+  height: var(--size-160);
+  margin: calc(var(--size-160) / -2) 0 0 calc(var(--size-160) / -2);
+  border-radius: var(--radius-full);
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--palette-neutral-0) 85%, transparent), transparent);
+  filter: blur(var(--space-6));
+}
+
+.ds-burst__spark {
+  width: var(--size-24);
+  height: var(--size-24);
+  margin: calc(var(--size-24) / -2) 0 0 calc(var(--size-24) / -2);
+  background: var(--palette-accent-400);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+/* On tall desktop screens the card sits higher, so the town stays in view below it. */
+@media (min-width: 900px) and (min-height: 700px) {
+  .ds-stage__centre {
+    padding-block: var(--space-32) calc(var(--size-160) * 1.25);
+  }
+}

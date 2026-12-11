@@ -1,0 +1,41 @@
+/* Page base: one screen, no page scroll (the stage is fixed to the visible viewport and scrolls inside only on very
+   short screens), the night ground, focus ring and the motion start states. */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--palette-secondary-950);
+}
+
+body {
+  overflow-x: clip;
+  color: var(--palette-neutral-0);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+:focus-visible {
+  outline: var(--space-3) solid var(--palette-accent-400);
+  outline-offset: var(--space-4);
+}
+
+.ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Entrance targets start hidden from the first paint while the script is coming (html[data-motion], set in the head
+   only without reduced motion; removed after 4 s if the script never says ready). */
+[data-motion] [data-reveal] {
+  opacity: 0;
+}
+
+/* Anything marked hidden stays hidden, whatever display a component sets. */
+[hidden] {
+  display: none !important;
+}

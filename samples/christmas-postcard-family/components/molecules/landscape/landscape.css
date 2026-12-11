@@ -1,0 +1,114 @@
+/* Winter landscape: forests fade into the night (far = misty navy, mid = pine in shadow), the town glows warm, the
+   snow in front is cream. Strokes use the drawing's own units. */
+.ds-landscape {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: 27%;
+}
+
+.ds-landscape__hill--far {
+  fill: color-mix(in oklab, var(--palette-secondary-100) 55%, var(--palette-secondary-800));
+}
+
+.ds-landscape__hill--mid {
+  fill: color-mix(in oklab, var(--palette-neutral-50) 70%, var(--palette-secondary-600));
+}
+
+.ds-landscape__forest--far {
+  fill: color-mix(in oklab, var(--palette-secondary-600) 70%, var(--palette-secondary-900));
+}
+
+.ds-landscape__forest--mid {
+  fill: color-mix(in oklab, var(--palette-primary-800) 60%, var(--palette-secondary-900));
+}
+
+.ds-landscape__forest--near {
+  fill: color-mix(in oklab, var(--palette-primary-800) 70%, var(--palette-neutral-1000));
+}
+
+.ds-landscape__house--red {
+  --house-wall: color-mix(in oklab, var(--palette-danger-700) 70%, var(--palette-secondary-900));
+}
+
+.ds-landscape__house--blue {
+  --house-wall: var(--palette-secondary-600);
+}
+
+.ds-landscape__house--brown {
+  --house-wall: color-mix(in oklab, var(--palette-neutral-600) 85%, var(--palette-secondary-900));
+}
+
+.ds-landscape__house--green {
+  --house-wall: color-mix(in oklab, var(--palette-primary-600) 75%, var(--palette-secondary-900));
+}
+
+.ds-landscape__house--cream {
+  --house-wall: color-mix(in oklab, var(--palette-neutral-100) 80%, var(--palette-secondary-600));
+}
+
+.ds-landscape__wall {
+  fill: var(--house-wall);
+}
+
+.ds-landscape__roof {
+  fill: var(--palette-secondary-900);
+}
+
+.ds-landscape__roof-snow {
+  fill: none;
+  stroke: var(--palette-neutral-0);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+
+.ds-landscape__chimney {
+  fill: color-mix(in oklab, var(--palette-danger-700) 45%, var(--palette-secondary-900));
+}
+
+.ds-landscape__snow {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-landscape__smoke {
+  fill: var(--palette-secondary-100);
+  opacity: 0.35;
+}
+
+.ds-landscape__smoke circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ds-landscape__window {
+  fill: var(--palette-accent-400);
+  filter: drop-shadow(0 0 var(--space-4) color-mix(in oklab, var(--palette-accent-400) 80%, transparent));
+}
+
+.ds-landscape__door {
+  fill: var(--palette-secondary-950);
+}
+
+.ds-landscape__cross {
+  fill: none;
+  stroke: var(--palette-accent-400);
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.ds-landscape__ground {
+  fill: var(--palette-neutral-50);
+}
+
+.ds-landscape__ground-shade {
+  fill: var(--palette-neutral-100);
+  opacity: 0.7;
+}
+
+@media (min-width: 900px) {
+  .ds-landscape {
+    height: 32%;
+  }
+}

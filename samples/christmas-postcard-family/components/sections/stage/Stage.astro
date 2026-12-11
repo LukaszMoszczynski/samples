@@ -1,0 +1,13 @@
+---
+// The one-screen stage: the night sky behind, falling snow, the gift and the postcard stacked in one centre cell,
+// and a clipped layer for the confetti burst (nothing flung past the edge can widen the page).
+import Sky from '../../molecules/sky/Sky.astro';
+---
+<main class="ds-stage" data-stage>
+  <Sky />
+  <canvas class="ds-stage__snow" data-snow aria-hidden="true"></canvas>
+  <div class="ds-stage__centre">
+    <slot />
+  </div>
+  <div class="ds-stage__burst" data-burst aria-hidden="true"></div>
+</main>

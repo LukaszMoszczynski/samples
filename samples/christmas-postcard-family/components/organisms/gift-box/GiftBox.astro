@@ -1,0 +1,43 @@
+---
+// The closed gift: a berry box with a gold ribbon, a bow and a tag. The whole box is one real button; its accessible
+// name repeats the tag's words. Shown only when the script can open it (html[data-gift]); without JS the postcard
+// is simply there.
+interface Props {
+  tagTop: string;
+  tagText: string;
+  name: string;
+  hint: string;
+}
+const { tagTop, tagText, name, hint } = Astro.props;
+---
+<div class="ds-gift" data-gift-scene>
+  <span class="ds-gift__glow" data-gift-glow aria-hidden="true"></span>
+  <button class="ds-gift__button" type="button" data-gift-open>
+    <span class="ds-visually-hidden">{name}</span>
+    <span class="ds-gift__box" data-gift-box data-reveal aria-hidden="true">
+      <svg class="ds-gift__bow" data-gift-bow viewBox="0 0 140 80" focusable="false">
+        <path class="ds-gift__tail" data-bow-tail d="M64 46 L42 80 L52 76 L58 80 L72 48Z" />
+        <path class="ds-gift__tail" data-bow-tail d="M76 46 L98 80 L88 76 L82 80 L68 48Z" />
+        <g class="ds-gift__loop" data-bow-loop>
+          <path class="ds-gift__ribbon-paint" d="M70 44 C42 6 4 12 10 36 C14 56 44 54 70 44Z" />
+          <path class="ds-gift__ribbon-fold" d="M66 42 C46 22 22 20 22 34 C24 44 44 46 66 42Z" />
+        </g>
+        <g class="ds-gift__loop" data-bow-loop>
+          <path class="ds-gift__ribbon-paint" d="M70 44 C98 6 136 12 130 36 C126 56 96 54 70 44Z" />
+          <path class="ds-gift__ribbon-fold" d="M74 42 C94 22 118 20 118 34 C116 44 96 46 74 42Z" />
+        </g>
+        <ellipse class="ds-gift__ribbon-paint ds-gift__knot" data-bow-knot cx="70" cy="44" rx="11" ry="10" />
+      </svg>
+      <span class="ds-gift__lid" data-gift-lid></span>
+      <span class="ds-gift__base">
+        <span class="ds-gift__wall ds-gift__wall--left" data-gift-wall="left"></span>
+        <span class="ds-gift__wall ds-gift__wall--right" data-gift-wall="right"></span>
+      </span>
+      <span class="ds-gift__tag" data-gift-tag>
+        <span class="ds-gift__tag-top">{tagTop}</span>
+        <span class="ds-gift__tag-text">{tagText}</span>
+      </span>
+    </span>
+  </button>
+  <p class="ds-gift__hint" data-gift-hint data-reveal>{hint}</p>
+</div>
