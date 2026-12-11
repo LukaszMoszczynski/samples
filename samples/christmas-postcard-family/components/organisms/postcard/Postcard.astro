@@ -4,6 +4,7 @@
 // Complete without JS (then the replay button is hidden).
 import Tree from '../../atoms/tree/Tree.astro';
 import Santa from '../../atoms/santa/Santa.astro';
+import Signature from '../../atoms/signature/Signature.astro';
 
 interface Props {
   title: string;
@@ -14,11 +15,18 @@ interface Props {
   replay: string;
 }
 const { title, subtitle, wishes, signatures, postmark, replay } = Astro.props;
-// "A, B, C i D": commas between names, "i" with a non-breaking space before the last one.
-const separatorAfter = (index: number) => {
-  if (index === signatures.length - 1) return '';
-  return index === signatures.length - 2 ? ' i\u00a0' : ', ';
-};
+// "A, B, C i D": commas between names, "i" with a non-breaking space before the last one. The text is read from the
+// hidden span; the drawn words wrap as groups (a name with its comma, "i" with the last name).
+const last = signatures.length - 1;
+const signatureText = signatures
+  .map(({ name }, index) => (index === last ? name : `${name}${index === last - 1 ? ' i\u00a0' : ', '}`))
+  .join('');
+const signatureGroups = signatures.map(({ name, tone }, index) => ({
+  name,
+  tone,
+  before: index === last && last > 0 ? 'i' : null,
+  after: index < last - 1 ? ',' : null,
+}));
 const pictureStars = [
   [14, 12], [30, 26], [52, 9], [72, 20], [88, 11], [20, 44], [82, 40], [62, 34], [40, 16], [92, 28],
 ];
@@ -37,10 +45,17 @@ const pictureStars = [
       <div class="ds-postcard__wishes" data-reveal>
         {wishes.map((line) => <p>{line}</p>)}
       </div>
-      <p class="ds-postcard__sign" data-reveal>
-        {signatures.map(({ name, tone }, index) => (
-          <Fragment><span class={`ds-postcard__name ds-postcard__name--${tone}`}>{name}</span>{separatorAfter(index)}</Fragment>
-        ))}
+      <p class="ds-postcard__sign" data-signature data-reveal>
+        <span class="ds-visually-hidden">{signatureText}</span>
+        <span class="ds-postcard__written" aria-hidden="true">
+          {signatureGroups.map(({ name, tone, before, after }) => (
+            <span class="ds-postcard__group">
+              {before && <Signature text={before} kind="separator" />}
+              <span class={`ds-postcard__name ds-postcard__name--${tone}`}><Signature text={name} /></span>
+              {after && <Signature text={after} kind="separator" />}
+            </span>
+          ))}
+        </span>
       </p>
       <button class="ds-postcard__replay" type="button" data-gift-replay data-reveal>
         <svg class="ds-postcard__replay-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">

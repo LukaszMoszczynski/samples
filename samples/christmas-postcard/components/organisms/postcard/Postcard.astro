@@ -3,6 +3,7 @@
 // where Santa waves, two signatures in their owners' colours, and a button that wraps the gift again. Complete without JS (then the replay button is hidden).
 import Tree from '../../atoms/tree/Tree.astro';
 import Santa from '../../atoms/santa/Santa.astro';
+import Signature from '../../atoms/signature/Signature.astro';
 
 interface Props {
   title: string;
@@ -32,11 +33,11 @@ const pictureStars = [
       <div class="ds-postcard__wishes" data-reveal>
         {wishes.map((line) => <p>{line}</p>)}
       </div>
-      <div class="ds-postcard__sign" data-reveal>
+      <div class="ds-postcard__sign" data-signature data-reveal>
         <div class="ds-postcard__signers">
           {signatures.map(({ name, note, tone }) => (
             <div class={`ds-postcard__signer ds-postcard__signer--${tone}`}>
-              <p class="ds-postcard__signature">{name}</p>
+              <p class="ds-postcard__signature"><span class="ds-visually-hidden">{name}</span><Signature text={name} /></p>
               {note && <p class="ds-postcard__signature-note">{note}</p>}
             </div>
           ))}

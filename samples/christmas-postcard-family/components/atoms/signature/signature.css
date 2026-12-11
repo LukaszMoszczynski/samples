@@ -1,0 +1,29 @@
+/* A drawn signature word, sized like the text it replaces: the box runs from the font's ascender to its descender
+   (1.333 em in Playfair Display), sitting on the baseline. The stroke width is in glyph units (1000 per em). */
+.ds-signature {
+  --signature-size: var(--font-size-xl);
+  display: block;
+  width: auto;
+  height: calc(var(--signature-size) * 1.333);
+  overflow: visible;
+}
+
+.ds-signature__glyph {
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 16;
+}
+
+/* With motion the words wait unwritten from the first paint; the script writes them once the card is open. */
+[data-motion] .ds-signature__glyph {
+  fill-opacity: 0;
+  stroke-dashoffset: 1000;
+}
+
+[data-motion] .ds-signature--separator {
+  opacity: 0;
+}

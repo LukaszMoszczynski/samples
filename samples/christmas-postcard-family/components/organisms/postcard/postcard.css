@@ -128,6 +128,24 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* The drawn line: groups wrap like words (a name with its comma, "i" with the last name). */
+.ds-postcard__written {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: var(--space-8);
+}
+
+.ds-postcard__group {
+  display: inline-flex;
+  align-items: flex-end;
+  column-gap: var(--space-2);
+}
+
+.ds-postcard__group .ds-signature--separator + .ds-postcard__name {
+  margin-left: var(--space-6);
+}
+
 .ds-postcard__name--berry {
   color: var(--palette-danger-700);
 }

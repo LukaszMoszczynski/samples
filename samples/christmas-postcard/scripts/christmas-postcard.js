@@ -153,10 +153,68 @@ function burst() {
 
 // --- Open and wrap again ------------------------------------------------------------------------------------------------
 
+// --- Signatures: each name writes itself like a pen, one after another ----------------------------------------------
+// The names are glyph outlines (see components/atoms/signature). A glyph's outline draws (dash 1000 → 0), its fill
+// follows just behind the pen; separators ("," and "i") simply fade in between the names. Replays on every opening.
+const signatureBlock = card.querySelector('[data-signature]');
+const signatureWords = signatureBlock ? [...signatureBlock.querySelectorAll('[data-signature-name], [data-signature-separator]')] : [];
+const signatureGlyphs = signatureWords.flatMap((word) => [...word.querySelectorAll('[data-glyph]')]);
+const SIGNATURE_PAUSE = 0.25;
+// The pen line is drawn a little heavier than the finished outline (glyph units, 1000 per em), then settles.
+const PEN_WIDTH = 40;
+const INK_WIDTH = 16;
+let signatureTimeline = null;
+
+// About 0.8 s for a short name, up to 1.4 s for a long one.
+const nameDuration = (glyphCount) => Math.min(1.4, Math.max(0.8, 0.3 + glyphCount * 0.16));
+
+function resetSignatures() {
+  if (!signatureBlock) return;
+  signatureTimeline?.kill();
+  signatureTimeline = null;
+  signatureBlock.removeAttribute('data-signature-done');
+  gsap.set(signatureGlyphs, { strokeDashoffset: 1000, fillOpacity: 0, strokeWidth: PEN_WIDTH });
+  gsap.set(signatureWords.filter((word) => word.hasAttribute('data-signature-separator')), { opacity: 0 });
+}
+
+function showSignatures() {
+  if (!signatureBlock) return;
+  signatureTimeline?.kill();
+  gsap.set(signatureGlyphs, { strokeDashoffset: 0, fillOpacity: 1, strokeWidth: INK_WIDTH });
+  gsap.set(signatureWords, { opacity: 1 });
+  signatureBlock.setAttribute('data-signature-done', '');
+}
+
+function writeSignatures() {
+  if (!signatureBlock) return;
+  resetSignatures();
+  signatureTimeline = gsap.timeline({ onComplete: () => signatureBlock.setAttribute('data-signature-done', '') });
+  signatureWords.forEach((word, index) => {
+    // A separator ("," or "i") is the pause itself: it fades in between two names.
+    const afterSeparator = index > 0 && signatureWords[index - 1].hasAttribute('data-signature-separator');
+    const gap = index && !afterSeparator ? SIGNATURE_PAUSE : 0.05;
+    if (word.hasAttribute('data-signature-separator')) {
+      gsap.set(word.querySelectorAll('[data-glyph]'), { strokeDashoffset: 0, fillOpacity: 1, strokeWidth: INK_WIDTH });
+      signatureTimeline.fromTo(word, { opacity: 0 }, { opacity: 1, duration: 0.25, ease: 'power1.out' }, '>+0.05');
+      return;
+    }
+    const glyphs = [...word.querySelectorAll('[data-glyph]')];
+    const step = nameDuration(glyphs.length) / glyphs.length;
+    signatureTimeline.addLabel(`name${index}`, `>+${gap}`);
+    glyphs.forEach((glyph, glyphIndex) => {
+      const start = `name${index}+=${glyphIndex * step}`;
+      signatureTimeline
+        .fromTo(glyph, { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: step * 1.6, ease: 'none' }, start)
+        .fromTo(glyph, { fillOpacity: 0, strokeWidth: PEN_WIDTH }, { fillOpacity: 1, strokeWidth: INK_WIDTH, duration: step * 1.1, ease: 'power1.in' }, `${start}+=${step * 1.1}`);
+    });
+  });
+}
+
 function openGift() {
   if (giftState() !== 'closed') return;
   if (reduceMotion) {
     setGiftState('open');
+    showSignatures();
     card.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease-out' });
     focusQuietly(heading);
     return;
@@ -165,6 +223,7 @@ function openGift() {
   gsap.killTweensOf(card);
   gsap.set(card, { autoAlpha: 0 });
   gsap.set(cardLines, { autoAlpha: 0 });
+  resetSignatures();
   setGiftState('opening');
 
   const lift = Math.max(window.innerHeight * 0.7, 360);
@@ -198,6 +257,7 @@ function openGift() {
 
 function finishOpening() {
   setGiftState('open');
+  writeSignatures();
   focusQuietly(heading);
 }
 
@@ -228,6 +288,7 @@ function wrapAgain() {
 
 function finishWrapping() {
   setGiftState('closed');
+  resetSignatures();
   gsap.set(card, { clearProps: 'transform,opacity,visibility' });
   focusQuietly(openButton);
   startIdle();
@@ -437,6 +498,7 @@ function waveSanta() {
 
 // --- Start -------------------------------------------------------------------------------------------------------------
 
+if (reduceMotion) showSignatures();
 if (!reduceMotion) {
   twinkleStars();
   blinkLights();
@@ -445,7 +507,7 @@ if (!reduceMotion) {
   waveSanta();
   gsap.fromTo('[data-moon]', { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 1.4, ease: 'power2.out' });
   if (startsOpen) {
-    gsap.fromTo(cardLines, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' });
+    gsap.fromTo(cardLines, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out', onComplete: writeSignatures });
   } else {
     gsap.fromTo(box, { y: -90, autoAlpha: 0, rotation: -8 }, { y: 0, autoAlpha: 1, rotation: 0, duration: 1.1, delay: 0.2, ease: 'bounce.out' });
     gsap.fromTo(hint, { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.6, delay: 1.1, ease: 'power2.out' });

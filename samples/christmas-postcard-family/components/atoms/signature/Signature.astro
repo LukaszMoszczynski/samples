@@ -1,0 +1,19 @@
+---
+// One signature word drawn from the font's own glyph outlines (signature-paths.json, made by
+// tools/make-signature-paths.mjs), so the script can write it like a pen: each glyph's outline draws, then its fill
+// follows. Decorative: the real text sits in a visually hidden span next to it.
+import paths from './signature-paths.json';
+
+interface Props {
+  text: string;
+  kind?: 'name' | 'separator';
+}
+const { text, kind = 'name' } = Astro.props;
+const token = paths.tokens[text as keyof typeof paths.tokens];
+if (!token) throw new Error(`no glyph outlines for "${text}": run tools/make-signature-paths.mjs`);
+const height = paths.ascender - paths.descender;
+const hook = kind === 'name' ? { 'data-signature-name': text } : { 'data-signature-separator': text };
+---
+<svg class={`ds-signature ds-signature--${kind}`} viewBox={`0 ${-paths.ascender} ${token.width} ${height}`} focusable="false" aria-hidden="true" {...hook}>
+  {token.glyphs.map(({ d }) => <path class="ds-signature__glyph" data-glyph d={d} pathLength="1000" />)}
+</svg>
