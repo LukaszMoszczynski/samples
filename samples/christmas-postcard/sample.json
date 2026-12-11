@@ -1,18 +1,18 @@
 {
   "slug": "christmas-postcard",
   "stack": "astro",
-  "lang": "en",
-  "title": "Christmas postcard",
+  "lang": "pl",
+  "title": "Kartka świąteczna",
   "pages": [
     "index"
   ],
-  "summary": "A one-screen Christmas card: a gift box under the night sky bursts open into a postcard with a lit tree, falling snow and Santa’s sleigh.",
-  "direction": "Midnight gift: navy night sky, pine green, berry red, warm gold foil, cream card paper",
+  "summary": "Świąteczna kartka na jeden ekran: prezent pod nocnym niebem otwiera się z\u00a0wybuchem konfetti, a\u00a0w\u00a0środku czeka obrazek z\u00a0choinką, śniegiem i\u00a0saniami Mikołaja.",
+  "direction": "Prezent o północy: granatowe nocne niebo, sosnowa zieleń, czerwień jarzębiny, ciepłe złoto, kremowy papier",
   "tags": [
     "Astro",
     "GSAP",
-    "SVG illustration",
-    "Interactive"
+    "Ilustracje SVG",
+    "Interaktywna kartka"
   ],
   "date": "2026-12-11"
 }

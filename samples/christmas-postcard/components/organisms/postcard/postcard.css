@@ -112,8 +112,32 @@
   margin: 0;
 }
 
+.ds-postcard__sign {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.ds-postcard__sign p {
+  margin: 0;
+}
+
+.ds-postcard__signature-note {
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+  letter-spacing: var(--space-1);
+  text-transform: uppercase;
+}
+
+.ds-postcard__contact {
+  margin-top: var(--space-6);
+  color: var(--palette-danger-700);
+  font-weight: var(--font-weight-bold);
+}
+
 .ds-postcard__signature {
-  margin: var(--space-4) 0 0;
   color: var(--palette-primary-800);
   font-family: var(--font-heading);
   font-size: var(--font-size-lg);

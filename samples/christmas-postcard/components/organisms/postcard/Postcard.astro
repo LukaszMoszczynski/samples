@@ -9,10 +9,12 @@ interface Props {
   subtitle: string;
   wishes: string[];
   signature: string;
+  signatureNote?: string;
+  contact?: string;
   postmark: string[];
   replay: string;
 }
-const { title, subtitle, wishes, signature, postmark, replay } = Astro.props;
+const { title, subtitle, wishes, signature, signatureNote, contact, postmark, replay } = Astro.props;
 const pictureStars = [
   [14, 12], [30, 26], [52, 9], [72, 20], [88, 11], [20, 44], [82, 40], [62, 34], [40, 16], [92, 28],
 ];
@@ -31,7 +33,11 @@ const pictureStars = [
       <div class="ds-postcard__wishes" data-reveal>
         {wishes.map((line) => <p>{line}</p>)}
       </div>
-      <p class="ds-postcard__signature" data-reveal>{signature}</p>
+      <div class="ds-postcard__sign" data-reveal>
+        <p class="ds-postcard__signature">{signature}</p>
+        {signatureNote && <p class="ds-postcard__signature-note">{signatureNote}</p>}
+        {contact && <p class="ds-postcard__contact">{contact}</p>}
+      </div>
       <button class="ds-postcard__replay" type="button" data-gift-replay data-reveal>
         <svg class="ds-postcard__replay-icon" viewBox="0 0 24 24" focusable="false" aria-hidden="true">
           <path d="M5 11a7 7 0 1 1 2 5" />

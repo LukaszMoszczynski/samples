@@ -6,8 +6,12 @@ twinkling stars and Santa's sleigh. All art is drawn in SVG for this card (no ph
 
 **Stack:** Astro (no CMS needed), tokens from the design system (`ds/VERSION` names the commit).
 
+**Language:** Polish (`lang="pl"`), with Polish typography: non-breaking spaces after one-letter words. All three
+fonts load with the latin-ext subset (ą ę ł ś ż ź ć ń ó). The floating samples menu is left out of this card, so it
+stays one clean screen.
+
 ## Visual direction
-Midnight gift: navy night sky, pine green, berry red, warm gold foil, cream card paper. Playfair Display (italic)
+Midnight gift (Północny prezent): navy night sky, pine green, berry red, warm gold foil, cream card paper. Playfair Display (italic)
 headings, Nunito text, Courier Prime for the tag and postmark.
 
 ## Motion (GSAP, `scripts/christmas-postcard.js`)
@@ -19,7 +23,7 @@ headings, Nunito text, Courier Prime for the tag and postmark.
 - On the card: the tree lights chase in a loop, the star pulses, Santa waves from the stamp, the card tilts slightly.
 - Always: stars twinkle, snow falls on a canvas (45 flakes on phones, up to 130 on desktop, paused in background
   tabs), Santa's sleigh with two reindeer crosses the sky past the moon in a loop.
-- "Wrap it again" packs everything back and returns focus to the gift.
+- "Zapakuj ponownie" (wrap it again) packs everything back and returns focus to the gift.
 - Reduced motion: the gift opens and closes as a quick fade, snow and stars stand still, the sleigh rests in front of
   the moon. Without JS the postcard is simply there (the gift and the replay button are hidden).
 
@@ -40,7 +44,7 @@ paper to ink, danger = berry red, used for the ribbon, Santa and the headline), 
 for contrast: none needed (axe clean, closed and open).
 
 ## Placeholders to replace
-- The greeting, the wishes and the signature are example copy.
+- The greeting is a business greeting to clients, written in the first person as the sender (example copy in Polish).
 
 ## To Figma (after a win)
 1. Add a brand mode in the Primitives collection with the values from `brand.css`.

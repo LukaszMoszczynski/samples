@@ -1,5 +1,5 @@
 ---
-// Christmas postcard: one screen. A gift box with a bow and a tag waits under the night sky; opening it bursts the
+// Christmas postcard (Polish copy): one screen. A gift box with a bow and a tag waits under the night sky; opening it bursts the
 // box and reveals the postcard (tree with chasing lights, Santa waving from the stamp, the sleigh crossing the moon).
 // Without JS the postcard is simply there; with reduced motion the gift opens as a quick fade.
 import Sample from '../layouts/Sample.astro';
@@ -23,17 +23,19 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wg
   <!-- The gift waits closed only when the script can open it; shown anyway after 4 s if the script never says ready. -->
   <script is:inline>var giftRoot = document.documentElement; giftRoot.setAttribute("data-gift", "closed"); setTimeout(function () { if (!giftRoot.hasAttribute("data-gift-ready")) giftRoot.removeAttribute("data-gift"); }, 4000);</script>
   <Stage>
-    <GiftBox tagTop="For you" tagText="Open me" name="For you: open me, your Christmas gift" hint="Tap the gift to open it" />
+    <GiftBox tagTop="Dla Ciebie" tagText="Otwórz mnie" name="Dla Ciebie: otwórz mnie, Twój świąteczny prezent" hint="Kliknij prezent, aby go otworzyć" />
     <Postcard
-      title="Merry Christmas"
-      subtitle="and a bright New Year"
+      title="Wesołych Świąt"
+      subtitle={'i\u00a0pomyślnego Nowego Roku'}
       wishes={[
-        'May your days be slow and your evenings warm: a full table, the people you love close by and a little snow outside the window.',
-        'Thank you for this year. Here’s to the next one, and to everything we’ll build in it.',
+        'Dziękuję Ci za zaufanie i\u00a0wspólnie zrealizowane w\u00a0tym roku projekty.',
+        'Życzę spokojnych Świąt i\u00a0Nowego Roku pełnego udanych pomysłów, które razem zamienimy w\u00a0działające strony.',
       ]}
-      signature="— with warm wishes, Łukasz"
-      postmark={['Winter', 'post', '25 XII']}
-      replay="Wrap it again"
+      signature={'–\u00a0Łukasz Moszczyński'}
+      signatureNote={'Strony i\u00a0sklepy internetowe'}
+      contact="Zbudujmy coś razem."
+      postmark={['Poczta', 'zimowa', '25 XII']}
+      replay="Zapakuj ponownie"
     />
   </Stage>
   <script src="../scripts/christmas-postcard.js"></script>
