@@ -1,0 +1,47 @@
+---
+// Act: one part of the evening from data/story.ts. The layout decides how its photos sit: one big polaroid beside the
+// heading, a pair, a draggable deck, a photo booth, one polaroid under a spotlight with a badge, or one polaroid
+// beside a tray of glasses for a toast. An outro closes the
+// act like a message on the lane screen. Overflow-x is clipped so a flung polaroid never widens the page.
+import SectionHeading from '../../molecules/section-heading/SectionHeading.astro';
+import Polaroid from '../../molecules/polaroid/Polaroid.astro';
+import PolaroidDeck from '../../molecules/polaroid-deck/PolaroidDeck.astro';
+import PhotoBooth from '../../molecules/photo-booth/PhotoBooth.astro';
+import ShotTray from '../../molecules/shot-tray/ShotTray.astro';
+import { resolvePhoto, type StoryAct } from '../../../data/story';
+interface Props { act: StoryAct; boothTitle: string }
+const { act, boothTitle } = Astro.props;
+const photos = act.photos.map(resolvePhoto);
+const titleId = `${act.id}-title`;
+const pairTilts = [-3, 3.5];
+---
+<section class={`ds-act ds-act--${act.layout} ds-section`} id={act.id} aria-labelledby={titleId}>
+  <div class="ds-container ds-act__inner">
+    <SectionHeading kicker={act.number} title={act.title} titleId={titleId} lede={act.lede} align={act.layout === 'single' ? 'start' : 'center'} />
+    <div class="ds-act__stage">
+      {act.layout === 'single' && photos.map((photo) => <Polaroid photo={photo} tilt={3} size="large" data-reveal="drop" />)}
+      {act.layout === 'pair' && photos.map((photo, index) => <Polaroid photo={photo} tilt={pairTilts[index % pairTilts.length]} data-reveal="drop" />)}
+      {act.layout === 'deck' && <PolaroidDeck photos={photos} label={`${act.title}: zdjęcia`} />}
+      {act.layout === 'booth' && <PhotoBooth photos={photos} title={boothTitle} />}
+      {act.layout === 'spotlight' && (
+        <div class="ds-act__spotlight" data-spotlight>
+          <span class="ds-act__beam" aria-hidden="true" data-beam></span>
+          {photos.map((photo) => <Polaroid photo={photo} tilt={-2} size="large" data-reveal="drop" />)}
+          {act.badge && <p class="ds-act__badge" data-badge>{act.badge}</p>}
+        </div>
+      )}
+      {act.layout === 'toast' && act.toast && (
+        <div class="ds-act__toast">
+          {photos.map((photo) => <Polaroid photo={photo} tilt={2.5} data-reveal="drop" />)}
+          <ShotTray {...act.toast} />
+        </div>
+      )}
+    </div>
+    {act.outro && (
+      <div class="ds-act__outro" data-reveal>
+        <p class="ds-act__screen">{act.outro.screen}</p>
+        <p class="ds-act__punchline">{act.outro.punchline}</p>
+      </div>
+    )}
+  </div>
+</section>

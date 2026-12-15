@@ -1,0 +1,16 @@
+---
+// Marquee title: each letter on its own sign tile ringed with bulbs, like a circus poster. Decoration only: the page
+// gives the words to screen readers in plain text. circus.js lights the bulbs letter by letter.
+interface Props { text: string }
+const { text } = Astro.props;
+// Bulbs around each tile, in percent of the tile: three on top, three below, one on each side.
+const bulbs = [[18, 0], [50, 0], [82, 0], [100, 50], [82, 100], [50, 100], [18, 100], [0, 50]];
+---
+<span class="ds-marquee" aria-hidden="true" data-marquee>
+  {[...text].map((letter, index) => (
+    <span class="ds-marquee__tile" style={`--tile-tilt: ${index % 2 ? 2 : -2}deg`} data-marquee-tile>
+      <span class="ds-marquee__letter">{letter}</span>
+      {bulbs.map(([left, top]) => <span class="ds-marquee__bulb" style={`left: ${left}%; top: ${top}%`} data-bulb></span>)}
+    </span>
+  ))}
+</span>

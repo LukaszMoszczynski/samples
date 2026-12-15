@@ -1,0 +1,22 @@
+---
+// Polaroid deck: a pile of polaroids. Without JS they sit side by side; circus.js stacks them, lets the top one be
+// dragged (or flicked with the button) to the back of the pile and says which photo is on top.
+import Polaroid from '../polaroid/Polaroid.astro';
+import TicketButton from '../../atoms/ticket-button/TicketButton.astro';
+import type { ResolvedPhoto } from '../../../data/story';
+interface Props { photos: ResolvedPhoto[]; label: string }
+const { photos, label } = Astro.props;
+const tilts = [-3, 2.5, -1.5, 3, -2.5];
+---
+<div class="ds-deck" data-deck>
+  <div class="ds-deck__pile" role="group" aria-label={label} data-deck-pile>
+    {photos.map((photo, index) => (
+      <Polaroid photo={photo} tilt={tilts[index % tilts.length]} class="ds-deck__card" data-deck-card data-reveal />
+    ))}
+  </div>
+  <div class="ds-deck__controls" hidden data-deck-controls>
+    <TicketButton variant="neon" data-deck-next>Następne zdjęcie</TicketButton>
+    <p class="ds-deck__count" aria-live="polite" data-deck-count>Zdjęcie 1 z {photos.length}</p>
+  </div>
+  <p class="ds-deck__hint" hidden data-deck-hint>Przeciągnij zdjęcie w bok albo użyj przycisku.</p>
+</div>

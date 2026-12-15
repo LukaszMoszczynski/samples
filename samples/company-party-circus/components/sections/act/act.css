@@ -1,0 +1,134 @@
+/* Act: heading over the stage; "single" puts the heading beside one big polaroid from 960 px, "pair" sets two
+   polaroids side by side with a stagger. */
+.ds-act {
+  overflow-x: clip;
+}
+
+.ds-act__inner {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.ds-act__stage {
+  display: grid;
+  gap: var(--space-48);
+  justify-items: center;
+}
+
+.ds-act--single .ds-act__stage .ds-polaroid {
+  width: min(100%, calc(var(--size-160) * 3));
+}
+
+.ds-act--pair .ds-act__stage {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-160) * 2)), 1fr));
+  align-items: start;
+}
+
+.ds-act--booth .ds-act__stage > * {
+  width: min(100%, calc(var(--size-160) * 5.6));
+}
+
+@media (min-width: 960px) {
+  .ds-act--single .ds-act__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .ds-act--pair .ds-act__stage .ds-polaroid:nth-child(2) {
+    margin-top: var(--space-64);
+  }
+}
+
+/* Toast: the polaroid and the shot tray side by side from 960 px. */
+.ds-act__toast {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-48);
+  width: 100%;
+}
+
+.ds-act__toast .ds-polaroid {
+  width: min(100%, calc(var(--size-160) * 2.6));
+}
+
+@media (min-width: 960px) {
+  .ds-act__toast {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Spotlight: a stage beam from above behind one polaroid, and a round badge stuck on its corner. */
+.ds-act__spotlight {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, calc(var(--size-160) * 3));
+  padding-top: var(--space-40);
+  isolation: isolate;
+}
+
+.ds-act__beam {
+  position: absolute;
+  inset: 0 calc(var(--space-40) * -1) calc(var(--space-24) * -1);
+  z-index: -1;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--palette-accent-400) 45%, transparent), color-mix(in srgb, var(--palette-accent-400) 6%, transparent) 85%, transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  filter: blur(var(--space-6));
+}
+
+.ds-act__badge {
+  position: absolute;
+  top: var(--space-16);
+  left: calc(var(--space-12) * -1);
+  display: grid;
+  place-items: center;
+  width: calc(var(--space-56) * 2);
+  height: calc(var(--space-56) * 2);
+  margin: 0;
+  padding: var(--space-12);
+  border: var(--space-3) dashed var(--palette-secondary-950);
+  border-radius: var(--radius-full);
+  background: var(--palette-accent-400);
+  color: var(--palette-secondary-950);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  line-height: 1.1;
+  text-align: center;
+  box-shadow: 0 0 0 var(--space-6) var(--palette-accent-400), 0 var(--space-12) var(--space-24) color-mix(in srgb, var(--palette-neutral-1000) 50%, transparent);
+  transform: rotate(-12deg);
+}
+
+/* Outro: the lane screen's own message (blue panel, yellow text, like the screens above the lanes), a punchline. */
+.ds-act__outro {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  text-align: center;
+}
+
+.ds-act__screen {
+  margin: 0;
+  padding: var(--space-12) var(--space-24);
+  border: var(--space-4) solid var(--palette-secondary-950);
+  border-radius: var(--radius-md);
+  background: linear-gradient(var(--palette-secondary-700), var(--palette-secondary-800));
+  color: var(--palette-accent-400);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: calc(var(--space-1) * 0.5);
+  box-shadow: 0 0 0 var(--space-2) var(--palette-secondary-600), 0 0 var(--space-24) color-mix(in srgb, var(--palette-secondary-50) 25%, transparent);
+}
+
+.ds-act__punchline {
+  margin: 0;
+  color: var(--palette-secondary-50);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+/* With motion, the beam and badge wait for circus.js (the beam switches on, the badge pops in). */
+[data-motion] .ds-act__beam,
+[data-motion] .ds-act__badge {
+  opacity: 0;
+}

@@ -1,0 +1,82 @@
+/* Ticket button: yellow ticket with round notches punched in both ends (radial masks), a lift and a shine on hover.
+   The neon variant is a pink glowing outline. */
+.ds-ticket-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--size-52);
+  padding: var(--space-12) var(--space-28);
+  overflow: hidden;
+  border: 0;
+  font: inherit;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  letter-spacing: calc(var(--space-1) * 0.5);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.ds-ticket-button--ticket {
+  background: var(--palette-accent-400);
+  color: var(--palette-secondary-950);
+  mask:
+    radial-gradient(circle at 0 50%, transparent var(--space-8), var(--palette-neutral-1000) calc(var(--space-8) + 1px)) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent var(--space-8), var(--palette-neutral-1000) calc(var(--space-8) + 1px)) right / 51% 100% no-repeat;
+}
+
+/* A shine sweeps across on hover. */
+.ds-ticket-button--ticket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--palette-neutral-0) 70%, transparent) 50%, transparent 65%);
+  transform: translateX(-110%);
+  transition: transform 0.6s ease;
+}
+
+.ds-ticket-button--neon {
+  border: var(--space-2) solid var(--palette-primary-400);
+  border-radius: var(--radius-full);
+  background: color-mix(in srgb, var(--palette-primary-600) 12%, transparent);
+  color: var(--palette-neutral-0);
+  box-shadow: 0 0 var(--space-16) color-mix(in srgb, var(--palette-primary-600) 45%, transparent), inset 0 0 var(--space-12) color-mix(in srgb, var(--palette-primary-600) 30%, transparent);
+}
+
+.ds-ticket-button:hover {
+  transform: translateY(calc(var(--space-3) * -1)) rotate(-1deg);
+}
+
+.ds-ticket-button--ticket:hover::after {
+  transform: translateX(110%);
+}
+
+.ds-ticket-button--neon:hover {
+  background: color-mix(in srgb, var(--palette-primary-600) 28%, transparent);
+  box-shadow: 0 0 var(--space-28) color-mix(in srgb, var(--palette-primary-600) 70%, transparent), inset 0 0 var(--space-16) color-mix(in srgb, var(--palette-primary-600) 40%, transparent);
+}
+
+.ds-ticket-button:active {
+  transform: translateY(0) scale(0.97);
+}
+
+/* The ticket's notch mask would clip an outline, so its focus ring is drawn inside. */
+.ds-ticket-button--ticket:focus-visible {
+  outline: var(--space-3) solid var(--palette-secondary-950);
+  outline-offset: calc(var(--space-6) * -1);
+}
+
+.ds-ticket-button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-ticket-button,
+  .ds-ticket-button::after {
+    transition: none;
+  }
+}

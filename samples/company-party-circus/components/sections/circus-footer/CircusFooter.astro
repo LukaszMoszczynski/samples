@@ -1,0 +1,12 @@
+---
+// Circus footer: the team name, a closing line and a way back to the top.
+interface Props { brand: string; line: string; back: string }
+const { brand, line, back } = Astro.props;
+---
+<footer class="ds-circus-footer">
+  <div class="ds-container ds-circus-footer__inner">
+    <p class="ds-circus-footer__brand">{brand}</p>
+    <p class="ds-circus-footer__line">{line}</p>
+    <a class="ds-circus-footer__back" href="#top">{back}</a>
+  </div>
+</footer>

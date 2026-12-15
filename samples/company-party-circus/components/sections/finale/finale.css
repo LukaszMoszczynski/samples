@@ -1,0 +1,55 @@
+/* Finale: centred heading, a big ticket button, a fixed confetti layer over the screen. */
+.ds-finale__inner {
+  display: grid;
+  gap: var(--space-40);
+}
+
+.ds-finale__action {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+}
+
+.ds-finale__button {
+  min-height: calc(var(--size-160) * 0.6);
+  min-width: calc(var(--size-160) * 1.8);
+  font-size: var(--font-size-2xl);
+}
+
+.ds-finale__status {
+  min-height: var(--line-height-body);
+  margin: 0;
+  color: var(--palette-accent-400);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.ds-finale__burst {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ds-finale__piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--space-10);
+  height: var(--space-16);
+  border-radius: var(--radius-xs);
+}
+
+.ds-finale__piece--yellow { background: var(--palette-accent-400); }
+.ds-finale__piece--pink { background: var(--palette-primary-600); }
+.ds-finale__piece--blue { background: var(--palette-secondary-50); }
+.ds-finale__piece--cream { background: var(--palette-neutral-0); }
+
+.ds-finale__piece--star {
+  width: var(--space-16);
+  height: var(--space-16);
+  background: var(--palette-accent-400);
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+}

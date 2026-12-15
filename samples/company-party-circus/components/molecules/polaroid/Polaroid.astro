@@ -1,0 +1,26 @@
+---
+// Polaroid: a photo on cream paper with a marker caption, tilted a little; an optional pink evidence stamp.
+// circus.js drops it in as it scrolls into view.
+import type { ResolvedPhoto } from '../../../data/story';
+interface Props { photo: ResolvedPhoto; tilt?: number; size?: 'large' | 'medium'; [attribute: string]: unknown }
+const { photo, tilt = 0, size = 'medium', class: extraClass, ...attributes } = Astro.props;
+const sizes = size === 'large' ? '(min-width: 960px) 520px, 90vw' : '(min-width: 960px) 560px, 90vw';
+---
+<figure class={['ds-polaroid', `ds-polaroid--${size}`, extraClass].filter(Boolean).join(' ')} style={`--polaroid-tilt: ${tilt}deg`} {...attributes}>
+  <div class="ds-polaroid__photo">
+    <img
+      class="ds-polaroid__image"
+      src={photo.large.src}
+      srcset={`${photo.small.src} ${photo.small.width}w, ${photo.large.src} ${photo.large.width}w`}
+      sizes={sizes}
+      width={photo.large.width}
+      height={photo.large.height}
+      alt={photo.alt}
+      loading="lazy"
+      decoding="async"
+      draggable="false"
+    />
+  </div>
+  <figcaption class="ds-polaroid__caption">{photo.caption}</figcaption>
+  {photo.label && <p class="ds-polaroid__label">{photo.label}</p>}
+</figure>

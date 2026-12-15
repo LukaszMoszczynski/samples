@@ -1,0 +1,81 @@
+---
+// Witamy w cyrku: a team outing page told as a circus poster after hours. Photos are the owner's own (real people:
+// the sample is unlisted). The acts and their photos live in data/story.ts; more acts are appended there.
+import Sample from '../layouts/Sample.astro';
+import sample from '../sample.json';
+import { acts } from '../data/story';
+import { lanes, eveningTotals } from '../data/scores';
+
+import '../components/base/page/page.css';
+import '../components/atoms/ticket-button/ticket-button.css';
+import '../components/atoms/marquee-title/marquee-title.css';
+import '../components/molecules/section-heading/section-heading.css';
+import '../components/molecules/polaroid/polaroid.css';
+import '../components/molecules/polaroid-deck/polaroid-deck.css';
+import '../components/molecules/photo-booth/photo-booth.css';
+import '../components/molecules/shot-tray/shot-tray.css';
+import '../components/sections/circus-hero/circus-hero.css';
+import '../components/sections/act/act.css';
+import '../components/sections/scoreboard/scoreboard.css';
+import '../components/sections/finale/finale.css';
+import '../components/sections/circus-footer/circus-footer.css';
+
+import CircusHero from '../components/sections/circus-hero/CircusHero.astro';
+import Act from '../components/sections/act/Act.astro';
+import Scoreboard from '../components/sections/scoreboard/Scoreboard.astro';
+import Finale from '../components/sections/finale/Finale.astro';
+import CircusFooter from '../components/sections/circus-footer/CircusFooter.astro';
+
+// The counters' labels follow Polish plural forms of these numbers (2 tory, 8 graczy, 16 gier, 1244 punkty, 121 punktów).
+const evening = eveningTotals();
+const fonts = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Rubik:wght@400;500;700&family=Rye&display=swap';
+---
+<Sample lang={sample.lang} title={sample.title} description={sample.summary} fonts={fonts}>
+  <CircusHero
+    kicker="Onestore · wyjazd zespołu"
+    script="Witamy w"
+    marquee="CYRKU"
+    lead="Jeden wieczór, dwa tory, dziesięć kręgli na każdym i zespół, który przyszedł wygrać. Albo przynajmniej zjeść frytki."
+    primary={{ text: 'Program wieczoru', href: '#akt-0' }}
+    secondary={{ text: 'Tablica wyników', href: '#wyniki' }}
+    replay="Rzuć jeszcze raz"
+  />
+
+  <main>
+    {acts.map((act) => <Act act={act} boothTitle="Fotobudka" />)}
+
+    <Scoreboard
+      kicker="Oficjalne wyniki"
+      title="Kto wygrał?"
+      lede="Dwie gry na każdym torze, wyniki spisane z ekranów nad torami. Na torze 2 bez VAR-u się nie obyło."
+      lanes={lanes}
+      varCheck={{
+        laneId: 'tor-2',
+        button: 'Sprawdź VAR',
+        names: ['Łukasz „Złoty”', 'Pan Paweł'],
+        verdicts: [
+          'VAR sprawdził: Pan Paweł. Łukasz „Złoty” składa odwołanie.',
+          'Odwołanie rozpatrzone: 208 to wciąż więcej niż 186.',
+          'Powtórka gry 2 w zwolnionym tempie: 121 punktów, bez zmian.',
+        ],
+      }}
+      stats={[
+        { value: evening.lanes, label: 'tory' },
+        { value: evening.players, label: 'graczy' },
+        { value: evening.games, label: 'gier' },
+        { value: evening.points, label: 'punkty całego zespołu' },
+        { value: evening.bestGame, label: 'punktów w najlepszej grze wieczoru' },
+      ]}
+    />
+
+    <Finale
+      kicker="Akt VI · Ciąg dalszy nastąpi"
+      title="Finał z konfetti"
+      lede="Kręgle wracają na miejsca, a zdjęcia z dalszej części wieczoru już się wywołują. Zanim trafią na tę stronę, należą się brawa."
+      button="Odpal konfetti"
+      cheer="Brawa dla całego zespołu!"
+    />
+  </main>
+  <CircusFooter brand="Onestore" line="Cyrk po godzinach. Wszystkie wyniki są ostateczne, poza torem 2." back="Wróć na początek" />
+  <script src="../scripts/circus.js"></script>
+</Sample>

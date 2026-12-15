@@ -1,0 +1,20 @@
+{
+  "slug": "company-party-circus",
+  "stack": "astro",
+  "lang": "pl",
+  "title": "Onestore · Witamy w cyrku",
+  "pages": [
+    "index"
+  ],
+  "summary": "Wyjazd zespołu jako plakat cyrkowy po godzinach: szyld z\u00a0żarówkami, kula zbijająca kręgle, polaroidy w\u00a0kolejnych aktach i\u00a0prawdziwa tablica wyników.",
+  "direction": "Cyrk po godzinach: granatowa noc, żółte żarówki szyldu, neonowy róż z kręgielni i kredowy błękit flamastra",
+  "tags": [
+    "Astro",
+    "GSAP",
+    "Photo story",
+    "Draggable deck",
+    "Confetti"
+  ],
+  "date": "2026-12-15",
+  "unlisted": true
+}

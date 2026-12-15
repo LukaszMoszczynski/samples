@@ -1,0 +1,75 @@
+/* Page base: smooth anchor scrolling (off for reduced motion), the content container, the section rhythm, the circus
+   night ground (ink-navy sky, faint marquee dots, a neon strip glow at the top) and the motion start states. */
+html {
+  scroll-padding-top: var(--space-16);
+  background: var(--palette-secondary-950);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--palette-accent-400) 10%, transparent) 1px, transparent 0) 0 0 / var(--space-28) var(--space-28),
+    radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--palette-primary-600) 14%, transparent), transparent 60%),
+    var(--palette-secondary-950);
+  color: var(--palette-neutral-0);
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+}
+
+.ds-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--layout-container) + var(--space-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+.ds-section {
+  padding-block: var(--space-section-y);
+}
+
+/* Read by screen readers, not shown (the marquee letters and flip boards are decoration over a plain sentence). */
+.ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: var(--space-3) solid var(--palette-accent-400);
+  outline-offset: var(--space-3);
+}
+
+::selection {
+  background: var(--palette-primary-600);
+  color: var(--palette-neutral-0);
+}
+
+/* Entrance targets start hidden from the first paint while the script is coming (html[data-motion], set in the head
+   only without reduced motion; removed after 4 s if the script never says ready). */
+[data-motion] [data-hero-item],
+[data-motion] [data-reveal] {
+  opacity: 0;
+}
+
+/* Drawn lines start undrawn and unfilled (pathLength 1000); circus.js draws them. */
+[data-motion] [data-draw] {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  fill-opacity: 0;
+}
+
+/* Anything marked hidden stays hidden, whatever display a component sets. */
+[hidden] {
+  display: none !important;
+}

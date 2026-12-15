@@ -1,0 +1,37 @@
+---
+// Photo booth: near-identical shots in a marquee frame. Without JS (or with reduced motion) they sit side by side as a
+// photo strip; circus.js stacks them and flips through them with a flash, with a pause button (moving content longer
+// than five seconds must be stoppable).
+import TicketButton from '../../atoms/ticket-button/TicketButton.astro';
+import type { ResolvedPhoto } from '../../../data/story';
+interface Props { photos: ResolvedPhoto[]; title: string }
+const { photos, title } = Astro.props;
+---
+<div class="ds-booth" data-booth data-reveal>
+  <p class="ds-booth__sign" aria-hidden="true">{title}</p>
+  <div class="ds-booth__screen" data-booth-screen>
+    {photos.map((photo) => (
+      <figure class="ds-booth__shot" data-booth-shot>
+        <img
+          class="ds-booth__image"
+          src={photo.large.src}
+          srcset={`${photo.small.src} ${photo.small.width}w, ${photo.large.src} ${photo.large.width}w`}
+          sizes="(min-width: 960px) 880px, 90vw"
+          width={photo.large.width}
+          height={photo.large.height}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="ds-booth__caption">{photo.caption}</figcaption>
+      </figure>
+    ))}
+    <span class="ds-booth__flash" aria-hidden="true" data-booth-flash></span>
+  </div>
+  <div class="ds-booth__controls" hidden data-booth-controls>
+    <ol class="ds-booth__dots" aria-hidden="true">
+      {photos.map(() => <li class="ds-booth__dot" data-booth-dot></li>)}
+    </ol>
+    <TicketButton variant="neon" aria-pressed="false" data-booth-toggle>Zatrzymaj fotobudkę</TicketButton>
+  </div>
+</div>

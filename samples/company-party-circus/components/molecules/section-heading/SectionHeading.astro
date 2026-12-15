@@ -1,0 +1,11 @@
+---
+// Section heading: a ticket-stub kicker (act number), a poster title and a short lede. The title id lets the section
+// name itself with aria-labelledby.
+interface Props { kicker: string; title: string; titleId: string; lede?: string; align?: 'start' | 'center' }
+const { kicker, title, titleId, lede, align = 'start' } = Astro.props;
+---
+<div class={`ds-section-heading ds-section-heading--${align}`} data-reveal>
+  <p class="ds-section-heading__kicker">{kicker}</p>
+  <h2 class="ds-section-heading__title" id={titleId}>{title}</h2>
+  {lede && <p class="ds-section-heading__lede">{lede}</p>}
+</div>

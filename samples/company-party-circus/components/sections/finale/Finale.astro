@@ -1,0 +1,18 @@
+---
+// Finale: the next act teased, a confetti button (circus.js bursts confetti over the whole screen from a fixed layer,
+// so nothing widens the page; with reduced motion the pieces only fade).
+import SectionHeading from '../../molecules/section-heading/SectionHeading.astro';
+import TicketButton from '../../atoms/ticket-button/TicketButton.astro';
+interface Props { kicker: string; title: string; lede: string; button: string; cheer: string }
+const { kicker, title, lede, button, cheer } = Astro.props;
+---
+<section class="ds-finale ds-section" id="final" aria-labelledby="final-title">
+  <div class="ds-container ds-finale__inner">
+    <SectionHeading kicker={kicker} title={title} titleId="final-title" lede={lede} align="center" />
+    <div class="ds-finale__action" data-reveal>
+      <TicketButton class="ds-finale__button" data-confetti data-cheer={cheer}>{button}</TicketButton>
+      <p class="ds-finale__status" role="status" data-confetti-status></p>
+    </div>
+  </div>
+  <div class="ds-finale__burst" aria-hidden="true" data-burst-layer></div>
+</section>

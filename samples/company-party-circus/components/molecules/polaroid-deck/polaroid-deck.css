@@ -1,0 +1,50 @@
+/* Polaroid deck: a grid of polaroids without JS; stacked in one cell once circus.js is ready (data-deck-ready), the
+   top card grabbable. The act section clips overflow-x, so a flung card never widens the page. */
+.ds-deck {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-24);
+}
+
+.ds-deck__pile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-160) * 1.8)), 1fr));
+  gap: var(--space-40);
+  width: 100%;
+}
+
+.ds-deck[data-deck-ready] .ds-deck__pile {
+  grid-template-columns: minmax(0, calc(var(--size-160) * 3.2));
+  justify-content: center;
+  padding-block: var(--space-16);
+}
+
+.ds-deck[data-deck-ready] .ds-deck__card {
+  grid-area: 1 / 1;
+  align-self: center;
+  touch-action: pan-y;
+}
+
+.ds-deck[data-deck-ready] .ds-deck__card:first-child {
+  cursor: grab;
+}
+
+.ds-deck__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+}
+
+.ds-deck__count,
+.ds-deck__hint {
+  margin: 0;
+  color: var(--palette-neutral-400);
+  font-size: var(--font-size-body);
+}
+
+.ds-deck__count {
+  font-weight: var(--font-weight-bold);
+  color: var(--palette-secondary-50);
+}

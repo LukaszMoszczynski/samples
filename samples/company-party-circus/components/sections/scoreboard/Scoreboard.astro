@@ -1,0 +1,86 @@
+---
+// Scoreboard: one card per lane like the screens above the lanes: the winner under a crown that draws itself, the
+// two games and the total per player (scores count up), the lane's best game marked, and its facts. A lane with a
+// VAR check gets a button: the winner board flips between the two leaders and settles on the winner, with a new
+// verdict line each time (circus.js reads data-names and data-verdicts). Counters for the whole evening below.
+import SectionHeading from '../../molecules/section-heading/SectionHeading.astro';
+import TicketButton from '../../atoms/ticket-button/TicketButton.astro';
+import { rankLane, type Lane } from '../../../data/scores';
+interface Stat { value: number; label: string }
+interface VarCheck { laneId: string; button: string; names: string[]; verdicts: string[] }
+interface Props { kicker: string; title: string; lede: string; lanes: Lane[]; varCheck: VarCheck; stats: Stat[] }
+const { kicker, title, lede, lanes, varCheck, stats } = Astro.props;
+const crownPath = 'M10 70 L16 22 L40 46 L60 10 L80 46 L104 22 L110 70 Z';
+---
+<section class="ds-scoreboard ds-section" id="wyniki" aria-labelledby="wyniki-title">
+  <div class="ds-container ds-scoreboard__inner">
+    <SectionHeading kicker={kicker} title={title} titleId="wyniki-title" lede={lede} align="center" />
+
+    <div class="ds-scoreboard__lanes">
+      {lanes.map((lane) => {
+        const ranked = rankLane(lane);
+        const winner = ranked[0];
+        const hasVar = lane.id === varCheck.laneId;
+        return (
+          <article class="ds-lane-card" aria-labelledby={`${lane.id}-title`} data-reveal {...(hasVar ? { 'data-var': '', 'data-names': JSON.stringify(varCheck.names), 'data-verdicts': JSON.stringify(varCheck.verdicts) } : {})}>
+            <h3 class="ds-lane-card__lane" id={`${lane.id}-title`}>{lane.lane}</h3>
+            {lane.intro && <p class="ds-lane-card__intro">{lane.intro}</p>}
+            <svg class="ds-lane-card__crown" viewBox="0 0 120 80" aria-hidden="true" data-crown>
+              <path pathLength="1000" d={crownPath} data-draw data-fill />
+              <circle cx="16" cy="18" r="5" /><circle cx="60" cy="7" r="5" /><circle cx="104" cy="18" r="5" />
+            </svg>
+            <p class="ds-lane-card__label">Zwycięzca</p>
+            {hasVar
+              ? <p class="ds-lane-card__name"><span class="ds-visually-hidden">{winner.name}</span><span class="ds-lane-card__flip" aria-hidden="true" data-var-flip>{winner.name}</span></p>
+              : <p class="ds-lane-card__name">{winner.name}</p>}
+
+            <table class="ds-lane-card__table">
+              <caption class="ds-visually-hidden">{lane.lane}: wyniki dwóch gier</caption>
+              <thead>
+                <tr><th scope="col">Gracz</th><th scope="col">Gra 1</th><th scope="col">Gra 2</th><th scope="col">Razem</th></tr>
+              </thead>
+              <tbody>
+                {ranked.map((player) => (
+                  <tr class={player.isWinner ? 'ds-lane-card__row ds-lane-card__row--winner' : 'ds-lane-card__row'}>
+                    <th scope="row">
+                      {player.isWinner && <svg class="ds-lane-card__mini-crown" viewBox="0 0 120 80" aria-hidden="true"><path d={crownPath} /></svg>}
+                      {player.name}
+                      {player.isWinner && <span class="ds-visually-hidden"> (zwycięzca)</span>}
+                    </th>
+                    {player.games.map((score, index) => (
+                      <td class={player.bestGameIndex === index ? 'ds-lane-card__best' : undefined}>
+                        <span data-count={score}>{score}</span>{player.bestGameIndex === index && <span class="ds-visually-hidden"> (najlepsza gra na torze)</span>}
+                      </td>
+                    ))}
+                    <td class="ds-lane-card__total"><span data-count={player.total}>{player.total}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <ul class="ds-lane-card__facts">
+              {lane.facts.map((fact) => <li>{fact}</li>)}
+            </ul>
+
+            {hasVar && (
+              <div class="ds-lane-card__var">
+                <p class="ds-lane-card__stamp">VAR</p>
+                <TicketButton variant="neon" hidden data-var-check>{varCheck.button}</TicketButton>
+                <p class="ds-lane-card__status" role="status" data-var-status></p>
+              </div>
+            )}
+          </article>
+        );
+      })}
+    </div>
+
+    <dl class="ds-scoreboard__stats">
+      {stats.map((stat) => (
+        <div class="ds-scoreboard__stat" data-reveal>
+          <dt class="ds-scoreboard__stat-label">{stat.label}</dt>
+          <dd class="ds-scoreboard__stat-value" data-count={stat.value}>{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

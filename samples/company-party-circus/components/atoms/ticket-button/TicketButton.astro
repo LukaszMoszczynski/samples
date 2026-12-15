@@ -1,0 +1,10 @@
+---
+// Ticket button: a circus ticket with punched notches. A link when given href, otherwise a real button; any other
+// attribute (data-*, aria-*, hidden) passes through. "neon" is the pink outline variant for second actions.
+interface Props { href?: string; variant?: 'ticket' | 'neon'; [attribute: string]: unknown }
+const { href, variant = 'ticket', class: extraClass, ...attributes } = Astro.props;
+const className = ['ds-ticket-button', `ds-ticket-button--${variant}`, extraClass].filter(Boolean).join(' ');
+---
+{href
+  ? <a class={className} href={href} {...attributes}><slot /></a>
+  : <button class={className} type="button" {...attributes}><slot /></button>}

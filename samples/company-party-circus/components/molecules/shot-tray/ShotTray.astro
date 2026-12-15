@@ -1,0 +1,23 @@
+---
+// Shot tray: a row of drawn glasses in the mirror's chalk blue. circus.js fills them one by one as the tray scrolls
+// in, and the toast button clinks them (glasses lean together, a "brzdęk" pops). Full and still without JS or with
+// reduced motion; the button then only says its line.
+import TicketButton from '../../atoms/ticket-button/TicketButton.astro';
+interface Props { count: number; label: string; button: string; cheer: string }
+const { count, label, button, cheer } = Astro.props;
+---
+<div class="ds-shot-tray" data-shot-tray data-reveal>
+  <p class="ds-shot-tray__label">{label}</p>
+  <div class="ds-shot-tray__tray" aria-hidden="true">
+    {Array.from({ length: count }, () => (
+      <svg class="ds-shot-tray__glass" viewBox="0 0 40 70" data-glass>
+        <path class="ds-shot-tray__liquid" d="M8 22 L32 22 L30 62 L10 62 Z" data-liquid />
+        <ellipse class="ds-shot-tray__foam" cx="20" cy="22" rx="12" ry="4" data-foam />
+        <path class="ds-shot-tray__outline" d="M5 8 L35 8 L31 64 Q20 68 9 64 Z" />
+      </svg>
+    ))}
+    <span class="ds-shot-tray__clink" data-clink>Brzdęk!</span>
+  </div>
+  <TicketButton data-toast data-cheer={cheer}>{button}</TicketButton>
+  <p class="ds-shot-tray__status" role="status" data-toast-status></p>
+</div>

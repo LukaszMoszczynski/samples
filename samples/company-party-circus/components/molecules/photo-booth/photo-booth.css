@@ -1,0 +1,110 @@
+/* Photo booth: a pink neon frame with bulbs along the top, a sign, and the shots. A strip of three without JS; stacked
+   in one cell when circus.js runs (data-booth-ready), the current shot on top, a white flash between shots. */
+.ds-booth {
+  display: grid;
+  gap: var(--space-20);
+  padding: var(--space-20);
+  border: var(--space-3) solid var(--palette-primary-600);
+  border-radius: var(--radius-2xl);
+  background:
+    radial-gradient(circle, var(--palette-accent-400) 30%, transparent 34%) 0 0 / var(--space-24) var(--space-16) repeat-x,
+    var(--palette-secondary-900);
+  box-shadow: 0 0 var(--space-32) color-mix(in srgb, var(--palette-primary-600) 40%, transparent), inset 0 0 var(--space-20) color-mix(in srgb, var(--palette-primary-600) 25%, transparent);
+}
+
+.ds-booth__sign {
+  justify-self: center;
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4) var(--space-20);
+  border-radius: var(--radius-sm);
+  background: var(--palette-primary-800);
+  color: var(--palette-neutral-0);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  letter-spacing: var(--space-2);
+}
+
+.ds-booth__screen {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-160) * 1.5)), 1fr));
+  gap: var(--space-16);
+}
+
+.ds-booth[data-booth-ready] .ds-booth__screen {
+  grid-template-columns: 1fr;
+}
+
+.ds-booth[data-booth-ready] .ds-booth__shot {
+  grid-area: 1 / 1;
+}
+
+.ds-booth[data-booth-ready] .ds-booth__shot:not([data-current]) {
+  visibility: hidden;
+}
+
+.ds-booth__shot {
+  display: grid;
+  gap: var(--space-10);
+  margin: 0;
+}
+
+.ds-booth__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.ds-booth__caption {
+  color: var(--palette-secondary-50);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.ds-booth__flash {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-md);
+  background: var(--palette-neutral-0);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ds-booth__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-20);
+}
+
+.ds-booth__dots {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-booth__dot {
+  width: var(--space-12);
+  height: var(--space-12);
+  border: var(--space-2) solid var(--palette-accent-400);
+  border-radius: var(--radius-full);
+  transition: background-color 0.3s ease;
+}
+
+.ds-booth__dot[data-current] {
+  background: var(--palette-accent-400);
+  box-shadow: 0 0 var(--space-10) var(--palette-accent-400);
+}
+
+@media (min-width: 720px) {
+  .ds-booth {
+    padding: var(--space-32);
+  }
+}
