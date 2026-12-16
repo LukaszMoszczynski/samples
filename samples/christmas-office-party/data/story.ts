@@ -3,7 +3,8 @@
 // An act hangs its polaroids on a garland; its optional prop decides what stands beside them:
 // "rosette" a winner's rosette, "palm" the office palm decorating itself, "pirate" a speech bubble and a treasure map,
 // "menu" a menu roulette that always lands on pizza, "carpet" a red carpet with camera flashes, "ornament" an ornament
-// being made, "challenge" a 20-second challenge timer. "booth" is different: the act's photo (a photo-booth strip)
+// being made, "challenge" a 20-second challenge timer, "talk" overheard speech bubbles, "retake" a clapperboard that
+// switches between the act's two takes. "booth" is different: the act's photo (a photo-booth strip)
 // prints out of a booth instead of hanging on the garland. Without a prop the garland stands alone, centred.
 import type { ImageMetadata } from 'astro';
 
@@ -30,9 +31,11 @@ export interface MenuProp { kind: 'menu'; title: string; label: string; dishes: 
 export interface CarpetProp { kind: 'carpet'; caption: string }
 export interface OrnamentProp { kind: 'ornament'; caption: string }
 export interface BoothProp { kind: 'booth'; label: string; printing: string }
+export interface TalkProp { kind: 'talk'; title: string; bubbles: string[] }
+export interface RetakeProp { kind: 'retake'; title: string; takes: string[] }
 export interface ChallengeProp { kind: 'challenge'; title: string; intro: string; start: string; stop: string; started: string; done: string; stopped: string; tasks: string[] }
 
-export type ActProp = RosetteProp | PalmProp | PirateProp | MenuProp | CarpetProp | OrnamentProp | BoothProp | ChallengeProp;
+export type ActProp = RosetteProp | PalmProp | PirateProp | MenuProp | CarpetProp | OrnamentProp | BoothProp | ChallengeProp | TalkProp | RetakeProp;
 export type StoryAct = ActBase & { prop?: ActProp };
 
 export interface ResolvedPhoto extends StoryPhoto {
@@ -150,8 +153,8 @@ export const acts: StoryAct[] = [
     photos: [
       {
         file: '08',
-        alt: 'Czterech mężczyzn z\u00a0zespołu przy wejściu na bal: czerwony dywan, oświetlona choinka, czerwona kurtyna i\u00a0kurtyna ze światełek.',
-        caption: 'Wejście gwiazd. Choinka tym razem bez zastępstwa.',
+        alt: 'Czterech mężczyzn z\u00a0zespołu przy wejściu na bal, z\u00a0przodu po prawej Szymon w\u00a0szarej marynarce. Czerwony dywan, oświetlona choinka, czerwona kurtyna i\u00a0kurtyna ze światełek.',
+        caption: 'Wejście gwiazd. Szymon dziś bez pirackiego kapelusza, choinka bez zastępstwa.',
       },
     ],
     prop: { kind: 'carpet', caption: 'Flesze w\u00a0gotowości.' },
@@ -205,8 +208,8 @@ export const acts: StoryAct[] = [
     photos: [
       {
         file: '11',
-        alt: 'Na stole po balu: pudełko gry „20 Sekund Challenge”, Monopoly, czarna torba i\u00a0przypinka; obok dwie osoby z\u00a0zespołu, jedna pokazuje znak pokoju. Napisy na torbie i\u00a0przypince oraz tło sali rozmyte.',
-        caption: 'Gra na 20\u00a0sekund i\u00a0Monopoly na 4\u00a0godziny.',
+        alt: 'Na stole po balu: pudełko gry „20 Sekund Challenge”, Monopoly, czarna torba i\u00a0przypinka; obok dwie osoby z\u00a0zespołu: Szymon z\u00a0założonymi rękami i\u00a0kolega pokazujący znak pokoju. Napisy na torbie i\u00a0przypince oraz tło sali rozmyte.',
+        caption: 'Szymon pilnuje łupów jak skarbu z\u00a0mapy. Gra na 20\u00a0sekund i\u00a0Monopoly na 4\u00a0godziny.',
       },
     ],
     prop: {
@@ -225,6 +228,58 @@ export const acts: StoryAct[] = [
         'Narysuj palcem w\u00a0powietrzu renifera.',
       ],
     },
+  },
+  {
+    id: 'akt-11',
+    number: 'Akt XI · Rozmowy',
+    title: 'Rozmowy przy stole',
+    lede: 'Po kolacji krzesła idą w\u00a0ruch: jedni siedzą, inni stoją, a\u00a0przy każdym stole toczy się osobna narada. Kilka zdań udało się podsłuchać.',
+    photos: [
+      {
+        file: '12',
+        alt: 'Sala balowa: przy okrągłym stole siedzą i\u00a0stoją osoby z\u00a0zespołu, rozmawiają i\u00a0się uśmiechają. Stoliki innych gości w\u00a0tle rozmyte.',
+        caption: 'Narada na stojąco. Porządek obrad: brak.',
+      },
+      {
+        file: '13',
+        alt: 'Trzech mężczyzn z\u00a0zespołu przy stole: Szymon patrzy w\u00a0obiektyw, drugi się uśmiecha, trzeci zerka na telefon.',
+        caption: 'Szymon słucha, drugi się śmieje, trzeci sprawdza produkcję.',
+      },
+      {
+        file: '15',
+        alt: 'Dwóch mężczyzn z\u00a0zespołu przy stole: jeden coś tłumaczy i\u00a0gestykuluje, Szymon słucha z\u00a0założonymi rękami i\u00a0się śmieje.',
+        caption: 'Retrospektywa roku w\u00a0wersji skróconej. Szymon zgłasza +33 na kręglach jako wynik kwartału.',
+      },
+    ],
+    prop: {
+      kind: 'talk',
+      title: 'Podsłuchane przy stołach:',
+      bubbles: [
+        '…i\u00a0wtedy wdrożyliśmy w\u00a0piątek.',
+        'Kto jeszcze idzie do fotobudki?',
+        'Ten ticket zamkniemy w\u00a0styczniu. Chyba.',
+        'Do Nowego Roku zero spotkań!',
+      ],
+    },
+  },
+  {
+    id: 'akt-12',
+    number: 'Akt XII · Dubel',
+    title: 'Jeszcze jedno zdjęcie?',
+    lede: 'Łukasz przy stole, obok Sylwia, autorka najlepszej gry na torze\u00a01 (106\u00a0punktów). Fotograf poprosił o\u00a0jeszcze jedno ujęcie i\u00a0je dostał. Przełącz ujęcia i\u00a0porównaj.',
+    photos: [
+      {
+        file: '14',
+        alt: 'Łukasz przy stole na balu patrzy w\u00a0bok, siedząca obok Sylwia uśmiecha się do niego. W\u00a0tle różowe światła sali.',
+        caption: 'Ujęcie 1: Łukasz kończy anegdotę, Sylwia słucha z\u00a0uśmiechem.',
+      },
+      {
+        file: '16',
+        alt: 'To samo miejsce chwilę później: Łukasz patrzy w\u00a0obiektyw, Sylwia obok spogląda na aparat z\u00a0powątpiewaniem.',
+        caption: 'Ujęcie 2: Sylwia ocenia pomysł na »jeszcze jedno zdjęcie«.',
+      },
+    ],
+    prop: { kind: 'retake', title: 'Ujęcie', takes: ['Ujęcie 1', 'Ujęcie 2'] },
   },
 ];
 

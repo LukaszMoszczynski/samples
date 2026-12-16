@@ -1,0 +1,24 @@
+---
+// Retake slate: a film clapperboard showing the take number, and two buttons to switch between the takes hung on the
+// act's garland. sweater.js shows one take at a time, flips the polaroid and claps the slate on each switch.
+// Without JS both takes hang side by side, the slate shows the first take and the buttons stay hidden.
+interface Props { title: string; takes: string[] }
+const { title, takes } = Astro.props;
+---
+<div class="ds-retake" data-retake>
+  <svg class="ds-retake__slate" viewBox="0 0 240 190" aria-hidden="true" focusable="false">
+    <g class="ds-retake__stick" data-retake-stick>
+      <rect x="20" y="20" width="200" height="34" rx="4" />
+      {[0, 1, 2, 3, 4].map((stripe) => <path class="ds-retake__stripe" d={`M${40 + stripe * 40} 20 l-24 34 h18 l24 -34 z`} />)}
+    </g>
+    <rect class="ds-retake__board" x="20" y="60" width="200" height="116" rx="6" />
+    {[0, 1, 2, 3, 4].map((stripe) => <path class="ds-retake__stripe" d={`M${24 + stripe * 40} 60 l24 22 h18 l-24 -22 z`} />)}
+    <text class="ds-retake__label" x="40" y="122" font-size="26">{title}</text>
+    <text class="ds-retake__number" x="196" y="160" font-size="56" text-anchor="end" data-retake-number>1</text>
+  </svg>
+  <div class="ds-retake__controls" role="group" aria-label={title} data-retake-controls hidden>
+    {takes.map((take, index) => (
+      <button class="ds-retake__button" type="button" aria-pressed={index === 0 ? 'true' : 'false'} data-retake-button={index}>{take}</button>
+    ))}
+  </div>
+</div>

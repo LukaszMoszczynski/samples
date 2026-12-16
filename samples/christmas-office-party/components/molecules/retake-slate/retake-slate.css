@@ -1,0 +1,65 @@
+/* Retake slate: a near-black clapperboard with cream stripes and chalk lettering (Patrick Hand), the take number in
+   gold. The take buttons are a pair of felt tabs: the pressed one is knit red with a stitched seam. */
+.ds-retake {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-24);
+  width: min(100%, calc(var(--size-160) * 2.2));
+}
+
+.ds-retake__slate {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ds-retake__stick rect,
+.ds-retake__board {
+  fill: var(--palette-neutral-1000);
+}
+
+.ds-retake__stripe {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-retake__label {
+  fill: var(--palette-neutral-0);
+  font-family: var(--font-mono);
+}
+
+.ds-retake__number {
+  fill: var(--palette-accent-400);
+  font-family: var(--font-heading);
+}
+
+.ds-retake__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-12);
+}
+
+.ds-retake__button {
+  padding: var(--space-10) var(--space-20);
+  border: var(--space-2) solid var(--palette-primary-600);
+  border-radius: var(--radius-md);
+  background: var(--palette-neutral-0);
+  color: var(--palette-primary-800);
+  font: inherit;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+}
+
+.ds-retake__button[aria-pressed="true"] {
+  outline: var(--space-2) dashed var(--palette-neutral-0);
+  outline-offset: calc(var(--space-6) * -1);
+  background: var(--palette-primary-600);
+  color: var(--palette-neutral-0);
+}
+
+.ds-retake__button:focus-visible {
+  outline: var(--space-3) solid var(--palette-secondary-900);
+  outline-offset: var(--space-4);
+}

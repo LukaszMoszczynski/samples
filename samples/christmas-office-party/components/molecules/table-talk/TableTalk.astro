@@ -1,0 +1,12 @@
+---
+// Table talk: lines overheard at the ball's tables, as speech bubbles stacked left and right with their tails
+// alternating. sweater.js pops them in one after another as they scroll into view. Plain text, read in order.
+interface Props { title: string; bubbles: string[] }
+const { title, bubbles } = Astro.props;
+---
+<div class="ds-table-talk" data-table-talk>
+  <p class="ds-table-talk__title">{title}</p>
+  <ul class="ds-table-talk__list">
+    {bubbles.map((bubble) => <li class="ds-table-talk__bubble ds-speech-bubble" data-table-bubble>{bubble}</li>)}
+  </ul>
+</div>

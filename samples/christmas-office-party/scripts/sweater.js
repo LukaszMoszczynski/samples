@@ -2,8 +2,8 @@
 // The page is complete without JS and with reduced motion: knit, title, garlands and gifts all drawn and still.
 // Repeating motion (blinking bulbs, swinging polaroids) stops by itself within five seconds and starts again only
 // when a garland scrolls back into view. The page-wide snow is scripts/snowfall.js, with its own pause button.
-// The gags (Santa in the gift, menu roulette, photo booth, 20-second challenge, snow burst) answer clicks and send
-// nothing anywhere.
+// The gags (Santa in the gift, menu roulette, 20-second challenge, retakes, snow burst) answer clicks and send nothing
+// anywhere.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -297,7 +297,7 @@ function setUpMenu(menu) {
   });
 }
 
-// --- The ball: red carpet, ornament workshop, photo booth, 20-second challenge --------------------------------------------
+// --- The ball: red carpet, ornament, photo booth, table talk, retakes, 20-second challenge ----------------------------
 
 const FLASH_ROUNDS = 3; // the camera flashes pop three times, then stay lit
 const PRINT_STEPS = 7; // the photo-booth strip comes out in seven jerks, like a printer feeding paper
@@ -339,6 +339,54 @@ function setUpBooth(booth) {
       .fromTo(strip, { yPercent: -100 }, { yPercent: 0, duration: 2.8, ease: `steps(${PRINT_STEPS})` })
       .to(printing, { opacity: 0, duration: 0.3 });
   });
+}
+
+function setUpTableTalk(talk) {
+  onEnter(talk, () => {
+    gsap.fromTo(
+      talk.querySelectorAll('[data-table-bubble]'),
+      { opacity: 0, scale: 0.3, transformOrigin: '20% 100%' },
+      { opacity: 1, scale: 1, duration: 0.5, stagger: 0.6, ease: 'back.out(2.5)' },
+    );
+  });
+}
+
+// One take hangs at a time; a button flips the polaroid to the other take and claps the slate. Without motion the
+// switch is instant. The buttons say which take is showing with aria-pressed.
+function setUpRetake(retake) {
+  const takes = [...retake.closest('section').querySelectorAll('.ds-polaroid')];
+  const buttons = [...retake.querySelectorAll('[data-retake-button]')];
+  const number = retake.querySelector('[data-retake-number]');
+  const stick = retake.querySelector('[data-retake-stick]');
+  let current = 0;
+  let running = null;
+
+  const show = (index) => {
+    takes.forEach((take, takeIndex) => { take.hidden = takeIndex !== index; });
+    buttons.forEach((button, buttonIndex) => button.setAttribute('aria-pressed', String(buttonIndex === index)));
+    number.textContent = String(index + 1);
+    current = index;
+  };
+
+  show(0);
+  retake.querySelector('[data-retake-controls]').hidden = false;
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    if (index === current || running?.isActive()) return;
+    if (reduceMotion) {
+      show(index);
+      return;
+    }
+    const from = takes[current];
+    running = gsap.timeline()
+      .to(stick, { rotation: -22, svgOrigin: '20 54', duration: 0.15, ease: 'power2.out' })
+      .to(stick, { rotation: 0, duration: 0.12, ease: 'power3.in' })
+      .to(from, { rotationY: 90, transformPerspective: 900, duration: 0.25, ease: 'power2.in' }, 0)
+      .call(() => {
+        gsap.set(from, { rotationY: 0 });
+        show(index);
+      })
+      .fromTo(takes[index], { rotationY: -90, transformPerspective: 900 }, { rotationY: 0, duration: 0.3, ease: 'power2.out' });
+  }));
 }
 
 // The countdown runs on whole seconds; the ring empties smoothly with motion, a step a second without.
@@ -454,5 +502,7 @@ document.querySelectorAll('[data-carpet]').forEach(setUpRedCarpet);
 document.querySelectorAll('[data-ornament]').forEach(setUpOrnament);
 document.querySelectorAll('[data-booth]').forEach(setUpBooth);
 document.querySelectorAll('[data-challenge]').forEach(setUpChallenge);
+document.querySelectorAll('[data-table-talk]').forEach(setUpTableTalk);
+document.querySelectorAll('[data-retake]').forEach(setUpRetake);
 setUpFinale();
 setUpFooter();

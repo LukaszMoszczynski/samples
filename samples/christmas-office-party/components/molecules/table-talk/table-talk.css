@@ -1,0 +1,40 @@
+/* Table talk: a felt-tip title over a column of speech bubbles that lean alternately left and right, their tails
+   pointing to their own side. */
+.ds-table-talk {
+  display: grid;
+  gap: var(--space-16);
+  width: min(100%, calc(var(--size-160) * 2.4));
+}
+
+.ds-table-talk__title {
+  margin: 0;
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+.ds-table-talk__list {
+  display: grid;
+  gap: var(--space-32);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-table-talk__bubble:nth-child(odd) {
+  --bubble-tilt: -2deg;
+  justify-self: start;
+  margin-right: var(--space-24);
+}
+
+.ds-table-talk__bubble:nth-child(even) {
+  --bubble-tilt: 2deg;
+  --bubble-tail-x: 76%;
+  justify-self: end;
+  margin-left: var(--space-24);
+}
+
+[data-motion] .ds-table-talk__bubble {
+  opacity: 0;
+}

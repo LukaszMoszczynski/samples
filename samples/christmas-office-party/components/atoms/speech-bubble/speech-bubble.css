@@ -1,0 +1,29 @@
+/* Speech bubble: a white comic bubble with a dark outline and a tail at the bottom. --bubble-tail-x moves the tail
+   (default 18%), --bubble-tilt tilts the bubble. A class only, so any element can be a bubble. */
+.ds-speech-bubble {
+  position: relative;
+  margin: 0;
+  padding: var(--space-12) var(--space-20);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  border-radius: var(--radius-4xl);
+  background: var(--palette-neutral-0);
+  color: var(--palette-neutral-1000);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  line-height: 1.25;
+  text-align: center;
+  transform: rotate(var(--bubble-tilt, 0deg));
+}
+
+.ds-speech-bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--bubble-tail-x, 18%);
+  width: var(--space-16);
+  height: var(--space-16);
+  border-right: var(--space-3) solid var(--palette-neutral-900);
+  border-bottom: var(--space-3) solid var(--palette-neutral-900);
+  background: var(--palette-neutral-0);
+  transform: translateY(-50%) rotate(45deg);
+}

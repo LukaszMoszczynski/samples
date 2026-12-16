@@ -17,7 +17,8 @@ stitches itself round a felt patch while the letters pop on; a closed gift bounc
 tossed gifts, pressing again sends him back in. Page-wide snow on one canvas, with a pause button (`scripts/snowfall.js`). Polaroids are hung on garlands with pegs and swing; the bulbs twinkle (blinking, not chasing) for a few seconds
 each time a garland comes into view. The palm draws itself, a garland winds onto it, a star lands on top and gifts
 drop underneath. The pirate's bubble pops and a treasure map draws its route to the gifts. At the ball the red carpet rolls
-out under camera flashes, an ornament is made bead by bead, and the photo booth prints its strip in jerks. Gags:
+out under camera flashes, an ornament is made bead by bead, the photo booth prints its strip in jerks, overheard
+lines pop up in speech bubbles, and a clapperboard switches between two takes of the same moment (the polaroid flips). Gags:
 „Wybierz danie” spins the menu and always lands on pizza; „Start: 20 sekund” draws a task and counts down 20 seconds;
 „Sypnij śniegiem” throws snow and confetti. Reduced motion: everything drawn and still, the gift opens with Santa
 already standing, the gags answer at once. Without JS the page is complete, the gift still opens and closes, and the
@@ -44,6 +45,9 @@ gag buttons stay hidden.
 | molecule | `red-carpet` | Red carpet with posts, velvet ropes and camera flashes |
 | molecule | `ornament-workshop` | A fir-twig ornament with beads and a bow, made step by step |
 | molecule | `photo-booth` | Booth front with a print slot; the act's photo-booth strip prints out of it |
+| atom | `speech-bubble` | Comic speech bubble class with a tail; tilt and tail position by custom properties |
+| molecule | `table-talk` | Overheard lines as speech bubbles that pop in one by one |
+| molecule | `retake-slate` | Clapperboard and take buttons that switch between the act's two polaroids |
 | molecule | `challenge-timer` | 20-second challenge card: a task, a countdown ring and a start/stop button |
 | section | `sweater-hero`, `act`, `finale`, `sweater-footer` | The page's sections |
 
@@ -55,7 +59,9 @@ contrast: none needed (axe WCAG 2.2 AA clean at 400 and 1440 px).
 `assets/photos/NN.webp` (1600 px) and `NN-sm.webp` (800 px), no EXIF or GPS. In photo 06 the car's number plate and a
 QR code on the table are blurred. Ball photos (07–11): faces of other guests are blurred (07 background, 10 right side,
 11 background and right edge, 09 faces cut off at the frame edges); company names on a folder, a bag and a pin are
-blurred (10, 11); the photo-booth strip (09) is cropped above its printed logo.
+blurred (10, 11); the photo-booth strip (09) is cropped above its printed logo. 12–16: other guests' faces (12 background, 14 a waiter
+and the man at the right edge, 16 two men at the back and the man at the right edge), the printed wristbands (12, 13,
+14, 16) and the table pins (12, 13) are blurred.
 
 ## Placeholders to replace
 - None. Later photos: append them as a new act in `data/story.ts`.
