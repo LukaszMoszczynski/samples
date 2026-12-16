@@ -1,0 +1,57 @@
+---
+// Święta w biurze: part 2 of the team's two-day story (part 1 is the circus evening, ../company-party-circus/),
+// told as an ugly Christmas sweater in daylight. Photos are the owner's own (real people: the sample is unlisted).
+// The acts and their photos live in data/story.ts; the afternoon ball is appended there when its photos come.
+import Sample from '../layouts/Sample.astro';
+import sample from '../sample.json';
+import { acts } from '../data/story';
+
+import '../components/base/page/page.css';
+import '../components/atoms/knit-band/knit-band.css';
+import '../components/atoms/knit-button/knit-button.css';
+import '../components/molecules/section-heading/section-heading.css';
+import '../components/molecules/polaroid/polaroid.css';
+import '../components/molecules/garland/garland.css';
+import '../components/molecules/rosette/rosette.css';
+import '../components/molecules/palm-scene/palm-scene.css';
+import '../components/molecules/treasure-map/treasure-map.css';
+import '../components/molecules/gift-box/gift-box.css';
+import '../components/molecules/menu-roulette/menu-roulette.css';
+import '../components/sections/sweater-hero/sweater-hero.css';
+import '../components/sections/act/act.css';
+import '../components/sections/finale/finale.css';
+import '../components/sections/sweater-footer/sweater-footer.css';
+
+import SweaterHero from '../components/sections/sweater-hero/SweaterHero.astro';
+import Act from '../components/sections/act/Act.astro';
+import Finale from '../components/sections/finale/Finale.astro';
+import SweaterFooter from '../components/sections/sweater-footer/SweaterFooter.astro';
+
+const partOne = { text: '← Część 1: Cyrk', href: '../company-party-circus/' };
+const fonts = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Titan+One&family=Patrick+Hand&display=swap';
+---
+<Sample lang={sample.lang} title={sample.title} description={sample.summary} fonts={fonts}>
+  <SweaterHero
+    kicker="Onestore · Część 2 · 16.12.2026"
+    title="Święta w biurze"
+    lead="Wczoraj cyrk i kręgle, dziś prezenty, swetry i palma w roli choinki. Zespół Onestore świętuje od samego rana, a po południu zaczyna się bal."
+    primary={{ text: 'Program dnia', href: '#akt-1' }}
+    secondary={partOne}
+    tag="Wesołych Świąt!"
+  />
+
+  <main>
+    {acts.map((act, index) => <Act act={act} index={index} />)}
+
+    <Finale
+      kicker="Akt VI · Popołudnie"
+      title="Bal się zaczyna… ciąg dalszy nastąpi"
+      lede="Papier po prezentach zebrany, kurtki na wieszakach, orkiestra już się stroi. Zdjęcia z balu dopiszą się tutaj, gdy tylko wszyscy zejdą z parkietu."
+      button="Sypnij śniegiem"
+      cheer="Wesołych Świąt, Onestore!"
+      back={partOne}
+    />
+  </main>
+  <SweaterFooter brand="Onestore" line="Święta w biurze, 16.12.2026. Sweter obowiązkowy, palma też." back="Wróć na początek" />
+  <script src="../scripts/sweater.js"></script>
+</Sample>

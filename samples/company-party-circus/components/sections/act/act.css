@@ -1,5 +1,5 @@
-/* Act: heading over the stage; "single" puts the heading beside one big polaroid from 960 px, "pair" sets two
-   polaroids side by side with a stagger. */
+/* Act: heading over the stage; "single" puts the heading beside one big polaroid from 960 px, "pair" and "feast"
+   set two polaroids side by side with a stagger ("feast" under a row of lanterns). */
 .ds-act {
   overflow-x: clip;
 }
@@ -19,7 +19,8 @@
   width: min(100%, calc(var(--size-160) * 3));
 }
 
-.ds-act--pair .ds-act__stage {
+.ds-act--pair .ds-act__stage,
+.ds-act--feast .ds-act__stage {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-160) * 2)), 1fr));
   align-items: start;
 }
@@ -34,13 +35,15 @@
     align-items: center;
   }
 
-  .ds-act--pair .ds-act__stage .ds-polaroid:nth-child(2) {
+  .ds-act--pair .ds-act__stage .ds-polaroid:nth-of-type(2),
+  .ds-act--feast .ds-act__stage .ds-polaroid:nth-of-type(2) {
     margin-top: var(--space-64);
   }
 }
 
-/* Toast: the polaroid and the shot tray side by side from 960 px. */
-.ds-act__toast {
+/* Toast and neon: the polaroid and the shot tray (or the neon sign) side by side from 960 px. */
+.ds-act__toast,
+.ds-act__neon {
   display: grid;
   align-items: center;
   justify-items: center;
@@ -48,12 +51,14 @@
   width: 100%;
 }
 
-.ds-act__toast .ds-polaroid {
+.ds-act__toast .ds-polaroid,
+.ds-act__neon .ds-polaroid {
   width: min(100%, calc(var(--size-160) * 2.6));
 }
 
 @media (min-width: 960px) {
-  .ds-act__toast {
+  .ds-act__toast,
+  .ds-act__neon {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }

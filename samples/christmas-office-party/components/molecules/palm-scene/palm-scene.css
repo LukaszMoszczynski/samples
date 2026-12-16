@@ -1,0 +1,122 @@
+/* Palm scene: thick green fronds, a grey-brown trunk with rings, a red pot, a garland of bulbs, a gold star and four
+   gifts on the floor, on a round snowy-cream backdrop with a felt-tip caption under it. */
+.ds-palm-scene {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  width: min(100%, calc(var(--size-160) * 2.4));
+  margin: 0;
+}
+
+.ds-palm-scene__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: var(--radius-full) var(--radius-full) var(--radius-xl) var(--radius-xl);
+  background: radial-gradient(circle at 50% 40%, var(--palette-neutral-0), color-mix(in srgb, var(--palette-secondary-50) 60%, var(--palette-neutral-0)) 70%);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-palm-scene__floor {
+  stroke: var(--palette-neutral-400);
+  stroke-width: 3;
+}
+
+.ds-palm-scene__trunk {
+  stroke: var(--palette-neutral-600);
+  stroke-width: 14;
+}
+
+.ds-palm-scene__rings {
+  stroke: var(--palette-neutral-900);
+  stroke-width: 2;
+}
+
+.ds-palm-scene__frond {
+  stroke: var(--palette-secondary-600);
+  stroke-width: 14;
+}
+
+.ds-palm-scene__pot {
+  fill: var(--palette-primary-600);
+}
+
+.ds-palm-scene__lights {
+  stroke: var(--palette-secondary-900);
+  stroke-width: 2.5;
+}
+
+.ds-palm-scene__bulb {
+  stroke: var(--palette-secondary-900);
+  stroke-width: 1.5;
+}
+
+.ds-palm-scene__bulb--red {
+  fill: var(--palette-primary-400);
+}
+
+.ds-palm-scene__bulb--gold {
+  fill: var(--palette-accent-400);
+}
+
+.ds-palm-scene__bulb--cream {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-palm-scene__star {
+  fill: var(--palette-accent-400);
+  stroke: var(--palette-accent-500);
+  stroke-width: 2;
+}
+
+.ds-palm-scene__gift--red .ds-palm-scene__box {
+  fill: var(--palette-primary-600);
+}
+
+.ds-palm-scene__gift--green .ds-palm-scene__box {
+  fill: var(--palette-secondary-700);
+}
+
+.ds-palm-scene__gift--gold .ds-palm-scene__box {
+  fill: var(--palette-accent-400);
+}
+
+.ds-palm-scene__gift--cream .ds-palm-scene__box {
+  fill: var(--palette-neutral-0);
+  stroke: var(--palette-neutral-400);
+  stroke-width: 1.5;
+}
+
+.ds-palm-scene__ribbon,
+.ds-palm-scene__bow {
+  stroke: var(--palette-accent-500);
+  stroke-width: 4;
+}
+
+.ds-palm-scene__gift--gold .ds-palm-scene__ribbon,
+.ds-palm-scene__gift--gold .ds-palm-scene__bow {
+  stroke: var(--palette-primary-600);
+}
+
+.ds-palm-scene__gift--cream .ds-palm-scene__ribbon,
+.ds-palm-scene__gift--cream .ds-palm-scene__bow {
+  stroke: var(--palette-secondary-700);
+}
+
+.ds-palm-scene__caption {
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+/* With motion, the decorations wait for sweater.js. */
+[data-motion] .ds-palm-scene__bulb,
+[data-motion] .ds-palm-scene__star,
+[data-motion] .ds-palm-scene__gift,
+[data-motion] .ds-palm-scene__rings {
+  opacity: 0;
+}

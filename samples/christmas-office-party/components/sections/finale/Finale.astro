@@ -1,0 +1,19 @@
+---
+// Finale: the ball teased ("to be continued"), a button that throws snow and confetti over the whole screen from a
+// fixed layer (so nothing widens the page; with reduced motion the pieces only fade), and the way back to part 1.
+import SectionHeading from '../../molecules/section-heading/SectionHeading.astro';
+import KnitButton from '../../atoms/knit-button/KnitButton.astro';
+interface Props { kicker: string; title: string; lede: string; button: string; cheer: string; back: { text: string; href: string } }
+const { kicker, title, lede, button, cheer, back } = Astro.props;
+---
+<section class="ds-finale ds-section" id="final" aria-labelledby="final-title">
+  <div class="ds-container ds-finale__inner">
+    <SectionHeading kicker={kicker} title={title} titleId="final-title" lede={lede} align="center" />
+    <div class="ds-finale__action" data-reveal>
+      <KnitButton data-burst data-cheer={cheer}>{button}</KnitButton>
+      <p class="ds-finale__status" role="status" data-burst-status></p>
+      <a class="ds-finale__back" href={back.href}>{back.text}</a>
+    </div>
+  </div>
+  <div class="ds-finale__burst" aria-hidden="true" data-burst-layer></div>
+</section>

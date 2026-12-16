@@ -1,0 +1,25 @@
+---
+// Menu roulette: a restaurant menu card with a "today I pick" window. The button spins through the dishes, slowing
+// down, and always stops on pizza (a nod to the Pizza Master); the status line gives the verdict. Without JS the
+// window simply shows the answer and the button stays hidden.
+import KnitButton from '../../atoms/knit-button/KnitButton.astro';
+interface Props { title: string; label: string; dishes: string[]; final: string; button: string; again: string; verdicts: string[] }
+const { title, label, dishes, final, button, again, verdicts } = Astro.props;
+const menu = [...dishes.slice(0, 3), final, ...dishes.slice(3)];
+---
+<div class="ds-menu-roulette" data-menu data-dishes={JSON.stringify(dishes)} data-final={final} data-verdicts={JSON.stringify(verdicts)}>
+  <div class="ds-menu-roulette__card">
+    <p class="ds-menu-roulette__title">{title}</p>
+    <ul class="ds-menu-roulette__list">
+      {menu.map((dish) => <li class="ds-menu-roulette__item" data-menu-item>{dish}</li>)}
+    </ul>
+    <p class="ds-menu-roulette__window">
+      <span class="ds-menu-roulette__label">{label}</span>
+      <span class="ds-menu-roulette__dish" data-menu-dish>{final}</span>
+    </p>
+  </div>
+  <div class="ds-menu-roulette__controls" data-menu-controls hidden>
+    <KnitButton data-menu-spin data-again-text={again}>{button}</KnitButton>
+    <p class="ds-menu-roulette__status" role="status" data-menu-status></p>
+  </div>
+</div>

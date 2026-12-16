@@ -1,0 +1,29 @@
+---
+// Garland: a sagging string of coloured bulbs with polaroids hung from it on pegs. sweater.js draws the string,
+// switches the bulbs on and lets them blink for a few seconds whenever the garland comes into view.
+// Bulbs sit on the string's curve: the string is a quadratic sag from (0, 8) to (1000, 8) with its control at (500, 88).
+interface Props { bulbs?: number }
+const { bulbs = 9 } = Astro.props;
+const SAG_TOP = 8;
+const SAG_CONTROL = 88;
+const HEIGHT = 80;
+const BULB_COLOURS = ['red', 'gold', 'green', 'cream'];
+const positions = Array.from({ length: bulbs }, (_, index) => {
+  const along = (index + 0.5) / bulbs;
+  const y = SAG_TOP + 2 * along * (1 - along) * (SAG_CONTROL - SAG_TOP);
+  return { x: along * 100, y: (y / HEIGHT) * 100, colour: BULB_COLOURS[index % BULB_COLOURS.length] };
+});
+---
+<div class="ds-garland" data-garland>
+  <div class="ds-garland__string" aria-hidden="true">
+    <svg class="ds-garland__line" viewBox={`0 0 1000 ${HEIGHT}`} preserveAspectRatio="none" focusable="false">
+      <path pathLength="1000" d={`M0 ${SAG_TOP} Q500 ${SAG_CONTROL} 1000 ${SAG_TOP}`} data-draw />
+    </svg>
+    {positions.map((bulb) => (
+      <span class={`ds-garland__bulb ds-garland__bulb--${bulb.colour}`} style={`--bulb-x: ${bulb.x}%; --bulb-y: ${bulb.y}%`} data-bulb data-lit></span>
+    ))}
+  </div>
+  <div class="ds-garland__items">
+    <slot />
+  </div>
+</div>

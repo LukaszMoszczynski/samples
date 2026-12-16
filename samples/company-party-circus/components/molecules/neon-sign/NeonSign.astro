@@ -1,0 +1,18 @@
+---
+// Neon sign: pink tube letters on a dark board inside a chalk-blue tube frame, like the bar's sign at night. circus.js
+// switches it on once as it scrolls in: the frame buzzes on, then each line flickers on and stays lit. Lit without JS
+// or with reduced motion. The words are real text.
+interface Props { lines: string[] }
+const { lines } = Astro.props;
+---
+<div class="ds-neon-sign" data-neon>
+  <span class="ds-neon-sign__tube" aria-hidden="true" data-neon-tube></span>
+  <p class="ds-neon-sign__text">
+    {lines.map((line, index) => (
+      <>
+        {index > 0 && ' '}
+        <span class="ds-neon-sign__line" data-neon-line>{line}</span>
+      </>
+    ))}
+  </p>
+</div>

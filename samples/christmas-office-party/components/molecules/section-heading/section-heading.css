@@ -1,0 +1,46 @@
+/* Section heading: a green woven label with a stitched edge, a chunky green title with a soft pink offset shadow, a lede. */
+.ds-section-heading {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-16);
+  max-width: calc(var(--size-160) * 4.5);
+}
+
+.ds-section-heading--center {
+  justify-items: center;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.ds-section-heading__kicker {
+  margin: 0;
+  padding: var(--space-6) var(--space-16);
+  border-radius: var(--radius-sm);
+  outline: var(--space-2) dashed var(--palette-accent-400);
+  outline-offset: calc(var(--space-4) * -1);
+  background: var(--palette-secondary-700);
+  color: var(--palette-neutral-0);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--space-1);
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+.ds-section-heading__title {
+  margin: 0;
+  color: var(--palette-secondary-700);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.1;
+  text-shadow: var(--space-3) var(--space-3) 0 var(--palette-primary-50);
+  text-wrap: balance;
+}
+
+.ds-section-heading__lede {
+  margin: 0;
+  color: var(--palette-neutral-900);
+  font-size: var(--font-size-lg);
+  text-wrap: pretty;
+}

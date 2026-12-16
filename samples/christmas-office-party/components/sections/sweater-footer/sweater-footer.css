@@ -1,0 +1,34 @@
+/* Sweater footer: bottle-green wool under the knit band, cream text, a gold link. */
+.ds-sweater-footer {
+  background: var(--palette-secondary-800);
+  color: var(--palette-neutral-0);
+}
+
+.ds-sweater-footer__inner {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  padding-block: var(--space-40) var(--space-48);
+  text-align: center;
+}
+
+.ds-sweater-footer__brand {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+}
+
+.ds-sweater-footer__line {
+  margin: 0;
+  font-size: var(--font-size-body);
+}
+
+.ds-sweater-footer__back {
+  color: var(--palette-accent-400);
+  font-weight: var(--font-weight-bold);
+  text-underline-offset: var(--space-4);
+}
+
+.ds-sweater-footer__back:focus-visible {
+  outline-color: var(--palette-accent-400);
+}

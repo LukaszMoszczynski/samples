@@ -1,0 +1,45 @@
+---
+// Palm scene: the office palm standing in for a Christmas tree. sweater.js draws the palm, then a garland winds onto
+// it with its bulbs lighting up, a star lands on top and the gifts drop underneath. Complete and still without JS.
+interface Props { caption: string }
+const { caption } = Astro.props;
+const fronds = [
+  'M160 170 C120 140 80 150 40 190',
+  'M160 170 C130 120 90 100 48 112',
+  'M160 170 C150 120 140 80 118 50',
+  'M160 170 C175 120 190 80 212 56',
+  'M160 170 C200 110 240 110 276 122',
+  'M160 170 C200 150 250 160 284 200',
+];
+const bulbs = [
+  { x: 101, y: 186, colour: 'red' }, { x: 141, y: 194, colour: 'gold' }, { x: 181, y: 193, colour: 'cream' },
+  { x: 221, y: 185, colour: 'red' }, { x: 160, y: 256, colour: 'gold' }, { x: 161, y: 316, colour: 'red' },
+];
+const gifts = [
+  { x: 36, y: 368, width: 52, height: 44, colour: 'red' },
+  { x: 84, y: 384, width: 36, height: 28, colour: 'green' },
+  { x: 218, y: 364, width: 48, height: 48, colour: 'gold' },
+  { x: 262, y: 390, width: 38, height: 22, colour: 'cream' },
+];
+const star = 'M0 -18 L5.3 -7.3 17.1 -5.6 8.6 2.8 10.6 14.6 0 9 -10.6 14.6 -8.6 2.8 -17.1 -5.6 -5.3 -7.3 Z';
+---
+<figure class="ds-palm-scene" data-palm>
+  <svg class="ds-palm-scene__art" viewBox="0 0 320 420" aria-hidden="true" focusable="false">
+    <path class="ds-palm-scene__floor" d="M8 413 H312" />
+    <path class="ds-palm-scene__trunk" pathLength="1000" d="M160 364 C157 300 165 240 160 172" data-draw />
+    <path class="ds-palm-scene__rings" d="M150 340 H170 M151 310 H169 M152 280 H168 M153 250 H167 M154 220 H166 M155 195 H165" data-palm-rings />
+    {fronds.map((frond) => <path class="ds-palm-scene__frond" pathLength="1000" d={frond} data-draw />)}
+    <path class="ds-palm-scene__pot" d="M112 358 H208 L198 412 H122 Z" />
+    <path class="ds-palm-scene__lights" pathLength="1000" d="M62 170 Q160 220 262 168 M136 250 Q160 264 184 250 M138 310 Q160 324 182 310" data-draw data-palm-lights />
+    {bulbs.map((bulb) => <circle class={`ds-palm-scene__bulb ds-palm-scene__bulb--${bulb.colour}`} cx={bulb.x} cy={bulb.y} r="6" data-palm-bulb />)}
+    <path class="ds-palm-scene__star" d={star} transform="translate(160 26)" data-palm-star />
+    {gifts.map((gift) => (
+      <g class={`ds-palm-scene__gift ds-palm-scene__gift--${gift.colour}`} data-palm-gift>
+        <rect class="ds-palm-scene__box" x={gift.x} y={gift.y} width={gift.width} height={gift.height} rx="3" />
+        <path class="ds-palm-scene__ribbon" d={`M${gift.x + gift.width / 2} ${gift.y} V${gift.y + gift.height} M${gift.x} ${gift.y + gift.height / 2} H${gift.x + gift.width}`} />
+        <path class="ds-palm-scene__bow" d={`M${gift.x + gift.width / 2} ${gift.y} c-10 -12 -18 -2 0 0 c10 -12 18 -2 0 0`} />
+      </g>
+    ))}
+  </svg>
+  <figcaption class="ds-palm-scene__caption">{caption}</figcaption>
+</figure>

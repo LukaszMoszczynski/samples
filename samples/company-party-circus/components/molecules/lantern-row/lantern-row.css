@@ -1,0 +1,59 @@
+/* Lantern row: brass lanterns on chains, spread across the act above its stage, each with a warm glow
+   behind it. With motion the flames and glows start dark and circus.js lights them (GSAP owns the flame's SVG
+   transform, so no CSS transform here). */
+.ds-lantern-row {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin-bottom: calc(var(--space-24) * -1);
+}
+
+.ds-lantern-row__lantern {
+  position: relative;
+  width: calc(var(--size-40) * 1.8);
+}
+
+.ds-lantern-row__glow {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: calc(var(--size-160) * 0.9);
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  background: radial-gradient(circle, color-mix(in srgb, var(--palette-accent-400) 40%, transparent), transparent 68%);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.ds-lantern-row__drawing {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ds-lantern-row__chain,
+.ds-lantern-row__frame {
+  fill: none;
+  stroke: var(--palette-accent-500);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.ds-lantern-row__metal {
+  fill: var(--palette-accent-500);
+  stroke: var(--palette-accent-500);
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.ds-lantern-row__flame {
+  fill: var(--palette-accent-400);
+}
+
+[data-motion] .ds-lantern-row__flame,
+[data-motion] .ds-lantern-row__glow {
+  opacity: 0;
+}

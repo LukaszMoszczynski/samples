@@ -1,0 +1,10 @@
+---
+// Knit button: a sweater patch with a stitched seam inside. A link when given href, otherwise a real button; any other
+// attribute (data-*, aria-*, hidden) passes through. "wool" is the cream variant for second actions.
+interface Props { href?: string; variant?: 'patch' | 'wool'; [attribute: string]: unknown }
+const { href, variant = 'patch', class: extraClass, ...attributes } = Astro.props;
+const className = ['ds-knit-button', `ds-knit-button--${variant}`, extraClass].filter(Boolean).join(' ');
+---
+{href
+  ? <a class={className} href={href} {...attributes}><slot /></a>
+  : <button class={className} type="button" {...attributes}><slot /></button>}

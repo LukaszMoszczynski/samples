@@ -1,0 +1,49 @@
+/* Neon sign: a dark board, a chalk-blue tube along its edge and pink tube letters with a glow. With motion the tube
+   and the lines start as dim, switched-off glass, and circus.js flickers them on. */
+.ds-neon-sign {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, calc(var(--size-160) * 2.6));
+  padding: var(--space-40) var(--space-24);
+  border-radius: var(--radius-3xl);
+  background: radial-gradient(ellipse at center, var(--palette-secondary-900), var(--palette-neutral-1000));
+  box-shadow: 0 var(--space-16) var(--space-32) color-mix(in srgb, var(--palette-neutral-1000) 60%, transparent);
+  transform: rotate(-3deg);
+}
+
+.ds-neon-sign__tube {
+  position: absolute;
+  inset: var(--space-12);
+  border: var(--space-3) solid var(--palette-secondary-50);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    0 0 var(--space-12) color-mix(in srgb, var(--palette-secondary-50) 70%, transparent),
+    inset 0 0 var(--space-12) color-mix(in srgb, var(--palette-secondary-50) 45%, transparent);
+  pointer-events: none;
+}
+
+.ds-neon-sign__text {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--palette-primary-400);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  line-height: 1.1;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.ds-neon-sign__line {
+  text-shadow:
+    0 0 var(--space-4) var(--palette-primary-400),
+    0 0 var(--space-16) var(--palette-primary-600),
+    0 0 var(--space-40) var(--palette-primary-600);
+}
+
+[data-motion] .ds-neon-sign__tube,
+[data-motion] .ds-neon-sign__line {
+  opacity: 0.15;
+}

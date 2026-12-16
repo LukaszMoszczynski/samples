@@ -1,0 +1,29 @@
+---
+// Treasure map: a speech bubble from the pirate and a parchment map whose dotted route runs from the desk to the palm,
+// where a red X marks the gifts. The route is dashed, so it draws through a mask (a solid copy of the route draws in
+// the mask and uncovers the dashes). sweater.js pops the bubble and draws the route, then the X.
+interface Props { id: string; bubble: string; mapLabel: string; mark: string }
+const { id, bubble, mapLabel, mark } = Astro.props;
+const route = 'M84 138 C120 168 128 84 168 104 S224 168 236 142';
+const maskId = `${id}-route-mask`;
+---
+<div class="ds-treasure-map" data-treasure>
+  <p class="ds-treasure-map__bubble" data-treasure-bubble>{bubble}</p>
+  <figure class="ds-treasure-map__figure">
+    <svg class="ds-treasure-map__art" viewBox="0 0 320 210" aria-hidden="true" focusable="false">
+      <defs>
+        <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="210">
+          <path class="ds-treasure-map__reveal" pathLength="1000" d={route} data-draw />
+        </mask>
+      </defs>
+      <path class="ds-treasure-map__parchment" d="M12 18 Q80 6 160 16 T308 14 L304 188 Q230 200 160 186 T14 192 Z" />
+      <rect class="ds-treasure-map__desk" x="30" y="132" width="50" height="22" rx="2" />
+      <rect class="ds-treasure-map__desk" x="42" y="108" width="26" height="18" rx="2" />
+      <path class="ds-treasure-map__palm" d="M270 150 V100 M270 100 C258 90 248 92 240 100 M270 100 C262 86 262 78 266 70 M270 100 C280 86 290 84 298 92 M270 100 C284 96 292 104 296 114" />
+      <path class="ds-treasure-map__route" d={route} mask={`url(#${maskId})`} />
+      <path class="ds-treasure-map__x" pathLength="1000" d="M228 132 L248 152 M248 132 L228 152" data-draw data-treasure-x />
+      <text class="ds-treasure-map__mark" x="238" y="176" text-anchor="middle">{mark}</text>
+    </svg>
+    <figcaption class="ds-treasure-map__caption">{mapLabel}</figcaption>
+  </figure>
+</div>

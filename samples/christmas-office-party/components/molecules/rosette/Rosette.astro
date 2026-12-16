@@ -1,0 +1,23 @@
+---
+// Rosette: a winner's rosette pinned up beside the photo (pleated red ring, gold centre, green and red tails) with
+// the title and score in the centre and a detail line under it. sweater.js swings it in from its pin.
+interface Props { title: string; score: string; detail: string; note: string }
+const { title, score, detail, note } = Astro.props;
+---
+<div class="ds-rosette" data-rosette>
+  <div class="ds-rosette__badge" data-rosette-badge>
+    <svg class="ds-rosette__art" viewBox="0 0 240 320" aria-hidden="true" focusable="false">
+      <path class="ds-rosette__tail ds-rosette__tail--green" d="M92 180 L60 310 L86 292 L104 316 L124 190 Z" />
+      <path class="ds-rosette__tail ds-rosette__tail--red" d="M148 180 L180 310 L154 292 L136 316 L116 190 Z" />
+      <circle class="ds-rosette__pleats" cx="120" cy="120" r="96" />
+      <circle class="ds-rosette__centre" cx="120" cy="120" r="74" />
+      <circle class="ds-rosette__seam" cx="120" cy="120" r="64" />
+    </svg>
+    <p class="ds-rosette__text">
+      <span class="ds-rosette__title">{title}</span>
+      <span class="ds-rosette__score">{score}</span>
+    </p>
+  </div>
+  <p class="ds-rosette__detail">{detail}</p>
+  <p class="ds-rosette__note">{note}</p>
+</div>

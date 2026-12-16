@@ -1,0 +1,24 @@
+---
+// Polaroid: a photo on cream paper with a felt-tip caption, hung by a red clothes peg on a thread; an optional gold
+// tag stamped on the corner. sweater.js hangs it in and lets it swing a little as it scrolls into view.
+import type { ResolvedPhoto } from '../../../data/story';
+interface Props { photo: ResolvedPhoto; tilt?: number; [attribute: string]: unknown }
+const { photo, tilt = 0, class: extraClass, ...attributes } = Astro.props;
+---
+<figure class={['ds-polaroid', extraClass].filter(Boolean).join(' ')} style={`--polaroid-tilt: ${tilt}deg`} data-swing {...attributes}>
+  <div class="ds-polaroid__photo">
+    <img
+      class="ds-polaroid__image"
+      src={photo.large.src}
+      srcset={`${photo.small.src} ${photo.small.width}w, ${photo.large.src} ${photo.large.width}w`}
+      sizes="(min-width: 960px) 420px, 90vw"
+      width={photo.large.width}
+      height={photo.large.height}
+      alt={photo.alt}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <figcaption class="ds-polaroid__caption">{photo.caption}</figcaption>
+  {photo.label && <p class="ds-polaroid__label">{photo.label}</p>}
+</figure>

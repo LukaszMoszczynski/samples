@@ -1,0 +1,51 @@
+/* Act: centred heading over the stage; from 960 px the garland of polaroids and the prop stand side by side
+   (the photos take the wider column), swapped on every other act. A faint knit-red rule separates the acts. */
+.ds-act {
+  overflow-x: clip;
+}
+
+.ds-act + .ds-act {
+  border-top: var(--space-2) dashed color-mix(in srgb, var(--palette-primary-600) 35%, transparent);
+}
+
+.ds-act__inner {
+  display: grid;
+  gap: var(--space-48);
+}
+
+.ds-act__stage {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: var(--space-56);
+}
+
+.ds-act__photos {
+  width: 100%;
+}
+
+.ds-act__prop {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+@media (min-width: 960px) {
+  .ds-act__stage {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-areas: "photos prop";
+  }
+
+  .ds-act--swap .ds-act__stage {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-areas: "prop photos";
+  }
+
+  .ds-act__photos {
+    grid-area: photos;
+  }
+
+  .ds-act__prop {
+    grid-area: prop;
+  }
+}

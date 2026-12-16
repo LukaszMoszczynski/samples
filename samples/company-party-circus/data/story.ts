@@ -2,7 +2,8 @@
 // (1600 and 800 px long side, no EXIF) and append it to an act, or append a new act.
 // Layouts: "single" one big polaroid, "pair" polaroids side by side, "deck" a draggable pile, "booth" an auto-flipping
 // photo booth (near-identical shots), "spotlight" one polaroid under a stage spotlight with a badge, "toast" one
-// polaroid beside a tray of drawn glasses that fill up and clink (the toast fields).
+// polaroid beside a tray of drawn glasses that fill up and clink (the toast fields), "feast" a pair under a row of
+// hanging lanterns that light up and flicker, "neon" one polaroid beside a neon sign that flickers on (the neon field).
 // An act may end with an outro: a line as shown on a screen, and a punchline under it.
 import type { ImageMetadata } from 'astro';
 
@@ -18,9 +19,10 @@ export interface StoryAct {
   number: string;
   title: string;
   lede: string;
-  layout: 'single' | 'pair' | 'deck' | 'booth' | 'spotlight' | 'toast';
+  layout: 'single' | 'pair' | 'deck' | 'booth' | 'spotlight' | 'toast' | 'feast' | 'neon';
   badge?: string;
   toast?: { count: number; label: string; button: string; cheer: string };
+  neon?: string[];
   photos: StoryPhoto[];
   outro?: { screen: string; punchline: string };
 }
@@ -35,12 +37,12 @@ export const acts: StoryAct[] = [
     id: 'akt-0',
     number: 'Akt 0 · Zaproszenie',
     title: 'Program napisany na lustrze',
-    lede: 'Zanim ktokolwiek wziął do ręki kulę, ktoś wziął flamaster. Hotelowe lustro dostało nowy napis i\u00a0od tej chwili było jasne: to nie będzie zwykły wieczór.',
+    lede: 'Zanim ktokolwiek wziął do ręki kulę, ktoś wziął flamaster. Lustro dostało nowy napis i\u00a0od tej chwili było jasne: to nie będzie zwykły wieczór.',
     layout: 'single',
     photos: [
       {
         file: '01',
-        alt: 'Hotelowe lustro z napisem zrobionym flamastrem „Witamy w CYRKU”: litery w kropki jak żarówki, obok chmurka z iskierkami; w odbiciu osoba robi zdjęcie telefonem.',
+        alt: 'Lustro z\u00a0napisem zrobionym flamastrem „Witamy w\u00a0CYRKU”: litery z\u00a0kropek jak żarówki, obok chmurka z\u00a0iskierkami; w\u00a0odbiciu osoba robi zdjęcie telefonem.',
         caption: 'Plakat wieczoru. Chmurka już wie, co się święci.',
       },
     ],
@@ -137,7 +139,7 @@ export const acts: StoryAct[] = [
     id: 'akt-5',
     number: 'Akt V · Laboratorium',
     title: 'Wchodzą szoty',
-    lede: 'Na stół wjechała taca z\u00a0ośmioma kieliszkami w\u00a0kolorze flamastra z\u00a0hotelowego lustra. Laboratorium Onestore testuje nowy odcień niebieskiego.',
+    lede: 'Na stół wjechała taca z\u00a0ośmioma kieliszkami w\u00a0kolorze flamastra z\u00a0lustra. Laboratorium Onestore testuje nowy odcień niebieskiego.',
     layout: 'toast',
     toast: { count: 8, label: 'Odcień: niebieski flamastrowy', button: 'Wznieś toast', cheer: 'Brzdęk! Toast za cały zespół.' },
     photos: [
@@ -145,6 +147,55 @@ export const acts: StoryAct[] = [
         file: '11',
         alt: 'Osiem kieliszków z jasnoniebieskim, spienionym napojem na czarnej tacy na drewnianym stole.',
         caption: 'Próbki nr\u00a01–8. Wynik badań: bardzo niebieskie.',
+      },
+    ],
+  },
+  {
+    id: 'akt-6',
+    number: 'Akt VI · Średniowiecze',
+    title: 'Uczta rycerzy Onestore',
+    lede: 'Wieczór przeniósł się do miasta. Pierwszy przystanek: piwnica z\u00a0ceglanymi łukami, latarniami i\u00a0tarczą herbową na ścianie. Rycerze Onestore zasiedli przy długim stole, a\u00a0przekąski zniknęły szybciej niż smok z\u00a0legendy.',
+    layout: 'feast',
+    photos: [
+      {
+        file: '12',
+        alt: 'Zespół przy długim drewnianym stole w\u00a0piwnicy z\u00a0ceglanymi łukami; na ścianach latarnie, obok beczka, wyżej tarcza herbowa.',
+        caption: 'Narada rycerska. Tarcza na ścianie, telefony na stole.',
+      },
+      {
+        file: '13',
+        alt: 'Zespół przy stole z\u00a0miskami przekąsek pod ceglanym sklepieniem; dwie osoby robią dłonią rockowe rogi. W\u00a0tle rozmyte sylwetki innych gości.',
+        caption: 'Pozdrowienie rycerskie w\u00a0wersji rockowej. Przekąski zdobyte bez oblężenia.',
+      },
+    ],
+  },
+  {
+    id: 'akt-7',
+    number: 'Akt VII · Galeria',
+    title: 'Kolejny przystanek',
+    lede: 'Następny adres: zielone ściany i\u00a0plakaty w\u00a0ramach. Krytycy z\u00a0Onestore obejrzeli całą ekspozycję bez wstawania od stołu.',
+    layout: 'single',
+    photos: [
+      {
+        file: '14',
+        alt: 'Dwie osoby z\u00a0zespołu przy drewnianym stole w\u00a0barze o\u00a0zielonych ścianach; jedna pije z\u00a0kufla, druga coś opowiada z\u00a0dłonią przy twarzy. Na stole kufel i\u00a0telefon, w\u00a0tle plakaty w\u00a0ramach i\u00a0rozmyte sylwetki innych gości.',
+        caption: 'Na ścianach wystawa stała, przy stole wystawa czasowa. Wstęp wolny.',
+        label: 'Eksponat nr\u00a01',
+      },
+    ],
+  },
+  {
+    id: 'akt-8',
+    number: 'Akt VIII · Nocna zmiana',
+    title: 'Ostatni przystanek: bar czynny na okrągło',
+    lede: 'Mokry chodnik, latarnie w\u00a0deszczu i\u00a0szyld, który obiecuje więcej niż zegarek. Drzwi otwarte, kierunek wskazany palcem: tędy.',
+    layout: 'neon',
+    neon: ['Czynne', 'na okrągło'],
+    photos: [
+      {
+        file: '15',
+        alt: 'Nocą, na mokrym chodniku, osoba z\u00a0zespołu przytrzymuje otwarte drzwi baru z\u00a0różowym szyldem „BAR RAB” i\u00a0palcem wskazuje do środka; na szybie napis „na okrągło”.',
+        caption: 'Odźwierny wieczoru wskazuje drogę. Godziny otwarcia: tak.',
       },
     ],
   },

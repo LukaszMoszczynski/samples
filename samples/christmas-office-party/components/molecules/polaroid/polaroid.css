@@ -1,0 +1,100 @@
+/* Polaroid: cream frame with a wide bottom for the caption, a soft shadow, a red peg on a thread above it, a slight
+   tilt that straightens on hover. It turns around the peg, so a swing looks hung. The tag is a gold stamp. */
+.ds-polaroid {
+  position: relative;
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: var(--space-12) var(--space-12) var(--space-16);
+  background: var(--palette-neutral-0);
+  color: var(--palette-neutral-900);
+  box-shadow: 0 var(--space-16) var(--space-32) color-mix(in srgb, var(--palette-secondary-950) 22%, transparent);
+  transform: rotate(var(--polaroid-tilt));
+  transform-origin: 50% 0;
+  transition: transform 0.4s ease;
+}
+
+/* The peg: red wood with a gold spring across it. */
+.ds-polaroid::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--space-28) * -1);
+  left: 50%;
+  z-index: 1;
+  width: var(--space-14);
+  height: var(--space-48);
+  border-radius: var(--radius-xs);
+  background:
+    linear-gradient(var(--palette-accent-500), var(--palette-accent-500)) 50% 40% / 100% var(--space-4) no-repeat,
+    linear-gradient(90deg, var(--palette-primary-600) 45%, var(--palette-primary-800) 45% 55%, var(--palette-primary-600) 55%);
+  box-shadow: 0 var(--space-2) var(--space-4) color-mix(in srgb, var(--palette-neutral-1000) 30%, transparent);
+  transform: translateX(-50%);
+}
+
+/* The thread from the peg up to the garland (or the polaroid above it on phones). */
+.ds-polaroid::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: var(--space-2);
+  height: var(--polaroid-thread, var(--space-24));
+  background: var(--palette-secondary-900);
+  transform: translateX(-50%);
+}
+
+.ds-polaroid:hover {
+  transform: rotate(0deg) scale(1.02);
+}
+
+.ds-polaroid__photo {
+  overflow: hidden;
+  background: var(--palette-neutral-100);
+}
+
+.ds-polaroid__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ds-polaroid__caption {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+  text-wrap: pretty;
+}
+
+.ds-polaroid__label {
+  position: absolute;
+  top: var(--space-32);
+  right: calc(var(--space-8) * -1);
+  margin: 0;
+  padding: var(--space-4) var(--space-12);
+  border-radius: var(--radius-sm);
+  outline: var(--space-1) dashed var(--palette-neutral-900);
+  outline-offset: calc(var(--space-3) * -1);
+  background: var(--palette-accent-400);
+  color: var(--palette-neutral-1000);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-body);
+  letter-spacing: calc(var(--space-1) * 0.5);
+  box-shadow: 0 var(--space-4) var(--space-12) color-mix(in srgb, var(--palette-neutral-1000) 25%, transparent);
+  transform: rotate(7deg);
+}
+
+@media (min-width: 720px) {
+  .ds-polaroid {
+    padding: var(--space-16) var(--space-16) var(--space-24);
+  }
+
+  .ds-polaroid__label {
+    font-size: var(--font-size-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-polaroid {
+    transition: none;
+  }
+}

@@ -1,0 +1,14 @@
+---
+// Sweater footer: the knit band again (knitted when it scrolls in), the team's name, one line and a way back up.
+import KnitBand from '../../atoms/knit-band/KnitBand.astro';
+interface Props { brand: string; line: string; back: string }
+const { brand, line, back } = Astro.props;
+---
+<footer class="ds-sweater-footer">
+  <KnitBand id="footer-knit" />
+  <div class="ds-container ds-sweater-footer__inner">
+    <p class="ds-sweater-footer__brand">{brand}</p>
+    <p class="ds-sweater-footer__line">{line}</p>
+    <a class="ds-sweater-footer__back" href="#top">{back}</a>
+  </div>
+</footer>

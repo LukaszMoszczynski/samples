@@ -1,0 +1,40 @@
+---
+// Knit band: a strip of ugly-Christmas-sweater knit (reindeer, snowflakes, trees between checker borders), drawn as
+// V-shaped stitches from data/knit.ts. Each row is a group, so sweater.js can knit it row by row. Decoration only.
+// The band is cropped at both ends on narrow screens (slice), so the stitches keep their size.
+import { KNIT_COLUMNS, KNIT_ROWS } from '../../../data/knit';
+interface Props { id: string; class?: string }
+const { id, class: extraClass } = Astro.props;
+const STITCH = 10;
+const width = KNIT_COLUMNS * STITCH;
+const height = KNIT_ROWS.length * STITCH;
+const stitchId = `${id}-stitch`;
+const groundId = `${id}-ground`;
+---
+<svg
+  class={['ds-knit-band', extraClass].filter(Boolean).join(' ')}
+  viewBox={`0 0 ${width} ${height}`}
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+  data-knit
+>
+  <defs>
+    <g id={stitchId}>
+      <ellipse cx="3" cy="5" rx="2.3" ry="4.2" transform="rotate(-28 3 5)" />
+      <ellipse cx="7" cy="5" rx="2.3" ry="4.2" transform="rotate(28 7 5)" />
+    </g>
+    <pattern id={groundId} width={STITCH} height={STITCH} patternUnits="userSpaceOnUse">
+      <rect class="ds-knit-band__ground" width={STITCH} height={STITCH} />
+      <use class="ds-knit-band__ground-stitch" href={`#${stitchId}`} />
+    </pattern>
+  </defs>
+  {KNIT_ROWS.map((row) => (
+    <g class="ds-knit-band__row" data-knit-row>
+      <rect y={row.index * STITCH} width={width} height={STITCH} fill={`url(#${groundId})`} />
+      {row.stitches.map((stitch) => (
+        <use class={`ds-knit-band__stitch ds-knit-band__stitch--${stitch.colour}`} href={`#${stitchId}`} x={stitch.column * STITCH} y={row.index * STITCH} />
+      ))}
+    </g>
+  ))}
+</svg>

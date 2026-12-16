@@ -1,0 +1,102 @@
+/* Treasure map: a white comic bubble with a tail pointing at the photo, and a parchment map with a dashed green
+   route, a desk, the palm and a red X. */
+.ds-treasure-map {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-32);
+  width: min(100%, calc(var(--size-160) * 2.6));
+}
+
+.ds-treasure-map__bubble {
+  position: relative;
+  margin: 0;
+  padding: var(--space-16) var(--space-24);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  border-radius: var(--radius-4xl);
+  background: var(--palette-neutral-0);
+  color: var(--palette-neutral-1000);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+  text-align: center;
+  transform: rotate(-3deg);
+  transform-origin: 20% 100%;
+}
+
+/* The tail: a rotated square under the bubble's bottom-left, with the bubble's border on two sides. */
+.ds-treasure-map__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 18%;
+  width: var(--space-20);
+  height: var(--space-20);
+  border-right: var(--space-3) solid var(--palette-neutral-900);
+  border-bottom: var(--space-3) solid var(--palette-neutral-900);
+  background: var(--palette-neutral-0);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ds-treasure-map__figure {
+  display: grid;
+  gap: var(--space-8);
+  width: 100%;
+  margin: 0;
+}
+
+.ds-treasure-map__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ds-treasure-map__parchment {
+  fill: var(--palette-neutral-100);
+  stroke: var(--palette-accent-500);
+  stroke-width: 3;
+}
+
+.ds-treasure-map__desk {
+  fill: var(--palette-neutral-600);
+}
+
+.ds-treasure-map__palm {
+  stroke: var(--palette-secondary-600);
+  stroke-width: 5;
+}
+
+.ds-treasure-map__reveal {
+  stroke: var(--palette-neutral-0);
+  stroke-width: 12;
+}
+
+.ds-treasure-map__route {
+  stroke: var(--palette-secondary-800);
+  stroke-width: 4;
+  stroke-dasharray: 2 10;
+}
+
+.ds-treasure-map__x {
+  stroke: var(--palette-primary-600);
+  stroke-width: 6;
+}
+
+.ds-treasure-map__mark {
+  fill: var(--palette-primary-800);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-body);
+}
+
+.ds-treasure-map__caption {
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+[data-motion] .ds-treasure-map__bubble {
+  opacity: 0;
+}

@@ -1,6 +1,6 @@
 ---
-// Witamy w cyrku: a team outing page told as a circus poster after hours. Photos are the owner's own (real people:
-// the sample is unlisted). The acts and their photos live in data/story.ts; more acts are appended there.
+// Witamy w cyrku: a team's evening out in town (15.12.2026) told as a circus poster after hours. Photos are the
+// owner's own (real people: the sample is unlisted). The acts and their photos live in data/story.ts; more acts are appended there.
 import Sample from '../layouts/Sample.astro';
 import sample from '../sample.json';
 import { acts } from '../data/story';
@@ -14,6 +14,8 @@ import '../components/molecules/polaroid/polaroid.css';
 import '../components/molecules/polaroid-deck/polaroid-deck.css';
 import '../components/molecules/photo-booth/photo-booth.css';
 import '../components/molecules/shot-tray/shot-tray.css';
+import '../components/molecules/lantern-row/lantern-row.css';
+import '../components/molecules/neon-sign/neon-sign.css';
 import '../components/sections/circus-hero/circus-hero.css';
 import '../components/sections/act/act.css';
 import '../components/sections/scoreboard/scoreboard.css';
@@ -32,7 +34,7 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&fami
 ---
 <Sample lang={sample.lang} title={sample.title} description={sample.summary} fonts={fonts}>
   <CircusHero
-    kicker="Onestore · wyjazd zespołu"
+    kicker="Onestore · wieczór zespołu · 15.12.2026"
     script="Witamy w"
     marquee="CYRKU"
     lead="Jeden wieczór, dwa tory, dziesięć kręgli na każdym i zespół, który przyszedł wygrać. Albo przynajmniej zjeść frytki."
@@ -69,11 +71,12 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&fami
     />
 
     <Finale
-      kicker="Akt VI · Ciąg dalszy nastąpi"
+      kicker="Akt IX · Ciąg dalszy nastąpi"
       title="Finał z konfetti"
-      lede="Kręgle wracają na miejsca, a zdjęcia z dalszej części wieczoru już się wywołują. Zanim trafią na tę stronę, należą się brawa."
+      lede="Kręgle wróciły na miejsca, szyld baru wciąż świeci, a rycerze Onestore już planują następny wieczór. Zanim nastąpi, należą się brawa."
       button="Odpal konfetti"
       cheer="Brawa dla całego zespołu!"
+      next={{ text: 'Część 2: Święta w biurze →', href: '../christmas-office-party/' }}
     />
   </main>
   <CircusFooter brand="Onestore" line="Cyrk po godzinach. Wszystkie wyniki są ostateczne, poza torem 2." back="Wróć na początek" />

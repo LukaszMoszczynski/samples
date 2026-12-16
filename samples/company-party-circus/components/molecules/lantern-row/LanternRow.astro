@@ -1,0 +1,22 @@
+---
+// Lantern row: brass lanterns hanging on chains above a pair of photos, like the cellar pub's wall lights. circus.js
+// draws the chains and frames, then lights the flames, which flicker for about two seconds and settle. Lit and still
+// without JS or with reduced motion. Decoration only, hidden from screen readers.
+interface Props { count?: number }
+const { count = 3 } = Astro.props;
+---
+<div class="ds-lantern-row" aria-hidden="true" data-lantern-row>
+  {Array.from({ length: count }, () => (
+    <div class="ds-lantern-row__lantern">
+      <span class="ds-lantern-row__glow" data-lantern-glow></span>
+      <svg class="ds-lantern-row__drawing" viewBox="0 0 60 104">
+        <path class="ds-lantern-row__chain" pathLength="1000" d="M30 0 V26" data-draw />
+        <path class="ds-lantern-row__flame" d="M30 50 C37 60 37 72 30 80 C23 72 23 60 30 50 Z" data-flame />
+        <path class="ds-lantern-row__metal" pathLength="1000" d="M20 34 L40 34 L35 26 L25 26 Z" data-draw data-fill />
+        <path class="ds-lantern-row__frame" pathLength="1000" d="M17 34 L43 34 L39 92 L21 92 Z" data-draw />
+        <path class="ds-lantern-row__frame" pathLength="1000" d="M25 34 L26 92 M35 34 L34 92" data-draw />
+        <path class="ds-lantern-row__metal" pathLength="1000" d="M21 92 L39 92 L35 100 L25 100 Z" data-draw data-fill />
+      </svg>
+    </div>
+  ))}
+</div>

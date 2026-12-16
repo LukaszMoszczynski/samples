@@ -1,0 +1,70 @@
+/* Knit button: a red felt patch with a cream running stitch inside the edge; it lifts and wobbles on hover, squashes
+   when pressed. The wool variant is cream felt with a green seam. The seam is the outline, so focus draws a ring
+   outside with a shadow instead. */
+.ds-knit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-height: var(--size-52);
+  padding: var(--space-12) var(--space-28);
+  border: 0;
+  border-radius: var(--radius-xl);
+  outline: var(--space-2) dashed currentColor;
+  outline-offset: calc(var(--space-6) * -1);
+  font: inherit;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  letter-spacing: calc(var(--space-1) * 0.5);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.ds-knit-button--patch {
+  background: var(--palette-primary-600);
+  color: var(--palette-neutral-0);
+  box-shadow: 0 var(--space-4) 0 var(--palette-primary-800);
+}
+
+.ds-knit-button--wool {
+  background: var(--palette-neutral-0);
+  color: var(--palette-secondary-800);
+  box-shadow: 0 var(--space-4) 0 var(--palette-secondary-700), inset 0 0 0 var(--space-2) var(--palette-secondary-700);
+}
+
+.ds-knit-button:hover {
+  transform: translateY(calc(var(--space-3) * -1)) rotate(-1.5deg);
+}
+
+.ds-knit-button--patch:hover {
+  background: var(--palette-primary-800);
+  box-shadow: 0 var(--space-6) 0 var(--palette-neutral-1000);
+}
+
+.ds-knit-button--wool:hover {
+  background: var(--palette-secondary-50);
+}
+
+.ds-knit-button:active {
+  transform: translateY(var(--space-2)) scale(0.97);
+  box-shadow: 0 var(--space-1) 0 var(--palette-neutral-1000);
+}
+
+.ds-knit-button:focus-visible {
+  outline: var(--space-2) dashed currentColor;
+  outline-offset: calc(var(--space-6) * -1);
+  box-shadow: 0 0 0 var(--space-3) var(--palette-neutral-0), 0 0 0 calc(var(--space-6) + var(--space-1)) var(--palette-secondary-900);
+}
+
+.ds-knit-button:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-knit-button {
+    transition: none;
+  }
+}

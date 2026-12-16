@@ -1,4 +1,4 @@
-// Behaviour and motion for the circus outing page (GSAP + ScrollTrigger + Draggable).
+// Behaviour and motion for the circus evening page (GSAP + ScrollTrigger + Draggable).
 // The page is complete without JS and with reduced motion: marquee lit, photos side by side, booth as a strip.
 // Repeating motion stops by itself within five seconds, except the photo booth, which has a pause button.
 // Scores count up as they scroll in; the VAR check flips the lane winner board on request.
@@ -224,6 +224,34 @@ function setUpSpotlight(spotlight) {
   if (badge) timeline.fromTo(badge, { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: -12, duration: 0.7, ease: 'back.out(2.5)' }, '+=0.4');
 }
 
+// --- Lanterns: chains and frames draw, the flames light and flicker for about two seconds, then burn steady --------
+
+function setUpLanterns(row) {
+  if (reduceMotion) return;
+  const flames = row.querySelectorAll('[data-flame]');
+  const glows = row.querySelectorAll('[data-lantern-glow]');
+  gsap.timeline({ scrollTrigger: { trigger: row, start: 'top 80%', once: true } })
+    .add(drawIn(row, { duration: 0.9, stagger: 0.08 }))
+    .fromTo(flames, { opacity: 0, scale: 0.2, transformOrigin: '50% 100%' }, { opacity: 1, scale: 1, duration: 0.4, stagger: 0.15, ease: 'back.out(2)' })
+    .fromTo(glows, { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.15 }, '<')
+    .to(flames, { opacity: () => random(0.55, 1), scaleY: () => random(0.82, 1.12), duration: 0.12, repeat: 13, yoyo: true, repeatRefresh: true, stagger: 0.05 })
+    .to(glows, { opacity: () => random(0.6, 1), duration: 0.12, repeat: 13, yoyo: true, repeatRefresh: true, stagger: 0.05 }, '<')
+    .to(flames, { opacity: 1, scaleY: 1, duration: 0.2 })
+    .to(glows, { opacity: 1, duration: 0.2 }, '<');
+}
+
+// --- Neon sign: the tube frame buzzes on, then each line flickers on once and stays lit ---------------------------
+
+function setUpNeon(sign) {
+  if (reduceMotion) return;
+  const tube = sign.querySelector('[data-neon-tube]');
+  const lines = sign.querySelectorAll('[data-neon-line]');
+  const flicker = [{ opacity: 0.9, duration: 0.06 }, { opacity: 0.2, duration: 0.1 }, { opacity: 1, duration: 0.05 }, { opacity: 0.35, duration: 0.12 }, { opacity: 1, duration: 0.3 }];
+  gsap.timeline({ scrollTrigger: { trigger: sign, start: 'top 75%', once: true } })
+    .fromTo(tube, { opacity: 0.15 }, { keyframes: flicker })
+    .fromTo(lines, { opacity: 0.15 }, { keyframes: flicker, stagger: 0.45 }, '+=0.2');
+}
+
 // --- Shot tray: glasses fill one by one on scroll; the toast button clinks them ------------------------------------
 
 function setUpShotTray(tray) {
@@ -374,5 +402,7 @@ document.querySelectorAll('[data-deck]').forEach(setUpDeck);
 document.querySelectorAll('[data-booth]').forEach(setUpBooth);
 document.querySelectorAll('[data-spotlight]').forEach(setUpSpotlight);
 document.querySelectorAll('[data-shot-tray]').forEach(setUpShotTray);
+document.querySelectorAll('[data-lantern-row]').forEach(setUpLanterns);
+document.querySelectorAll('[data-neon]').forEach(setUpNeon);
 setUpScoreboard();
 setUpFinale();

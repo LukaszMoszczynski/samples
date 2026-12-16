@@ -1,0 +1,74 @@
+/* Finale: a pale green panel; the burst layer covers the screen above everything but takes no clicks. Pieces are
+   knit-red, green and gold confetti and white snowflakes with a green rim. */
+.ds-finale {
+  background: linear-gradient(180deg, transparent, var(--palette-secondary-50) 30%);
+}
+
+.ds-finale__inner {
+  display: grid;
+  gap: var(--space-40);
+}
+
+.ds-finale__action {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.ds-finale__status {
+  min-height: calc(var(--font-size-2xl) * 1.3);
+  margin: 0;
+  color: var(--palette-primary-800);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+}
+
+.ds-finale__back {
+  color: var(--palette-secondary-800);
+  font-weight: var(--font-weight-bold);
+  text-decoration-thickness: var(--space-2);
+  text-underline-offset: var(--space-4);
+}
+
+.ds-finale__back:hover {
+  color: var(--palette-primary-800);
+  text-decoration-style: wavy;
+}
+
+.ds-finale__burst {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ds-finale__piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--space-10);
+  height: var(--space-16);
+  border-radius: var(--radius-xs);
+}
+
+.ds-finale__piece--red {
+  background: var(--palette-primary-600);
+}
+
+.ds-finale__piece--green {
+  background: var(--palette-secondary-600);
+}
+
+.ds-finale__piece--gold {
+  background: var(--palette-accent-400);
+}
+
+.ds-finale__piece--flake {
+  width: var(--space-14);
+  height: var(--space-14);
+  border-radius: var(--radius-full);
+  background: var(--palette-neutral-0);
+  box-shadow: 0 0 0 var(--space-2) color-mix(in srgb, var(--palette-secondary-600) 50%, transparent);
+}

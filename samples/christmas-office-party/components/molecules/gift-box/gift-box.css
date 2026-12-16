@@ -1,0 +1,106 @@
+/* Gift box: red box with a cream stitched seam, gold ribbon and bow, a darker lid; gold sparks that show only while
+   the box is open; a gold gift tag on a string for the hero. The status line keeps its room, so nothing jumps. */
+.ds-gift-box {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-16);
+  text-align: center;
+}
+
+.ds-gift-box__stage {
+  position: relative;
+  width: calc(var(--size-160) * 1.5);
+}
+
+.ds-gift-box__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ds-gift-box__box {
+  fill: var(--palette-primary-600);
+}
+
+.ds-gift-box__lid-box {
+  fill: var(--palette-primary-800);
+}
+
+.ds-gift-box__seam {
+  fill: none;
+  stroke: var(--palette-neutral-0);
+  stroke-width: 2.5;
+  stroke-dasharray: 8 6;
+}
+
+.ds-gift-box__ribbon {
+  fill: var(--palette-accent-400);
+}
+
+.ds-gift-box__bow {
+  fill: var(--palette-accent-400);
+  stroke: var(--palette-accent-500);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ds-gift-box__knot {
+  fill: var(--palette-accent-500);
+}
+
+.ds-gift-box__sparks {
+  fill: none;
+  stroke: var(--palette-accent-500);
+  stroke-width: 6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.ds-gift-box__lid,
+.ds-gift-box__sparks {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.ds-gift-box__tag {
+  position: absolute;
+  top: 40%;
+  right: calc(var(--space-40) * -1);
+  margin: 0;
+  padding: var(--space-6) var(--space-12);
+  border-radius: var(--radius-sm);
+  outline: var(--space-1) dashed var(--palette-neutral-900);
+  outline-offset: calc(var(--space-3) * -1);
+  background: var(--palette-accent-400);
+  color: var(--palette-neutral-1000);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: rotate(10deg);
+  transform-origin: 0 50%;
+}
+
+.ds-gift-box__label {
+  margin: 0;
+  color: var(--palette-secondary-800);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+}
+
+.ds-gift-box__controls {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+}
+
+.ds-gift-box__status {
+  min-height: calc(var(--font-size-lg) * 3.2);
+  max-width: calc(var(--size-160) * 2.2);
+  margin: 0;
+  color: var(--palette-neutral-900);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+}

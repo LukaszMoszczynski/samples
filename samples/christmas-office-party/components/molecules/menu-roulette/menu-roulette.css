@@ -1,0 +1,101 @@
+/* Menu roulette: a cream menu card with a green double frame and dotted rows; the window is a red felt slot with
+   the picked dish in big letters. The dish being passed lights up in the list. */
+.ds-menu-roulette {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-24);
+  width: min(100%, calc(var(--size-160) * 2.4));
+}
+
+.ds-menu-roulette__card {
+  display: grid;
+  gap: var(--space-16);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-24);
+  border: var(--space-3) double var(--palette-secondary-700);
+  border-radius: var(--radius-md);
+  outline: var(--space-6) solid var(--palette-neutral-0);
+  background: var(--palette-neutral-0);
+  box-shadow: 0 var(--space-16) var(--space-32) color-mix(in srgb, var(--palette-secondary-950) 20%, transparent);
+  transform: rotate(1.5deg);
+}
+
+.ds-menu-roulette__title {
+  margin: 0;
+  color: var(--palette-secondary-700);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  text-align: center;
+}
+
+.ds-menu-roulette__list {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-menu-roulette__item {
+  padding: var(--space-2) var(--space-8);
+  border-bottom: var(--space-1) dotted var(--palette-neutral-400);
+  border-radius: var(--radius-xs);
+  color: var(--palette-neutral-900);
+  font-size: var(--font-size-body);
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.ds-menu-roulette__item[data-current] {
+  background: var(--palette-accent-400);
+  color: var(--palette-neutral-1000);
+}
+
+.ds-menu-roulette__window {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-12) var(--space-16);
+  border-radius: var(--radius-lg);
+  outline: var(--space-2) dashed var(--palette-neutral-0);
+  outline-offset: calc(var(--space-6) * -1);
+  background: var(--palette-primary-600);
+  color: var(--palette-neutral-0);
+  text-align: center;
+}
+
+.ds-menu-roulette__label {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--space-1);
+  text-transform: uppercase;
+}
+
+.ds-menu-roulette__dish {
+  min-height: calc(var(--font-size-2xl) * 1.2);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  line-height: 1.2;
+}
+
+.ds-menu-roulette__controls {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  text-align: center;
+}
+
+.ds-menu-roulette__status {
+  min-height: calc(var(--font-size-lg) * 3.2);
+  margin: 0;
+  color: var(--palette-neutral-900);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-menu-roulette__item {
+    transition: none;
+  }
+}

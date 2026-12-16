@@ -1,0 +1,42 @@
+/* Knit band: bottle-green wool with darker ground stitches; cream, red and gold motif stitches. */
+.ds-knit-band {
+  display: block;
+  width: 100%;
+  height: calc(var(--space-56) * 2);
+}
+
+.ds-knit-band__ground {
+  fill: var(--palette-secondary-700);
+}
+
+.ds-knit-band__ground-stitch {
+  fill: var(--palette-secondary-800);
+}
+
+.ds-knit-band__stitch--cream {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-knit-band__stitch--red {
+  fill: var(--palette-primary-600);
+}
+
+.ds-knit-band__stitch--gold {
+  fill: var(--palette-accent-400);
+}
+
+.ds-knit-band__row {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+/* With motion, rows wait to be knitted (sweater.js). */
+[data-motion] .ds-knit-band__row {
+  opacity: 0;
+}
+
+@media (min-width: 720px) {
+  .ds-knit-band {
+    height: calc(var(--space-64) * 2.2);
+  }
+}

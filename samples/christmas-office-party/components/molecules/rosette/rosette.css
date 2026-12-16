@@ -1,0 +1,86 @@
+/* Rosette: a pleated red ring (a thick dashed stroke), a gold centre with a stitched seam, two ribbon tails; dark
+   text on the gold. It turns around its pin at the top. */
+.ds-rosette {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+  text-align: center;
+}
+
+.ds-rosette__badge {
+  position: relative;
+  width: calc(var(--size-160) * 1.6);
+  transform-origin: 50% 0;
+}
+
+.ds-rosette__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ds-rosette__tail--green {
+  fill: var(--palette-secondary-700);
+}
+
+.ds-rosette__tail--red {
+  fill: var(--palette-primary-800);
+}
+
+.ds-rosette__pleats {
+  fill: var(--palette-primary-600);
+  stroke: var(--palette-primary-800);
+  stroke-width: 22;
+  stroke-dasharray: 7 6;
+}
+
+.ds-rosette__centre {
+  fill: var(--palette-accent-400);
+}
+
+.ds-rosette__seam {
+  fill: none;
+  stroke: var(--palette-neutral-900);
+  stroke-width: 2;
+  stroke-dasharray: 7 6;
+}
+
+/* The text sits in the gold centre: 120/320 of the height down, as wide as the centre. */
+.ds-rosette__text {
+  position: absolute;
+  top: 37.5%;
+  left: 50%;
+  display: grid;
+  width: 52%;
+  margin: 0;
+  color: var(--palette-neutral-1000);
+  line-height: 1.05;
+  transform: translate(-50%, -50%);
+}
+
+.ds-rosette__title {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--space-1);
+  text-transform: uppercase;
+}
+
+.ds-rosette__score {
+  margin-top: var(--space-4);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+}
+
+.ds-rosette__detail {
+  margin: 0;
+  color: var(--palette-secondary-800);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+}
+
+.ds-rosette__note {
+  margin: 0;
+  color: var(--palette-neutral-600);
+  font-size: var(--font-size-body);
+}

@@ -1,0 +1,157 @@
+/* Sweater hero: snowy daylight (pale mint fading to the cream ground) under the knit band; the title on a red felt
+   patch with a cream seam; white snowflakes with a green rim, so they show on the pale sky; the gift on the right
+   from 960 px, under the copy on phones. */
+.ds-sweater-hero {
+  position: relative;
+  overflow: clip;
+  background: linear-gradient(180deg, var(--palette-secondary-50), transparent 85%);
+}
+
+.ds-sweater-hero__snow {
+  position: absolute;
+  inset: calc(var(--space-56) * 2) 0 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ds-sweater-hero__flake {
+  position: absolute;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--palette-neutral-0);
+  box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--palette-secondary-600) 45%, transparent);
+}
+
+.ds-sweater-hero__flake--2 {
+  width: var(--space-10);
+  height: var(--space-10);
+}
+
+.ds-sweater-hero__flake--3 {
+  width: var(--space-14);
+  height: var(--space-14);
+}
+
+.ds-sweater-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  gap: var(--space-48);
+  padding-block: var(--space-48) var(--space-section-y);
+}
+
+.ds-sweater-hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-24);
+}
+
+.ds-sweater-hero__kicker {
+  margin: 0;
+  padding: var(--space-6) var(--space-16);
+  border-radius: var(--radius-sm);
+  outline: var(--space-2) dashed var(--palette-accent-400);
+  outline-offset: calc(var(--space-4) * -1);
+  background: var(--palette-secondary-700);
+  color: var(--palette-neutral-0);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--space-1);
+  text-transform: uppercase;
+  transform: rotate(-1.5deg);
+}
+
+.ds-sweater-hero__patch {
+  position: relative;
+  padding: var(--space-20) var(--space-32) var(--space-24);
+  border-radius: var(--radius-3xl);
+  background: var(--palette-primary-600);
+  box-shadow: 0 var(--space-6) 0 var(--palette-primary-800), 0 var(--space-24) var(--space-40) color-mix(in srgb, var(--palette-primary-800) 30%, transparent);
+  transform: rotate(-2deg);
+}
+
+.ds-sweater-hero__seam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+
+.ds-sweater-hero__seam-line,
+.ds-sweater-hero__seam-reveal {
+  x: var(--space-10);
+  y: var(--space-10);
+  width: calc(100% - var(--space-20));
+  height: calc(100% - var(--space-20));
+  rx: var(--space-14);
+}
+
+.ds-sweater-hero__seam-line {
+  stroke: var(--palette-neutral-0);
+  stroke-width: 3;
+  stroke-dasharray: 12 8;
+}
+
+.ds-sweater-hero__seam-reveal {
+  stroke: var(--palette-neutral-0);
+  stroke-width: 10;
+}
+
+.ds-sweater-hero__title {
+  display: grid;
+  justify-items: start;
+  margin: 0;
+  color: var(--palette-neutral-0);
+  font-family: var(--font-heading);
+  font-size: calc(var(--font-size-4xl) * 1.75);
+  line-height: 1;
+  text-shadow: 0 var(--space-4) 0 var(--palette-primary-800);
+}
+
+.ds-sweater-hero__line {
+  white-space: nowrap;
+}
+
+.ds-sweater-hero__letter {
+  display: inline-block;
+}
+
+.ds-sweater-hero__lead {
+  max-width: calc(var(--size-160) * 3.6);
+  margin: 0;
+  font-size: var(--font-size-lead-large);
+  text-wrap: pretty;
+}
+
+.ds-sweater-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.ds-sweater-hero__gift {
+  justify-self: center;
+}
+
+@media (min-width: 960px) {
+  .ds-sweater-hero__inner {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    padding-top: var(--space-64);
+  }
+
+  .ds-sweater-hero__gift .ds-gift-box__stage {
+    width: calc(var(--size-160) * 2);
+  }
+}
+
+/* With motion, the patch, letters, gift and snow wait for sweater.js. */
+[data-motion] .ds-sweater-hero__patch,
+[data-motion] .ds-sweater-hero__letter,
+[data-motion] .ds-sweater-hero__gift,
+[data-motion] .ds-sweater-hero__flake {
+  opacity: 0;
+}

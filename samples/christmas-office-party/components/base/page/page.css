@@ -1,0 +1,75 @@
+/* Page base: smooth anchor scrolling (off for reduced motion), the content container, the section rhythm, the snowy
+   daylight ground (cream wool with soft snow dots) and the motion start states. */
+html {
+  scroll-padding-top: var(--space-16);
+  background: var(--palette-neutral-50);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 50% 50%, var(--palette-neutral-0) var(--space-2), transparent calc(var(--space-2) + 1px)) 0 0 / var(--space-40) var(--space-40),
+    radial-gradient(circle at 50% 50%, var(--palette-neutral-0) var(--space-1), transparent calc(var(--space-1) + 1px)) var(--space-20) var(--space-20) / var(--space-40) var(--space-40),
+    var(--palette-neutral-50);
+  color: var(--palette-neutral-900);
+  font-family: var(--font-body);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+}
+
+.ds-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--layout-container) + var(--space-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+.ds-section {
+  padding-block: var(--space-section-y);
+}
+
+/* Read by screen readers, not shown (the stitched letters are decoration over a plain heading). */
+.ds-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: var(--space-3) solid var(--palette-secondary-900);
+  outline-offset: var(--space-3);
+}
+
+::selection {
+  background: var(--palette-primary-600);
+  color: var(--palette-neutral-0);
+}
+
+/* Entrance targets start hidden from the first paint while the script is coming (html[data-motion], set in the head
+   only without reduced motion; removed after 4 s if the script never says ready). */
+[data-motion] [data-hero-item],
+[data-motion] [data-reveal] {
+  opacity: 0;
+}
+
+/* Drawn lines start undrawn and unfilled (pathLength 1000); sweater.js draws them. */
+[data-motion] [data-draw] {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  fill-opacity: 0;
+}
+
+/* Anything marked hidden stays hidden, whatever display a component sets. */
+[hidden] {
+  display: none !important;
+}
