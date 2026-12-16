@@ -1,0 +1,31 @@
+---
+// Photo booth: a red booth front with a lamp and a print slot; the act's photo-booth strip hangs out of the slot.
+// sweater.js flashes the lamp and prints the strip: it slides down out of the slot in short jerks, like a printer.
+// Without motion the strip simply hangs out in full.
+import type { ResolvedPhoto } from '../../../data/story';
+interface Props { photo: ResolvedPhoto; label: string; printing: string }
+const { photo, label, printing } = Astro.props;
+---
+<figure class="ds-photo-booth" data-booth>
+  <div class="ds-photo-booth__machine" aria-hidden="true">
+    <span class="ds-photo-booth__lamp" data-booth-lamp></span>
+    <span class="ds-photo-booth__label">{label}</span>
+    <span class="ds-photo-booth__printing" data-booth-printing>{printing}</span>
+    <span class="ds-photo-booth__slot"></span>
+  </div>
+  <div class="ds-photo-booth__chute">
+    <img
+      class="ds-photo-booth__strip"
+      src={photo.large.src}
+      srcset={`${photo.small.src} ${photo.small.width}w, ${photo.large.src} ${photo.large.width}w`}
+      sizes="(min-width: 720px) 320px, 70vw"
+      width={photo.large.width}
+      height={photo.large.height}
+      alt={photo.alt}
+      loading="lazy"
+      decoding="async"
+      data-booth-strip
+    />
+  </div>
+  <figcaption class="ds-photo-booth__caption">{photo.caption}</figcaption>
+</figure>

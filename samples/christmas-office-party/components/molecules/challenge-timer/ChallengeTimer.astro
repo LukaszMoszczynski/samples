@@ -1,0 +1,28 @@
+---
+// Challenge timer: the 20-second board game as a gag. The button draws a task and counts down 20 seconds on a dial
+// (press again to stop); the status line announces the start and the end, not every second. Nothing is sent.
+// Without JS the button stays hidden and the card shows the first task.
+import KnitButton from '../../atoms/knit-button/KnitButton.astro';
+import type { ChallengeProp } from '../../../data/story';
+type Props = Omit<ChallengeProp, 'kind'>;
+const { title, intro, start, stop, started, done, stopped, tasks } = Astro.props;
+const SECONDS = 20;
+---
+<div class="ds-challenge" data-challenge data-tasks={JSON.stringify(tasks)} data-seconds={SECONDS} data-started={started} data-done={done} data-stopped={stopped}>
+  <div class="ds-challenge__card">
+    <p class="ds-challenge__title">{title}</p>
+    <div class="ds-challenge__dial">
+      <svg class="ds-challenge__ring" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+        <circle class="ds-challenge__track" cx="60" cy="60" r="52" />
+        <circle class="ds-challenge__time" cx="60" cy="60" r="52" pathLength="1000" transform="rotate(-90 60 60)" data-challenge-ring />
+      </svg>
+      <span class="ds-challenge__count" aria-hidden="true" data-challenge-count>{SECONDS}</span>
+    </div>
+    <p class="ds-challenge__intro">{intro}</p>
+    <p class="ds-challenge__task" data-challenge-task>{tasks[0]}</p>
+  </div>
+  <div class="ds-challenge__controls" data-challenge-controls hidden>
+    <KnitButton data-challenge-toggle data-start-text={start} data-stop-text={stop}>{start}</KnitButton>
+    <p class="ds-challenge__status" role="status" data-challenge-status></p>
+  </div>
+</div>

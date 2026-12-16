@@ -19,6 +19,10 @@ import '../components/molecules/palm-scene/palm-scene.css';
 import '../components/molecules/treasure-map/treasure-map.css';
 import '../components/molecules/gift-box/gift-box.css';
 import '../components/molecules/menu-roulette/menu-roulette.css';
+import '../components/molecules/red-carpet/red-carpet.css';
+import '../components/molecules/ornament-workshop/ornament-workshop.css';
+import '../components/molecules/photo-booth/photo-booth.css';
+import '../components/molecules/challenge-timer/challenge-timer.css';
 import '../components/sections/sweater-hero/sweater-hero.css';
 import '../components/sections/act/act.css';
 import '../components/sections/finale/finale.css';
@@ -38,21 +42,27 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700
   <SweaterHero
     kicker="Onestore · Część 2 · 16.12.2026"
     title="Święta w biurze"
-    lead="Wczoraj cyrk i kręgle, dziś prezenty, swetry i palma w roli choinki. Zespół Onestore świętuje od samego rana, a po południu zaczyna się bal."
+    lead={'Wczoraj cyrk i\u00a0kręgle, dziś prezenty, swetry, palma w\u00a0roli choinki, a\u00a0wieczorem bal. Zespół Onestore świętuje od rana do nocy.'}
     primary={{ text: 'Program dnia', href: '#akt-1' }}
     secondary={partOne}
-    tag="Wesołych Świąt!"
-    santa="Ho ho ho!"
-    replay="Rozpakuj jeszcze raz"
+    gift={{
+      label: 'Otwórz prezent',
+      closeLabel: 'Zamknij prezent',
+      hint: 'Kliknij prezent',
+      tag: 'Wesołych Świąt!',
+      bubble: 'Ho ho ho!',
+      openStatus: 'Ho ho ho! Z\u00a0prezentu wyskoczył Mikołaj.',
+      closeStatus: 'Mikołaj schował się z\u00a0powrotem do prezentu.',
+    }}
   />
 
   <main>
     {acts.map((act, index) => <Act act={act} index={index} />)}
 
     <Finale
-      kicker="Akt VI · Popołudnie"
-      title="Bal się zaczyna… ciąg dalszy nastąpi"
-      lede="Papier po prezentach zebrany, kurtki na wieszakach, orkiestra już się stroi. Zdjęcia z balu dopiszą się tutaj, gdy tylko wszyscy zejdą z parkietu."
+      kicker="Finał · Noc"
+      title="Bal trwa… ciąg dalszy nastąpi"
+      lede={'Parkiet pełny, fotobudka wciąż drukuje, a\u00a0łupy czekają na pierwszą partię. Jeśli z\u00a0tej nocy zostaną jeszcze zdjęcia, dopiszą się tutaj.'}
       button="Sypnij śniegiem"
       cheer="Wesołych Świąt, Onestore!"
       back={partOne}

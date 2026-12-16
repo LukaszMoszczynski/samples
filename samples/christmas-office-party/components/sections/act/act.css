@@ -1,5 +1,6 @@
-/* Act: centred heading over the stage; from 960 px the garland of polaroids and the prop stand side by side
-   (the photos take the wider column), swapped on every other act. A faint knit-red rule separates the acts. */
+/* Act: centred heading over the stage. Paired acts put the garland of polaroids and the prop side by side from
+   960 px (the photos take the wider column), swapped on every other act; solo acts centre a wider garland; the booth
+   act centres its photo booth. A faint knit-red rule separates the acts. */
 .ds-act {
   overflow-x: clip;
 }
@@ -31,7 +32,7 @@
 }
 
 @media (min-width: 960px) {
-  .ds-act__stage {
+  .ds-act--paired .ds-act__stage {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
     grid-template-areas: "photos prop";
   }
@@ -48,4 +49,14 @@
   .ds-act__prop {
     grid-area: prop;
   }
+}
+
+/* Solo: one wider polaroid (landscape photos) centred under the heading. */
+.ds-act--solo .ds-act__photos {
+  max-width: calc(var(--size-160) * 5);
+}
+
+.ds-act--solo .ds-garland__items > * {
+  width: min(100%, calc(var(--size-160) * 3.8));
+  flex-basis: calc(var(--size-160) * 3.8);
 }

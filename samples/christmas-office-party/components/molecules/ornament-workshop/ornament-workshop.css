@@ -1,0 +1,76 @@
+/* Ornament workshop: a green fir twig on a gold hook, a string of red, gold and green beads and a red bow, on the
+   round snowy backdrop; a felt-tip caption. */
+.ds-ornament {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  width: min(100%, calc(var(--size-160) * 2.4));
+  margin: 0;
+}
+
+.ds-ornament__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: var(--radius-full) var(--radius-full) var(--radius-xl) var(--radius-xl);
+  background: radial-gradient(circle at 50% 40%, var(--palette-neutral-0), color-mix(in srgb, var(--palette-secondary-50) 60%, var(--palette-neutral-0)) 70%);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ds-ornament__hook {
+  stroke: var(--palette-accent-500);
+  stroke-width: 3;
+}
+
+.ds-ornament__twig {
+  stroke: var(--palette-neutral-600);
+  stroke-width: 6;
+}
+
+.ds-ornament__needle {
+  stroke: var(--palette-secondary-600);
+  stroke-width: 5;
+}
+
+.ds-ornament__string {
+  stroke: var(--palette-neutral-400);
+  stroke-width: 2;
+}
+
+.ds-ornament__bead {
+  stroke: var(--palette-neutral-0);
+  stroke-width: 2;
+}
+
+.ds-ornament__bead--red {
+  fill: var(--palette-primary-600);
+}
+
+.ds-ornament__bead--gold {
+  fill: var(--palette-accent-400);
+}
+
+.ds-ornament__bead--green {
+  fill: var(--palette-secondary-700);
+}
+
+.ds-ornament__bow {
+  fill: var(--palette-primary-600);
+  stroke: var(--palette-primary-800);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ds-ornament__caption {
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+[data-motion] .ds-ornament__bead,
+[data-motion] .ds-ornament__bow {
+  opacity: 0;
+}

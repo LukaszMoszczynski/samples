@@ -2,7 +2,8 @@
 // The page is complete without JS and with reduced motion: knit, title, garlands and gifts all drawn and still.
 // Repeating motion (blinking bulbs, swinging polaroids) stops by itself within five seconds and starts again only
 // when a garland scrolls back into view. The page-wide snow is scripts/snowfall.js, with its own pause button.
-// The gags (unwrap, menu roulette, snow burst, Santa replay) answer clicks and send nothing anywhere.
+// The gags (Santa in the gift, menu roulette, photo booth, 20-second challenge, snow burst) answer clicks and send
+// nothing anywhere.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -38,7 +39,7 @@ function knit(band) {
   );
 }
 
-// --- Hero: knit band, sewn title, and the gift that pops open with Santa on a spring -------------------------------
+// --- Hero: knit band, sewn title, and the closed gift that Santa springs out of when pressed -------------------------------
 
 const LID_HINGE = '30 118'; // the lid's bottom-left corner in the gift art: it swings open around it
 const LID_OPEN = -80; // degrees: the lid stands upright beside the box, as drawn without JS
@@ -92,43 +93,72 @@ function springSanta(gift) {
     .to(santa, { y: 0, duration: 0.7, ease: 'back.out(1.6)', onUpdate }, '>-0.2');
 }
 
-function popGift(gift, { drop = true } = {}) {
+// Opens the closed gift: the box squashes, the lid pops, sparks fly and Santa springs out.
+function openGift(gift) {
   const lid = gift.querySelector('[data-gift-lid]');
   const sparks = gift.querySelector('[data-gift-sparks]');
-  const tag = gift.querySelector('[data-gift-tag]');
   closeGift(gift);
-  const timeline = gsap.timeline();
-  if (drop) timeline.fromTo(gift, { opacity: 0, y: -320, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 1.1, ease: 'bounce.out' });
-  timeline
+  return gsap.timeline()
     .to(gift, { scaleY: 0.9, scaleX: 1.06, transformOrigin: '50% 100%', duration: 0.12, yoyo: true, repeat: 1 })
     .to(lid, { rotation: -130, duration: 0.4, ease: 'power2.out' })
     .fromTo(sparks, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.2, duration: 0.35, ease: 'back.out(3)' }, '<0.1')
-    .to(sparks, { opacity: 0, duration: 0.5 }, '>0.2');
-  if (gift.querySelector('[data-santa]')) timeline.add(springSanta(gift), '<-0.6');
-  timeline.to(lid, { rotation: LID_OPEN, duration: 0.7, ease: 'bounce.out' }, '<0.8');
-  if (tag && drop) timeline.fromTo(tag, { scale: 0, rotation: -40 }, { scale: 1, rotation: 10, duration: 0.6, ease: 'back.out(2.5)' }, '<');
-  return timeline;
+    .to(sparks, { opacity: 0, duration: 0.5 }, '>0.2')
+    .add(springSanta(gift), '<-0.6')
+    .to(lid, { rotation: LID_OPEN, duration: 0.7, ease: 'bounce.out' }, '<0.8');
 }
 
+// Santa ducks back into the box and the lid drops shut.
+function shutGift(gift) {
+  const santa = gift.querySelector('[data-santa]');
+  const spring = gift.querySelector('[data-santa-spring]');
+  return gsap.timeline()
+    .to(gift.querySelector('[data-santa-bubble]'), { opacity: 0, scale: 0, duration: 0.2 })
+    .to(santa, { y: SANTA_HIDDEN, duration: 0.45, ease: 'back.in(1.4)', onUpdate: () => stretchSpring(santa, spring) }, 0)
+    .to(gift.querySelector('[data-gift-lid]'), { rotation: 0, duration: 0.5, ease: 'bounce.out' }, 0.3);
+}
+
+// The gift is a <details>/<summary>, so it opens and closes without JS (CSS shows Santa standing in it). With motion
+// the script takes the press over and animates each way; either way the label and the status line follow the state.
 function setUpHero() {
   const hero = document.querySelector('.ds-sweater-hero');
-  if (!hero || reduceMotion) return;
-  const patch = hero.querySelector('[data-patch]');
+  if (!hero) return;
   const gift = hero.querySelector('[data-hero-gift]');
-  const replay = gift.querySelector('[data-gift-replay]');
+  const details = gift.querySelector('[data-gift-details]');
+  const summary = details.querySelector('summary');
+  const status = gift.querySelector('[data-gift-status]');
+  const { openLabel, closeLabel, openStatus, closeStatus } = gift.dataset;
 
-  gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { replay.hidden = false; } })
+  const showState = (isOpen) => {
+    summary.setAttribute('aria-label', isOpen ? closeLabel : openLabel);
+    announce(status, isOpen ? openStatus : closeStatus);
+  };
+
+  if (reduceMotion) {
+    details.addEventListener('toggle', () => showState(details.open));
+    return;
+  }
+
+  gift.setAttribute('data-gift-animated', '');
+  closeGift(gift);
+  let running = null;
+  summary.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (running?.isActive()) return;
+    const isOpen = !details.open;
+    details.open = isOpen;
+    running = isOpen ? openGift(gift) : shutGift(gift);
+    showState(isOpen);
+  });
+
+  const patch = hero.querySelector('[data-patch]');
+  gsap.timeline({ defaults: { ease: 'power3.out' } })
     .add(knit(hero.querySelector('[data-knit]')), 0)
     .fromTo(hero.querySelectorAll('[data-hero-item]'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 }, 0.2)
     .fromTo(patch, { opacity: 0, scale: 0.6, rotation: -10 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.7, ease: 'back.out(2)' }, 0.3)
     .add(drawIn(patch.querySelectorAll('[data-draw]'), { duration: 1.6 }), 0.7)
     .fromTo(patch.querySelectorAll('[data-letter]'), { opacity: 0, y: -30, scale: 0.4, rotation: () => random(-25, 25) }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.5, stagger: 0.07, ease: 'back.out(3)' }, 0.8)
-    .add(popGift(gift), 1);
-
-  replay.addEventListener('click', () => {
-    replay.disabled = true;
-    popGift(gift, { drop: false }).call(() => { replay.disabled = false; });
-  });
+    .fromTo(gift, { opacity: 0, y: -320, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 1.1, ease: 'bounce.out' }, 1)
+    .fromTo(gift.querySelector('[data-gift-tag]'), { scale: 0, rotation: -40 }, { scale: 1, rotation: 10, duration: 0.6, ease: 'back.out(2.5)' }, '>-0.2');
 }
 
 // --- Reveals: headings and props rise, polaroids are hung on their pegs ----------------------------------------------
@@ -222,40 +252,6 @@ function setUpTreasureMap(map) {
   });
 }
 
-// --- Gift to unwrap: the lid flies off and a surprise is announced; the button wraps it back up --------------------------
-
-function setUpGift(gift) {
-  const toggle = gift.querySelector('[data-gift-toggle]');
-  if (!toggle) return;
-  const lid = gift.querySelector('[data-gift-lid]');
-  const sparks = gift.querySelector('[data-gift-sparks]');
-  const status = gift.querySelector('[data-gift-status]');
-  const surprises = JSON.parse(toggle.dataset.surprises);
-  const speed = reduceMotion ? 0 : 1;
-  let surpriseIndex = 0;
-  let isOpen = false;
-
-  gift.querySelector('[data-gift-controls]').hidden = false;
-  toggle.addEventListener('click', () => {
-    toggle.disabled = true;
-    const timeline = gsap.timeline({ onComplete: () => { toggle.disabled = false; } });
-    if (isOpen) {
-      timeline.to(lid, { x: 0, y: 0, rotation: 0, duration: 0.5 * speed, ease: 'bounce.out' });
-      status.textContent = '';
-      toggle.textContent = toggle.dataset.openText;
-    } else {
-      timeline
-        .to(gift.querySelector('svg'), { rotation: 4, duration: 0.08 * speed, yoyo: true, repeat: 5, ease: 'sine.inOut', transformOrigin: '50% 100%' })
-        .to(lid, { x: 60, y: -90, rotation: 35, duration: 0.5 * speed, ease: 'power2.out' })
-        .fromTo(sparks, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.2, duration: 0.3 * speed, yoyo: true, repeat: 1, ease: 'back.out(3)' }, '<');
-      announce(status, surprises[surpriseIndex % surprises.length]);
-      surpriseIndex += 1;
-      toggle.textContent = toggle.dataset.closeText;
-    }
-    isOpen = !isOpen;
-  });
-}
-
 // --- Menu roulette: spins through the dishes, slowing down, and always lands on pizza --------------------------------
 
 function setUpMenu(menu) {
@@ -298,6 +294,96 @@ function setUpMenu(menu) {
       at += 0.05 + (step / SPIN_STEPS) ** 2 * 0.35;
     }
     timeline.fromTo(dishWindow, { scale: 0.6 }, { scale: 1, duration: 0.5, ease: 'back.out(3)' }, at);
+  });
+}
+
+// --- The ball: red carpet, ornament workshop, photo booth, 20-second challenge --------------------------------------------
+
+const FLASH_ROUNDS = 3; // the camera flashes pop three times, then stay lit
+const PRINT_STEPS = 7; // the photo-booth strip comes out in seven jerks, like a printer feeding paper
+
+function setUpRedCarpet(carpet) {
+  onEnter(carpet, () => {
+    gsap.timeline()
+      .fromTo(carpet.querySelector('[data-carpet-roll]'), { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, duration: 1.1, ease: 'power2.out' })
+      .add(drawIn(carpet.querySelectorAll('[data-draw]'), { duration: 0.8 }), '-=0.4')
+      .fromTo(
+        carpet.querySelectorAll('[data-carpet-flash]'),
+        { opacity: 0, scale: 0.3, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, duration: 0.18, stagger: { each: 0.15, repeat: FLASH_ROUNDS * 2 - 1, yoyo: true }, ease: 'power2.out' },
+      )
+      .to(carpet.querySelectorAll('[data-carpet-flash]'), { opacity: 1, scale: 1, duration: 0.2 });
+  });
+}
+
+function setUpOrnament(ornament) {
+  onEnter(ornament, () => {
+    gsap.timeline()
+      .add(drawIn(ornament.querySelectorAll('[data-draw]:not(.ds-ornament__string)'), { duration: 0.5, stagger: 0.05 }))
+      .add(drawIn(ornament.querySelectorAll('.ds-ornament__string'), { duration: 0.6 }))
+      .fromTo(ornament.querySelectorAll('[data-ornament-bead]'), { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.12, ease: 'bounce.out' })
+      .fromTo(ornament.querySelector('[data-ornament-bow]'), { opacity: 0, scale: 0, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(3)' });
+  });
+}
+
+// The strip is tucked into the booth here (not in CSS, so it hangs out in full without JS) and printed on entry.
+function setUpBooth(booth) {
+  if (reduceMotion) return;
+  const strip = booth.querySelector('[data-booth-strip]');
+  gsap.set(strip, { yPercent: -100 });
+  onEnter(booth, () => {
+    const printing = booth.querySelector('[data-booth-printing]');
+    gsap.timeline()
+      .fromTo(booth.querySelector('[data-booth-lamp]'), { scale: 1 }, { scale: 1.6, duration: 0.12, yoyo: true, repeat: 5, ease: 'power2.out' })
+      .to(printing, { opacity: 1, duration: 0.2 })
+      .fromTo(strip, { yPercent: -100 }, { yPercent: 0, duration: 2.8, ease: `steps(${PRINT_STEPS})` })
+      .to(printing, { opacity: 0, duration: 0.3 });
+  });
+}
+
+// The countdown runs on whole seconds; the ring empties smoothly with motion, a step a second without.
+function setUpChallenge(challenge) {
+  const toggle = challenge.querySelector('[data-challenge-toggle]');
+  const count = challenge.querySelector('[data-challenge-count]');
+  const ring = challenge.querySelector('[data-challenge-ring]');
+  const task = challenge.querySelector('[data-challenge-task]');
+  const status = challenge.querySelector('[data-challenge-status]');
+  const tasks = JSON.parse(challenge.dataset.tasks);
+  const seconds = Number(challenge.dataset.seconds);
+  let taskIndex = 0;
+  let timer = 0;
+  let ringTween = null;
+
+  const showTime = (left) => {
+    count.textContent = String(left);
+    if (reduceMotion) gsap.set(ring, { strokeDashoffset: DRAW_LENGTH * (1 - left / seconds) });
+  };
+  const finish = (text) => {
+    window.clearInterval(timer);
+    timer = 0;
+    ringTween?.kill();
+    toggle.textContent = toggle.dataset.startText;
+    announce(status, text);
+  };
+
+  challenge.querySelector('[data-challenge-controls]').hidden = false;
+  toggle.addEventListener('click', () => {
+    if (timer) {
+      finish(challenge.dataset.stopped);
+      return;
+    }
+    taskIndex = (taskIndex + 1) % tasks.length;
+    task.textContent = tasks[taskIndex];
+    let left = seconds;
+    showTime(left);
+    if (!reduceMotion) ringTween = gsap.fromTo(ring, { strokeDashoffset: 0 }, { strokeDashoffset: DRAW_LENGTH, duration: seconds, ease: 'none' });
+    toggle.textContent = toggle.dataset.stopText;
+    announce(status, challenge.dataset.started);
+    timer = window.setInterval(() => {
+      left -= 1;
+      showTime(left);
+      if (left === 0) finish(challenge.dataset.done);
+    }, 1000);
   });
 }
 
@@ -363,7 +449,10 @@ document.querySelectorAll('[data-garland]').forEach(setUpGarland);
 document.querySelectorAll('[data-rosette]').forEach(setUpRosette);
 document.querySelectorAll('[data-palm]').forEach(setUpPalm);
 document.querySelectorAll('[data-treasure]').forEach(setUpTreasureMap);
-document.querySelectorAll('[data-gift]').forEach(setUpGift);
 document.querySelectorAll('[data-menu]').forEach(setUpMenu);
+document.querySelectorAll('[data-carpet]').forEach(setUpRedCarpet);
+document.querySelectorAll('[data-ornament]').forEach(setUpOrnament);
+document.querySelectorAll('[data-booth]').forEach(setUpBooth);
+document.querySelectorAll('[data-challenge]').forEach(setUpChallenge);
 setUpFinale();
 setUpFooter();

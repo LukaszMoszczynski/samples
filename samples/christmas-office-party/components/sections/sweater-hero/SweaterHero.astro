@@ -1,14 +1,15 @@
 ---
 // Sweater hero: a knit band that knits itself row by row, the title sewn onto a red felt patch (its seam stitches
-// itself around, the letters pop on one by one) and a gift that bounces in, pops its lid and lets Santa spring out.
+// itself around, the letters pop on one by one) and a closed gift that bounces in; pressing it lets Santa spring out.
 // The page-wide snow is the Snowfall atom, not part of the hero.
 // Static and complete without JS or with reduced motion. The real heading is the visually hidden h1.
 import KnitBand from '../../atoms/knit-band/KnitBand.astro';
 import KnitButton from '../../atoms/knit-button/KnitButton.astro';
 import GiftBox from '../../molecules/gift-box/GiftBox.astro';
 interface Link { text: string; href: string }
-interface Props { kicker: string; title: string; lead: string; primary: Link; secondary: Link; tag: string; santa: string; replay: string }
-const { kicker, title, lead, primary, secondary, tag, santa, replay } = Astro.props;
+interface Gift { label: string; closeLabel: string; hint: string; tag: string; bubble: string; openStatus: string; closeStatus: string }
+interface Props { kicker: string; title: string; lead: string; primary: Link; secondary: Link; gift: Gift }
+const { kicker, title, lead, primary, secondary, gift } = Astro.props;
 // One line per word; a one-letter word (w, z, i) stays with the next word, as Polish typesetting wants.
 const lines = title.replace(/(^|\s)(\S) /g, '$1$2\u00a0').split(' ').map((line) => [...line]);
 ---
@@ -39,6 +40,6 @@ const lines = title.replace(/(^|\s)(\S) /g, '$1$2\u00a0').split(' ').map((line) 
         <KnitButton href={secondary.href} variant="wool">{secondary.text}</KnitButton>
       </div>
     </div>
-    <GiftBox class="ds-sweater-hero__gift" tag={tag} santa={santa} replay={replay} data-hero-gift />
+    <GiftBox class="ds-sweater-hero__gift" {...gift} data-hero-gift />
   </div>
 </header>

@@ -1,0 +1,60 @@
+/* Red carpet: knit-red carpet with gold edges, gold posts with green velvet ropes, gold flash stars, on the same
+   round snowy backdrop as the palm; a felt-tip caption. */
+.ds-red-carpet {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  width: min(100%, calc(var(--size-160) * 2.4));
+  margin: 0;
+}
+
+.ds-red-carpet__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  border-radius: var(--radius-full) var(--radius-full) var(--radius-xl) var(--radius-xl);
+  background: radial-gradient(circle at 50% 40%, var(--palette-neutral-0), color-mix(in srgb, var(--palette-secondary-50) 60%, var(--palette-neutral-0)) 70%);
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ds-red-carpet__floor {
+  stroke: var(--palette-neutral-400);
+  stroke-width: 3;
+}
+
+.ds-red-carpet__carpet {
+  fill: var(--palette-primary-600);
+}
+
+.ds-red-carpet__border {
+  stroke: var(--palette-accent-400);
+  stroke-width: 3;
+}
+
+.ds-red-carpet__rope {
+  stroke: var(--palette-secondary-700);
+  stroke-width: 6;
+}
+
+.ds-red-carpet__post {
+  fill: var(--palette-accent-500);
+}
+
+.ds-red-carpet__flash {
+  fill: var(--palette-accent-400);
+  stroke: var(--palette-neutral-0);
+  stroke-width: 2;
+}
+
+.ds-red-carpet__caption {
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+[data-motion] .ds-red-carpet__flash {
+  opacity: 0;
+}

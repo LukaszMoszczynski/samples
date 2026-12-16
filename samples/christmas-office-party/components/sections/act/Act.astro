@@ -1,15 +1,20 @@
 ---
 // Act: one part of the day from data/story.ts. The heading sits over a stage: the polaroids hang on a garland, and
-// the act's prop stands beside them (rosette, palm, pirate's map, gift to unwrap or menu roulette). Every other act
-// swaps the sides from 960 px. Overflow-x is clipped so a swinging polaroid or a flying lid never widens the page.
+// the act's prop (if any) stands beside them (rosette, palm, pirate's map, menu roulette, red carpet, ornament,
+// 20-second challenge). Every other act swaps the sides from 960 px; an act without a prop centres its garland.
+// The photo-booth act prints its strip out of a booth instead. Overflow-x is clipped so a swinging polaroid never
+// widens the page.
 import SectionHeading from '../../molecules/section-heading/SectionHeading.astro';
 import Polaroid from '../../molecules/polaroid/Polaroid.astro';
 import Garland from '../../molecules/garland/Garland.astro';
 import Rosette from '../../molecules/rosette/Rosette.astro';
 import PalmScene from '../../molecules/palm-scene/PalmScene.astro';
 import TreasureMap from '../../molecules/treasure-map/TreasureMap.astro';
-import GiftBox from '../../molecules/gift-box/GiftBox.astro';
 import MenuRoulette from '../../molecules/menu-roulette/MenuRoulette.astro';
+import RedCarpet from '../../molecules/red-carpet/RedCarpet.astro';
+import OrnamentWorkshop from '../../molecules/ornament-workshop/OrnamentWorkshop.astro';
+import PhotoBooth from '../../molecules/photo-booth/PhotoBooth.astro';
+import ChallengeTimer from '../../molecules/challenge-timer/ChallengeTimer.astro';
 import { resolvePhoto, type StoryAct } from '../../../data/story';
 interface Props { act: StoryAct; index: number }
 const { act, index } = Astro.props;
@@ -17,23 +22,33 @@ const photos = act.photos.map(resolvePhoto);
 const titleId = `${act.id}-title`;
 const tilts = [-2.5, 3, -1.5];
 const prop = act.prop;
+const layout = !prop ? 'solo' : prop.kind === 'booth' ? 'booth' : 'paired';
+const className = ['ds-act', 'ds-section', `ds-act--${layout}`, layout === 'paired' && index % 2 === 1 && 'ds-act--swap'].filter(Boolean).join(' ');
 ---
-<section class={['ds-act', 'ds-section', index % 2 === 1 && 'ds-act--swap'].filter(Boolean).join(' ')} id={act.id} aria-labelledby={titleId}>
+<section class={className} id={act.id} aria-labelledby={titleId}>
   <div class="ds-container ds-act__inner">
     <SectionHeading kicker={act.number} title={act.title} titleId={titleId} lede={act.lede} align="center" />
     <div class="ds-act__stage">
-      <div class="ds-act__photos">
-        <Garland bulbs={photos.length > 1 ? 11 : 7}>
-          {photos.map((photo, photoIndex) => <Polaroid photo={photo} tilt={tilts[photoIndex % tilts.length]} data-reveal="hang" />)}
-        </Garland>
-      </div>
-      <div class="ds-act__prop" data-reveal>
-        {prop.kind === 'rosette' && <Rosette title={prop.title} score={prop.score} detail={prop.detail} note={prop.note} />}
-        {prop.kind === 'palm' && <PalmScene caption={prop.caption} />}
-        {prop.kind === 'pirate' && <TreasureMap id={act.id} bubble={prop.bubble} mapLabel={prop.mapLabel} mark={prop.mark} />}
-        {prop.kind === 'gift' && <GiftBox label={prop.label} button={prop.button} again={prop.again} surprises={prop.surprises} />}
-        {prop.kind === 'menu' && <MenuRoulette title={prop.title} label={prop.label} dishes={prop.dishes} final={prop.final} button={prop.button} again={prop.again} verdicts={prop.verdicts} />}
-      </div>
+      {prop?.kind === 'booth'
+        ? photos.map((photo) => <PhotoBooth photo={photo} label={prop.label} printing={prop.printing} />)
+        : (
+          <div class="ds-act__photos">
+            <Garland bulbs={photos.length > 1 ? 11 : 7}>
+              {photos.map((photo, photoIndex) => <Polaroid photo={photo} tilt={tilts[photoIndex % tilts.length]} data-reveal="hang" />)}
+            </Garland>
+          </div>
+        )}
+      {prop && prop.kind !== 'booth' && (
+        <div class="ds-act__prop" data-reveal>
+          {prop.kind === 'rosette' && <Rosette title={prop.title} score={prop.score} detail={prop.detail} note={prop.note} />}
+          {prop.kind === 'palm' && <PalmScene caption={prop.caption} />}
+          {prop.kind === 'pirate' && <TreasureMap id={act.id} bubble={prop.bubble} mapLabel={prop.mapLabel} mark={prop.mark} />}
+          {prop.kind === 'menu' && <MenuRoulette title={prop.title} label={prop.label} dishes={prop.dishes} final={prop.final} button={prop.button} again={prop.again} verdicts={prop.verdicts} />}
+          {prop.kind === 'carpet' && <RedCarpet caption={prop.caption} />}
+          {prop.kind === 'ornament' && <OrnamentWorkshop caption={prop.caption} />}
+          {prop.kind === 'challenge' && <ChallengeTimer {...prop} />}
+        </div>
+      )}
     </div>
   </div>
 </section>

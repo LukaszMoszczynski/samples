@@ -1,0 +1,76 @@
+/* Photo booth: a knit-red booth front with a stitched seam, a gold lamp, the booth's name and a dark print slot; the
+   strip hangs from the slot (the chute clips it while it prints) with a soft shadow; a felt-tip caption. */
+.ds-photo-booth {
+  display: grid;
+  justify-items: center;
+  width: min(100%, calc(var(--size-160) * 2.6));
+  margin: 0 auto;
+}
+
+.ds-photo-booth__machine {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-8);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-16) var(--space-16) var(--space-12);
+  border-radius: var(--radius-3xl) var(--radius-3xl) var(--radius-md) var(--radius-md);
+  outline: var(--space-2) dashed var(--palette-neutral-0);
+  outline-offset: calc(var(--space-6) * -1);
+  background: var(--palette-primary-600);
+  color: var(--palette-neutral-0);
+  box-shadow: 0 var(--space-6) 0 var(--palette-primary-800);
+}
+
+.ds-photo-booth__lamp {
+  width: var(--space-20);
+  height: var(--space-20);
+  border-radius: var(--radius-full);
+  background: var(--palette-accent-400);
+  box-shadow: 0 0 var(--space-16) var(--space-4) color-mix(in srgb, var(--palette-accent-400) 60%, transparent);
+}
+
+.ds-photo-booth__label {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-2xl);
+  letter-spacing: var(--space-1);
+  text-transform: uppercase;
+}
+
+.ds-photo-booth__printing {
+  min-height: calc(var(--font-size-body) * 1.5);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+  opacity: 0;
+}
+
+.ds-photo-booth__slot {
+  width: 86%;
+  height: var(--space-10);
+  border-radius: var(--radius-full);
+  background: var(--palette-neutral-1000);
+}
+
+.ds-photo-booth__chute {
+  width: 80%;
+  margin-top: calc(var(--space-16) * -1);
+  padding-top: var(--space-16);
+  overflow: hidden;
+}
+
+.ds-photo-booth__strip {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 var(--space-12) var(--space-24) color-mix(in srgb, var(--palette-secondary-950) 25%, transparent);
+}
+
+.ds-photo-booth__caption {
+  margin-top: var(--space-16);
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}

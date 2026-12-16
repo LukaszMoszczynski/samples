@@ -1,0 +1,29 @@
+---
+// Ornament workshop: a hanging ornament made step by step, as at the ball's workshop table: a fir twig draws
+// itself, beads pop onto a string one by one, a bow ties on top. sweater.js plays it once as it scrolls in.
+interface Props { caption: string }
+const { caption } = Astro.props;
+// Needles in pairs down the twig, one to each side, slanting up.
+const needles = Array.from({ length: 9 }, (_, index) => 70 + index * 24).flatMap((y) => [`M160 ${y} l-34 -16`, `M160 ${y} l34 -16`]);
+// Beads on a sagging string under the twig, from (92, 170) to (228, 170) through (160, 250).
+const beads = Array.from({ length: 9 }, (_, index) => {
+  const along = (index + 1) / 10;
+  const x = 92 + along * 136;
+  const y = 170 + 4 * along * (1 - along) * 80;
+  return { x, y, colour: ['red', 'gold', 'green'][index % 3] };
+});
+---
+<figure class="ds-ornament" data-ornament>
+  <svg class="ds-ornament__art" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+    <path class="ds-ornament__hook" d="M160 20 V54" />
+    <path class="ds-ornament__twig" pathLength="1000" d="M160 56 C158 120 162 200 160 280" data-draw />
+    {needles.map((needle) => <path class="ds-ornament__needle" pathLength="1000" d={needle} data-draw />)}
+    <path class="ds-ornament__string" pathLength="1000" d="M92 170 Q160 330 228 170" data-draw />
+    {beads.map((bead) => <circle class={`ds-ornament__bead ds-ornament__bead--${bead.colour}`} cx={bead.x} cy={bead.y} r="9" data-ornament-bead />)}
+    <g class="ds-ornament__bow" data-ornament-bow>
+      <path d="M160 64 C130 40 118 76 160 64 Z M160 64 C190 40 202 76 160 64 Z" />
+      <path d="M160 64 L146 96 M160 64 L174 96" />
+    </g>
+  </svg>
+  <figcaption class="ds-ornament__caption">{caption}</figcaption>
+</figure>

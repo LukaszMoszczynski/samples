@@ -1,9 +1,9 @@
 # Sample: Onestore · Święta w biurze
 
-**Brief, in general terms:** part 2 of a two-page photo story for a team: their Christmas party at the office, by day
-(part 1, `company-party-circus`, is the evening out the day before). Funny, full of motion, in Polish, built from the
-team's own photos in story order. Unlisted: online, but off the samples index and menu. More photos (the afternoon
-ball) are added as new acts in `data/story.ts`.
+**Brief, in general terms:** part 2 of a two-page photo story for a team: their Christmas party, at the office by day
+and at the ball in the evening (part 1, `company-party-circus`, is the evening out the day before). Funny, full of
+motion, in Polish, built from the team's own photos in story order. Unlisted: online, but off the samples index and
+menu. More photos are added as new acts in `data/story.ts`.
 
 **Stack:** Astro (no CMS needed), built from the design system (`ds/VERSION` names the commit).
 
@@ -12,13 +12,16 @@ wool and a bit of gold on a snowy cream ground. Titan One for the chunky sweater
 Hand for the felt-tip captions.
 
 **Motion (GSAP + ScrollTrigger, `scripts/sweater.js`):** the knit band knits itself row by row; the title's seam
-stitches itself round a felt patch while the letters pop on; snow falls and settles; a gift bounces in and pops its
-lid. Polaroids are hung on garlands with pegs and swing; the bulbs twinkle (blinking, not chasing) for a few seconds
+stitches itself round a felt patch while the letters pop on; a closed gift bounces in; pressing it (a native
+<details>/<summary>, so it works without JS) pops the lid and Santa springs out on a spring with a „Ho ho ho!” and
+tossed gifts, pressing again sends him back in. Page-wide snow on one canvas, with a pause button (`scripts/snowfall.js`). Polaroids are hung on garlands with pegs and swing; the bulbs twinkle (blinking, not chasing) for a few seconds
 each time a garland comes into view. The palm draws itself, a garland winds onto it, a star lands on top and gifts
-drop underneath. The pirate's bubble pops and a treasure map draws its route to the gifts. Gags: „Rozpakuj” unwraps a
-gift with a different surprise each time; „Wybierz danie” spins the menu and always lands on pizza; „Sypnij śniegiem”
-throws snow and confetti. Reduced motion: everything drawn and still, the gags answer at once. Without JS the page is
-complete and the gag buttons stay hidden.
+drop underneath. The pirate's bubble pops and a treasure map draws its route to the gifts. At the ball the red carpet rolls
+out under camera flashes, an ornament is made bead by bead, and the photo booth prints its strip in jerks. Gags:
+„Wybierz danie” spins the menu and always lands on pizza; „Start: 20 sekund” draws a task and counts down 20 seconds;
+„Sypnij śniegiem” throws snow and confetti. Reduced motion: everything drawn and still, the gift opens with Santa
+already standing, the gags answer at once. Without JS the page is complete, the gift still opens and closes, and the
+gag buttons stay hidden.
 
 ## Design system parts
 - Tokens (`ds/tokens/shared.css`), reset and base styles (`ds/components/base/base.css`).
@@ -34,8 +37,14 @@ complete and the gag buttons stay hidden.
 | molecule | `rosette` | Winner's rosette with title, score and detail |
 | molecule | `palm-scene` | The office palm decorated as a Christmas tree |
 | molecule | `treasure-map` | Pirate speech bubble and a parchment map with a dashed route |
-| molecule | `gift-box` | Gift with a lid that comes off; hero tag or the unwrap gag |
+| atom | `santa` | Santa on a spring with a waving arm and three gifts to toss |
+| atom | `snowfall` | Page-wide snow canvas with its pause button |
+| molecule | `gift-box` | The hero gift: press to open (Santa springs out), press again to close |
 | molecule | `menu-roulette` | Menu card whose spin always ends on pizza |
+| molecule | `red-carpet` | Red carpet with posts, velvet ropes and camera flashes |
+| molecule | `ornament-workshop` | A fir-twig ornament with beads and a bow, made step by step |
+| molecule | `photo-booth` | Booth front with a print slot; the act's photo-booth strip prints out of it |
+| molecule | `challenge-timer` | 20-second challenge card: a task, a countdown ring and a start/stop button |
 | section | `sweater-hero`, `act`, `finale`, `sweater-footer` | The page's sections |
 
 ## Client look
@@ -44,10 +53,12 @@ contrast: none needed (axe WCAG 2.2 AA clean at 400 and 1440 px).
 
 ## Photos
 `assets/photos/NN.webp` (1600 px) and `NN-sm.webp` (800 px), no EXIF or GPS. In photo 06 the car's number plate and a
-QR code on the table are blurred.
+QR code on the table are blurred. Ball photos (07–11): faces of other guests are blurred (07 background, 10 right side,
+11 background and right edge, 09 faces cut off at the frame edges); company names on a folder, a bag and a pin are
+blurred (10, 11); the photo-booth strip (09) is cropped above its printed logo.
 
 ## Placeholders to replace
-- None. The afternoon ball's photos are still to come: append them as a new act in `data/story.ts`.
+- None. Later photos: append them as a new act in `data/story.ts`.
 
 ## To Figma (after a win)
 1. Add a brand mode in the Primitives collection with the values from `brand.css`.

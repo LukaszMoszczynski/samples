@@ -1,8 +1,10 @@
 // The day in acts. This is the one place to add more: drop the photo as assets/photos/NN.webp + NN-sm.webp
-// (1600 and 800 px long side, no EXIF) and append it to an act, or append a new act (the afternoon ball comes next).
-// Every act hangs its polaroids on a garland; the prop decides what stands beside them:
+// (1600 and 800 px long side, no EXIF) and append it to an act, or append a new act.
+// An act hangs its polaroids on a garland; its optional prop decides what stands beside them:
 // "rosette" a winner's rosette, "palm" the office palm decorating itself, "pirate" a speech bubble and a treasure map,
-// "gift" a gift to unwrap, "menu" a menu roulette that always lands on pizza.
+// "menu" a menu roulette that always lands on pizza, "carpet" a red carpet with camera flashes, "ornament" an ornament
+// being made, "challenge" a 20-second challenge timer. "booth" is different: the act's photo (a photo-booth strip)
+// prints out of a booth instead of hanging on the garland. Without a prop the garland stands alone, centred.
 import type { ImageMetadata } from 'astro';
 
 export interface StoryPhoto {
@@ -23,11 +25,15 @@ interface ActBase {
 export interface RosetteProp { kind: 'rosette'; title: string; score: string; detail: string; note: string }
 export interface PalmProp { kind: 'palm'; caption: string }
 export interface PirateProp { kind: 'pirate'; bubble: string; mapLabel: string; mark: string }
-export interface GiftProp { kind: 'gift'; label: string; button: string; again: string; surprises: string[] }
 export interface MenuProp { kind: 'menu'; title: string; label: string; dishes: string[]; final: string; button: string; again: string; verdicts: string[] }
 
-export type ActProp = RosetteProp | PalmProp | PirateProp | GiftProp | MenuProp;
-export type StoryAct = ActBase & { prop: ActProp };
+export interface CarpetProp { kind: 'carpet'; caption: string }
+export interface OrnamentProp { kind: 'ornament'; caption: string }
+export interface BoothProp { kind: 'booth'; label: string; printing: string }
+export interface ChallengeProp { kind: 'challenge'; title: string; intro: string; start: string; stop: string; started: string; done: string; stopped: string; tasks: string[] }
+
+export type ActProp = RosetteProp | PalmProp | PirateProp | MenuProp | CarpetProp | OrnamentProp | BoothProp | ChallengeProp;
+export type StoryAct = ActBase & { prop?: ActProp };
 
 export interface ResolvedPhoto extends StoryPhoto {
   large: ImageMetadata;
@@ -108,17 +114,6 @@ export const acts: StoryAct[] = [
         caption: 'Tryb skupienia: rozpakowywanie.',
       },
     ],
-    prop: {
-      kind: 'gift',
-      label: 'Jeden prezent został dla Ciebie.',
-      button: 'Rozpakuj',
-      again: 'Zapakuj z\u00a0powrotem',
-      surprises: [
-        'W\u00a0środku: skarpety w\u00a0renifery. Klasyka gatunku.',
-        'W\u00a0środku: sweter z\u00a0reniferem, który świeci.',
-        'W\u00a0środku: mniejsze pudełko. A\u00a0w\u00a0nim jeszcze mniejsze.',
-      ],
-    },
   },
   {
     id: 'akt-5',
@@ -144,6 +139,90 @@ export const acts: StoryAct[] = [
         'Decyzja zapadła: pizza. Pan Paweł kiwa głową z\u00a0uznaniem.',
         'Drugie losowanie: znowu pizza. Mistrz Pizzy nie zostawia złudzeń.',
         'Los nie kłamie: pizza. Zawsze pizza.',
+      ],
+    },
+  },
+  {
+    id: 'akt-6',
+    number: 'Akt VI · Wieczór',
+    title: 'Czerwony dywan',
+    lede: 'Wieczorem marynarki zamiast swetrów. Czerwony dywan, kurtyna ze światełek i\u00a0choinka, tym razem prawdziwa. Zespół wchodzi na bal jak na premierę.',
+    photos: [
+      {
+        file: '08',
+        alt: 'Czterech mężczyzn z\u00a0zespołu przy wejściu na bal: czerwony dywan, oświetlona choinka, czerwona kurtyna i\u00a0kurtyna ze światełek.',
+        caption: 'Wejście gwiazd. Choinka tym razem bez zastępstwa.',
+      },
+    ],
+    prop: { kind: 'carpet', caption: 'Flesze w\u00a0gotowości.' },
+  },
+  {
+    id: 'akt-7',
+    number: 'Akt VII · Kolacja',
+    title: 'Kolacja przy kryształach',
+    lede: 'Okrągły stół, czarny obrus i\u00a0stroik z\u00a0kryształów tak wysoki, że rozmowy toczyły się wokół niego jak wokół choinki. Ważne sprawy omówione, talerze też.',
+    photos: [
+      {
+        file: '07',
+        alt: 'Zespół przy okrągłym stole na balu: czarny obrus, talerze z\u00a0kolacją i\u00a0wysoki stroik z\u00a0kryształów, srebrnych bombek i\u00a0białych kwiatów. Tło sali rozmyte.',
+        caption: 'Stroik zajął honorowe miejsce na środku. Zespół: wszystkie pozostałe.',
+      },
+    ],
+  },
+  {
+    id: 'akt-8',
+    number: 'Akt VIII · Warsztaty',
+    title: 'Warsztaty ozdób',
+    lede: 'Gałązki jodły, miseczki koralików, wstążki i\u00a0nożyczki. Przy stole warsztatowym zapada skupienie godne code review: każdy koralik na swoim miejscu.',
+    photos: [
+      {
+        file: '10',
+        alt: 'Warsztaty ozdób świątecznych: na długim stole gałązki jodły, nożyczki i\u00a0miseczki z\u00a0koralikami; przy stole siedzą i\u00a0stoją osoby z\u00a0zespołu. Napis na teczce i\u00a0tło sali rozmyte.',
+        caption: 'Ozdoby w\u00a0produkcji. Termin wdrożenia: jeszcze przed północą.',
+      },
+    ],
+    prop: { kind: 'ornament', caption: 'Ozdoba krok po kroku: gałązka, koraliki, kokarda.' },
+  },
+  {
+    id: 'akt-9',
+    number: 'Akt IX · Fotobudka',
+    title: 'Fotobudka',
+    lede: 'Okulary z\u00a0reniferami, czapki Mikołaja, czapki kapitańskie i\u00a0jeden szturmowiec. Fotobudka wydrukowała dowód, że zespół umie się bawić w\u00a0trzech ujęciach.',
+    photos: [
+      {
+        file: '09',
+        alt: 'Pasek z\u00a0fotobudki „Winter Party” z\u00a0trzema zdjęciami zespołu w\u00a0przebraniach: okulary z\u00a0reniferami, czapki Mikołaja, czapki kapitańskie i\u00a0hełm szturmowca. Twarze na brzegach kadrów rozmyte.',
+        caption: 'Trzy ujęcia, zero powtórek. Pasek prosto z\u00a0drukarki.',
+      },
+    ],
+    prop: { kind: 'booth', label: 'Fotobudka', printing: 'Drukuję…' },
+  },
+  {
+    id: 'akt-10',
+    number: 'Akt X · Łupy',
+    title: 'Łupy wieczoru',
+    lede: 'Z\u00a0balu nikt nie wrócił z\u00a0pustymi rękami: gra „20 Sekund Challenge”, Monopoly, torba i\u00a0przypinka. Teraz tylko znaleźć wieczór na pierwszą partię.',
+    photos: [
+      {
+        file: '11',
+        alt: 'Na stole po balu: pudełko gry „20 Sekund Challenge”, Monopoly, czarna torba i\u00a0przypinka; obok dwie osoby z\u00a0zespołu, jedna pokazuje znak pokoju. Napisy na torbie i\u00a0przypince oraz tło sali rozmyte.',
+        caption: 'Gra na 20\u00a0sekund i\u00a0Monopoly na 4\u00a0godziny.',
+      },
+    ],
+    prop: {
+      kind: 'challenge',
+      title: '20\u00a0sekund',
+      intro: 'Twoja kolej. Wylosuj zadanie i\u00a0zmieść się w\u00a0czasie.',
+      start: 'Start: 20\u00a0sekund',
+      stop: 'Stop',
+      started: 'Start! Masz 20\u00a0sekund.',
+      done: 'Czas minął! Zadanie zaliczone na słowo honoru.',
+      stopped: 'Zatrzymane. Spróbuj jeszcze raz.',
+      tasks: [
+        'Powiedz „Wesołych Świąt” w\u00a0trzech językach.',
+        'Wymień pięć rzeczy w\u00a0kolorze swetra.',
+        'Zanuć kolędę bez słów.',
+        'Narysuj palcem w\u00a0powietrzu renifera.',
       ],
     },
   },

@@ -1,15 +1,41 @@
 /* Gift box: red box with a cream stitched seam, gold ribbon and bow, a darker lid; gold sparks that show only while
-   the box is open; a gold gift tag on a string for the hero. The status line keeps its room, so nothing jumps. */
+   it opens; a gold gift tag; Santa's comic bubble; a felt-tip hint under it. The whole box is the press target
+   (a summary): it lifts on hover, squashes when pressed and shows the page's focus ring. */
 .ds-gift-box {
   display: grid;
   justify-items: center;
-  gap: var(--space-16);
+  gap: var(--space-12);
   text-align: center;
 }
 
 .ds-gift-box__stage {
   position: relative;
   width: calc(var(--size-160) * 1.5);
+}
+
+.ds-gift-box__button {
+  display: block;
+  border-radius: var(--radius-xl);
+  list-style: none;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.ds-gift-box__button::-webkit-details-marker {
+  display: none;
+}
+
+.ds-gift-box__button:hover {
+  transform: translateY(calc(var(--space-4) * -1)) rotate(-1.5deg);
+}
+
+.ds-gift-box__button:active {
+  transform: scale(0.97);
+}
+
+.ds-gift-box__button:focus-visible {
+  outline: var(--space-3) solid var(--palette-secondary-900);
+  outline-offset: var(--space-6);
 }
 
 .ds-gift-box__art {
@@ -55,19 +81,15 @@
   stroke-width: 6;
   stroke-linecap: round;
   opacity: 0;
-}
-
-.ds-gift-box__lid,
-.ds-gift-box__sparks {
   transform-box: fill-box;
   transform-origin: 50% 100%;
 }
 
 .ds-gift-box__tag {
   position: absolute;
+  pointer-events: none;
   top: 64%;
   right: calc(var(--space-40) * -1);
-  margin: 0;
   padding: var(--space-6) var(--space-12);
   border-radius: var(--radius-sm);
   outline: var(--space-1) dashed var(--palette-neutral-900);
@@ -82,35 +104,12 @@
   transform-origin: 0 50%;
 }
 
-.ds-gift-box__label {
-  margin: 0;
-  color: var(--palette-secondary-800);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-xl);
-}
-
-.ds-gift-box__controls {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-12);
-}
-
-.ds-gift-box__status {
-  min-height: calc(var(--font-size-lg) * 3.2);
-  max-width: calc(var(--size-160) * 2.2);
-  margin: 0;
-  color: var(--palette-neutral-900);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xl);
-  line-height: 1.2;
-}
-
 /* Santa's speech bubble: a white comic bubble beside his head, its tail pointing down-left at him. */
 .ds-gift-box__bubble {
   position: absolute;
+  pointer-events: none;
   top: 2%;
   left: 66%;
-  margin: 0;
   padding: var(--space-6) var(--space-14);
   border: var(--space-3) solid var(--palette-neutral-900);
   border-radius: var(--radius-3xl);
@@ -136,8 +135,31 @@
   transform: translateY(-50%) rotate(45deg);
 }
 
-.ds-gift-box__replay {
-  min-height: var(--size-44);
-  padding: var(--space-8) var(--space-20);
-  font-size: var(--font-size-body);
+.ds-gift-box__hint {
+  margin: 0;
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+}
+
+/* Without the animation (no JS, or reduced motion): closed hides Santa and his bubble, the tossed gifts never show;
+   open stands the lid upright on its left hinge (30, 118 in the 240 art) and shows Santa peeking out. */
+.ds-gift-box:not([data-gift-animated]):not(:has([open])) :is(.ds-santa, .ds-santa__spring, .ds-gift-box__bubble) {
+  visibility: hidden;
+}
+
+.ds-gift-box:not([data-gift-animated]) .ds-santa__tossed {
+  visibility: hidden;
+}
+
+.ds-gift-box:not([data-gift-animated]) .ds-gift-box__details[open] .ds-gift-box__lid {
+  transform: rotate(-80deg);
+  transform-box: view-box;
+  transform-origin: 12.5% 49.2%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-gift-box__button {
+    transition: none;
+  }
 }

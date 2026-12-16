@@ -1,0 +1,30 @@
+---
+// Red carpet: a carpet in perspective between two gold posts with velvet ropes, and camera flashes around it.
+// sweater.js rolls the carpet out towards the viewer, draws the ropes and pops the flashes a few times.
+interface Props { caption: string }
+const { caption } = Astro.props;
+const flashes = [
+  { x: 52, y: 58, scale: 1.2 }, { x: 266, y: 44, scale: 1 }, { x: 34, y: 176, scale: 0.8 }, { x: 288, y: 160, scale: 1.1 },
+];
+const flash = 'M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5 Z';
+---
+<figure class="ds-red-carpet" data-carpet>
+  <svg class="ds-red-carpet__art" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+    <path class="ds-red-carpet__floor" d="M8 290 H312" />
+    <g data-carpet-roll>
+      <path class="ds-red-carpet__carpet" d="M134 70 H186 L290 288 H30 Z" />
+      <path class="ds-red-carpet__border" d="M140 74 L44 282 M180 74 L276 282" />
+    </g>
+    <path class="ds-red-carpet__rope" pathLength="1000" d="M70 196 Q86 222 102 150 M218 150 Q234 222 250 196" data-draw />
+    {[{ x: 70, y: 196 }, { x: 102, y: 150 }, { x: 218, y: 150 }, { x: 250, y: 196 }].map((post) => (
+      <g class="ds-red-carpet__post">
+        <rect x={post.x - 4} y={post.y} width="8" height={286 - post.y} rx="3" />
+        <circle cx={post.x} cy={post.y - 4} r="8" />
+      </g>
+    ))}
+    {flashes.map((spot) => (
+      <path class="ds-red-carpet__flash" d={flash} transform={`translate(${spot.x} ${spot.y}) scale(${spot.scale})`} data-carpet-flash />
+    ))}
+  </svg>
+  <figcaption class="ds-red-carpet__caption">{caption}</figcaption>
+</figure>
