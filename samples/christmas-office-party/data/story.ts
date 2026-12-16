@@ -305,7 +305,7 @@ export const acts: StoryAct[] = [
     id: 'akt-14',
     number: 'Akt XIV · Powrót',
     title: 'Koniec balu',
-    lede: 'Ostatnie selfie przy kurtynie, ostatni kciuk w\u00a0górę przed wejściem i\u00a0brukowana ulica. Śnieg pada coraz gęściej, a\u00a0wszyscy szukają kursu do domu.',
+    lede: 'Ostatnie selfie przy kurtynie, ostatni kciuk w\u00a0górę przed wejściem i\u00a0brukowana ulica. Śnieg pada coraz gęściej, a\u00a0wszyscy szukają kursu: do domu albo do hotelu.',
     photos: [
       {
         file: '19',
@@ -314,24 +314,24 @@ export const acts: StoryAct[] = [
       },
       {
         file: '20',
-        alt: 'Nocą przed wejściem do budynku Seba z\u00a0Kleczy Dolnej pokazuje kciuk w\u00a0górę. Flagi, tabliczka przy drzwiach i\u00a0osoby za nim rozmyte.',
-        caption: 'Seba z\u00a0Kleczy Dolnej zatwierdza zakończenie balu kciukiem w\u00a0górę.',
+        alt: 'Nocą przed wejściem do budynku Seba z\u00a0Kleczy Dolnej pokazuje kciuk w\u00a0górę, za nim wychodzą Sylwia i\u00a0Pan Paweł. Flagi i\u00a0tabliczka przy drzwiach rozmyte.',
+        caption: 'Seba z\u00a0Kleczy Dolnej zatwierdza zakończenie balu kciukiem w\u00a0górę. Sylwia i\u00a0Pan Paweł zamykają pochód.',
       },
       {
         file: '21',
-        alt: 'Sylwia w\u00a0zimowym płaszczu na brukowanej ulicy obok samochodu z\u00a0zapalonymi światłami, za nią idzie Seba z\u00a0Kleczy Dolnej, obok stoi kolega w\u00a0czapce. Tablica rejestracyjna rozmyta.',
-        caption: 'Sylwia czeka na kurs, Seba z\u00a0Kleczy Dolnej jeszcze się żegna.',
+        alt: 'Przed hotelem, w\u00a0którym nocowali Sylwia i\u00a0Seba: Sylwia w\u00a0zimowym płaszczu na brukowanej ulicy obok samochodu z\u00a0zapalonymi światłami, za nią idzie Seba z\u00a0Kleczy Dolnej, obok stoi kolega w\u00a0czapce. Tablica rejestracyjna rozmyta.',
+        caption: 'Meta: hotel. Sylwia i\u00a0Seba z\u00a0Kleczy Dolnej dotarli pod hotel, reszta jedzie dalej.',
       },
     ],
     prop: {
       kind: 'taxi',
-      label: 'Postój: bal → dom',
-      button: 'Zamów kurs do domu',
+      label: 'Postój: bal → hotel / dom',
+      button: 'Zamów kurs',
       again: 'Zamów jeszcze raz',
       statuses: [
         'Kurs przyjęty. Kierowca: renifer. Dojazd: 3\u00a0minuty.',
         'Drugi kurs w\u00a0drodze. Tym razem sanie.',
-        'Trzeci kurs? Wszyscy już w\u00a0domu. Do zobaczenia za rok!',
+        'Trzeci kurs? Sylwia i\u00a0Seba już w\u00a0hotelu, reszta w\u00a0domach. Do zobaczenia za rok!',
       ],
     },
   },

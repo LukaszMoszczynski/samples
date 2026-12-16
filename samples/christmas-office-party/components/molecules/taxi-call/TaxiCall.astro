@@ -20,9 +20,12 @@ const lamps = [40, 280];
       <path class="ds-taxi__road" d="M0 168 H320 V200 H0 Z" />
       <path class="ds-taxi__lane" d="M10 184 H50 M90 184 H130 M170 184 H210 M250 184 H290" />
       <g class="ds-taxi__car" data-taxi-car>
-        <path class="ds-taxi__body" d="M96 150 V132 Q96 124 104 122 L128 118 L146 100 Q150 96 158 96 H198 Q206 96 210 102 L222 118 Q236 120 238 130 V150 Z" />
-        <path class="ds-taxi__window" d="M132 118 L148 103 H176 V118 Z M182 103 H200 Q204 103 206 107 L214 118 H182 Z" />
-        <rect class="ds-taxi__sign" x="160" y="84" width="28" height="12" rx="3" />
+        <!-- The body is drawn facing left; mirrored here so the bonnet points the way the car drives (right). The lights stay unmirrored: tail light at the back (left), headlight at the front (right). -->
+        <g transform="translate(334 0) scale(-1 1)">
+          <path class="ds-taxi__body" d="M96 150 V132 Q96 124 104 122 L128 118 L146 100 Q150 96 158 96 H198 Q206 96 210 102 L222 118 Q236 120 238 130 V150 Z" />
+          <path class="ds-taxi__window" d="M132 118 L148 103 H176 V118 Z M182 103 H200 Q204 103 206 107 L214 118 H182 Z" />
+          <rect class="ds-taxi__sign" x="160" y="84" width="28" height="12" rx="3" />
+        </g>
         <rect class="ds-taxi__light" x="96" y="128" width="8" height="10" rx="2" data-taxi-light />
         <rect class="ds-taxi__head" x="232" y="128" width="6" height="8" rx="2" />
         <circle class="ds-taxi__wheel" cx="124" cy="152" r="14" />
