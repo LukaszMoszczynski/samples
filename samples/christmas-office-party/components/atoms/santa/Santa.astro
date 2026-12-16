@@ -1,0 +1,39 @@
+---
+// Santa on a spring: SVG groups for the gift box's 240 x 240 art. Drawn here, in the sweater's own style (round face,
+// cotton beard, a hat with a pompom, one mitten up to wave). At rest he peeks out of the open box: his coat goes down
+// behind the box front, so the box must be drawn after him. The spring sits under him, squashed inside the box;
+// sweater.js stretches it as he jumps. Three small gifts wait inside the box for him to toss out.
+const tossed = [
+  { x: 96, colour: 'gold' },
+  { x: 116, colour: 'green' },
+  { x: 136, colour: 'cream' },
+];
+---
+<g class="ds-santa__tossed" aria-hidden="true">
+  {tossed.map((gift) => (
+    <g class={`ds-santa__toss ds-santa__toss--${gift.colour}`} data-santa-toss>
+      <rect x={gift.x} y="150" width="16" height="14" rx="2" />
+      <path d={`M${gift.x + 8} 150 V164 M${gift.x} 157 H${gift.x + 16}`} />
+    </g>
+  ))}
+</g>
+<path class="ds-santa__spring" d="M120 150 L108 145 L132 140 L108 135 L132 130 L108 125 L132 120 L108 115 L120 110" data-santa-spring />
+<g class="ds-santa" data-santa>
+  <rect class="ds-santa__coat" x="92" y="84" width="56" height="54" rx="14" />
+  <rect class="ds-santa__trim" x="116" y="88" width="8" height="50" />
+  <g class="ds-santa__arm" data-santa-arm>
+    <path class="ds-santa__sleeve" d="M98 94 L78 70" />
+    <circle class="ds-santa__mitten" cx="76" cy="66" r="8" />
+  </g>
+  <path class="ds-santa__sleeve" d="M142 94 L156 110" />
+  <circle class="ds-santa__mitten" cx="158" cy="112" r="8" />
+  <circle class="ds-santa__face" cx="120" cy="64" r="18" />
+  <path class="ds-santa__beard" d="M100 62 Q102 96 120 100 Q138 96 140 62 Q132 74 120 74 Q108 74 100 62 Z" />
+  <path class="ds-santa__beard" d="M108 72 Q114 66 120 71 Q126 66 132 72 Q126 76 120 73 Q114 76 108 72 Z" />
+  <circle class="ds-santa__nose" cx="120" cy="66" r="4" />
+  <circle class="ds-santa__eye" cx="113" cy="59" r="2.2" />
+  <circle class="ds-santa__eye" cx="127" cy="59" r="2.2" />
+  <path class="ds-santa__hat" d="M100 52 C104 32 120 18 140 22 C150 24 156 34 152 42 L140 52 Z" />
+  <rect class="ds-santa__brim" x="98" y="46" width="44" height="11" rx="5.5" />
+  <circle class="ds-santa__pompom" cx="152" cy="42" r="6.5" />
+</g>

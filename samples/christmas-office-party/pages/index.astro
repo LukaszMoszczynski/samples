@@ -9,6 +9,8 @@ import { acts } from '../data/story';
 import '../components/base/page/page.css';
 import '../components/atoms/knit-band/knit-band.css';
 import '../components/atoms/knit-button/knit-button.css';
+import '../components/atoms/santa/santa.css';
+import '../components/atoms/snowfall/snowfall.css';
 import '../components/molecules/section-heading/section-heading.css';
 import '../components/molecules/polaroid/polaroid.css';
 import '../components/molecules/garland/garland.css';
@@ -22,6 +24,7 @@ import '../components/sections/act/act.css';
 import '../components/sections/finale/finale.css';
 import '../components/sections/sweater-footer/sweater-footer.css';
 
+import Snowfall from '../components/atoms/snowfall/Snowfall.astro';
 import SweaterHero from '../components/sections/sweater-hero/SweaterHero.astro';
 import Act from '../components/sections/act/Act.astro';
 import Finale from '../components/sections/finale/Finale.astro';
@@ -31,6 +34,7 @@ const partOne = { text: '← Część 1: Cyrk', href: '../company-party-circus/'
 const fonts = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Titan+One&family=Patrick+Hand&display=swap';
 ---
 <Sample lang={sample.lang} title={sample.title} description={sample.summary} fonts={fonts}>
+  <Snowfall stop="Zatrzymaj śnieg" start="Puść śnieg" />
   <SweaterHero
     kicker="Onestore · Część 2 · 16.12.2026"
     title="Święta w biurze"
@@ -38,6 +42,8 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700
     primary={{ text: 'Program dnia', href: '#akt-1' }}
     secondary={partOne}
     tag="Wesołych Świąt!"
+    santa="Ho ho ho!"
+    replay="Rozpakuj jeszcze raz"
   />
 
   <main>
@@ -54,4 +60,5 @@ const fonts = 'https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700
   </main>
   <SweaterFooter brand="Onestore" line="Święta w biurze, 16.12.2026. Sweter obowiązkowy, palma też." back="Wróć na początek" />
   <script src="../scripts/sweater.js"></script>
+  <script src="../scripts/snowfall.js"></script>
 </Sample>

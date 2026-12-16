@@ -1,0 +1,20 @@
+/* Snowfall: the canvas covers the screen under the page content (page.css lifts header, main and footer to layer 1)
+   and takes no clicks; the pause button is a small cream patch fixed in the bottom-right corner, above everything. */
+.ds-snowfall__canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ds-snowfall__toggle {
+  position: fixed;
+  right: var(--space-12);
+  bottom: var(--space-12);
+  z-index: 2;
+  min-height: var(--size-44);
+  padding: var(--space-8) var(--space-16);
+  font-size: var(--font-size-body);
+}

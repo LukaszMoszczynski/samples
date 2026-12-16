@@ -1,8 +1,8 @@
 // Behaviour and motion for the Christmas office page (GSAP + ScrollTrigger).
 // The page is complete without JS and with reduced motion: knit, title, garlands and gifts all drawn and still.
-// Repeating motion (blinking bulbs, swinging polaroids, falling snow) stops by itself within five seconds and
-// starts again only when a garland scrolls back into view. The gags (unwrap, menu roulette, snow burst) answer
-// clicks and send nothing anywhere.
+// Repeating motion (blinking bulbs, swinging polaroids) stops by itself within five seconds and starts again only
+// when a garland scrolls back into view. The page-wide snow is scripts/snowfall.js, with its own pause button.
+// The gags (unwrap, menu roulette, snow burst, Santa replay) answer clicks and send nothing anywhere.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -38,29 +38,75 @@ function knit(band) {
   );
 }
 
-// --- Hero: knit band, sewn title, falling snow, the gift that pops open ----------------------------------------------
+// --- Hero: knit band, sewn title, and the gift that pops open with Santa on a spring -------------------------------
 
-function letItSnow(hero) {
-  for (const flake of hero.querySelectorAll('[data-flake]')) {
-    const fall = flake.offsetTop + 40;
-    gsap.fromTo(flake, { y: -fall, opacity: 0 }, { y: 0, opacity: 0.95, duration: random(2.4, 3.6), delay: random(0, 1.2), ease: 'sine.in' });
-    gsap.fromTo(flake, { x: random(-24, 24) }, { x: 0, duration: 1.2, repeat: 2, yoyo: true, ease: 'sine.inOut' });
-  }
+const LID_HINGE = '30 118'; // the lid's bottom-left corner in the gift art: it swings open around it
+const LID_OPEN = -80; // degrees: the lid stands upright beside the box, as drawn without JS
+const SPRING_HEIGHT = 40; // the spring's drawn height in the gift art
+const SANTA_HIDDEN = 80; // how far down Santa waits inside the closed box
+const TOSS_X = [-110, -30, 110];
+const TOSS_PEAK = [-120, -150, -130];
+const TOSS_SPIN = [-200, 160, 240];
+
+// The spring stretches from the box floor up to Santa, whatever height he is at.
+function stretchSpring(santa, spring) {
+  const lift = -gsap.getProperty(santa, 'y');
+  gsap.set(spring, { scaleY: Math.max(0.05, 1 + lift / SPRING_HEIGHT), transformOrigin: '50% 100%' });
 }
 
-function popGift(gift) {
+// Puts the lid back on with Santa and his gifts inside (the start of the jack-in-the-box).
+function closeGift(gift) {
+  const lid = gift.querySelector('[data-gift-lid]');
+  const santa = gift.querySelector('[data-santa]');
+  lid.removeAttribute('transform');
+  gsap.set(lid, { rotation: 0, svgOrigin: LID_HINGE });
+  if (!santa) return;
+  gsap.set(santa, { y: SANTA_HIDDEN });
+  stretchSpring(santa, gift.querySelector('[data-santa-spring]'));
+  gsap.set(gift.querySelector('[data-santa-bubble]'), { opacity: 0, scale: 0 });
+  gsap.set(gift.querySelectorAll('[data-santa-toss]'), { x: 0, y: 0, rotation: 0, opacity: 1 });
+}
+
+function springSanta(gift) {
+  const santa = gift.querySelector('[data-santa]');
+  const spring = gift.querySelector('[data-santa-spring]');
+  const tossed = gift.querySelectorAll('[data-santa-toss]');
+  const onUpdate = () => stretchSpring(santa, spring);
+  return gsap.timeline()
+    .to(santa, {
+      keyframes: [
+        { y: -64, duration: 0.35, ease: 'power2.out' },
+        { y: -18, duration: 0.25, ease: 'sine.inOut' },
+        { y: -46, duration: 0.25, ease: 'sine.inOut' },
+        { y: -26, duration: 0.2, ease: 'sine.inOut' },
+        { y: -38, duration: 0.2, ease: 'sine.inOut' },
+      ],
+      onUpdate,
+    })
+    .fromTo(gift.querySelector('[data-santa-arm]'), { rotation: 0 }, { rotation: -32, svgOrigin: '98 94', duration: 0.25, repeat: 7, yoyo: true, ease: 'sine.inOut' }, 0.3)
+    .fromTo(gift.querySelector('[data-santa-bubble]'), { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(3)' }, 0.35)
+    .addLabel('toss', 0.4)
+    .to(tossed, { x: (index) => TOSS_X[index], rotation: (index) => TOSS_SPIN[index], duration: 1.1, ease: 'power1.out' }, 'toss')
+    .to(tossed, { keyframes: [{ y: (index) => TOSS_PEAK[index], duration: 0.45, ease: 'power2.out' }, { y: 140, duration: 0.65, ease: 'power2.in' }] }, 'toss')
+    .to(tossed, { opacity: 0, duration: 0.2 }, 'toss+=0.9')
+    .to(santa, { y: 0, duration: 0.7, ease: 'back.out(1.6)', onUpdate }, '>-0.2');
+}
+
+function popGift(gift, { drop = true } = {}) {
   const lid = gift.querySelector('[data-gift-lid]');
   const sparks = gift.querySelector('[data-gift-sparks]');
   const tag = gift.querySelector('[data-gift-tag]');
+  closeGift(gift);
   const timeline = gsap.timeline();
+  if (drop) timeline.fromTo(gift, { opacity: 0, y: -320, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 1.1, ease: 'bounce.out' });
   timeline
-    .fromTo(gift, { opacity: 0, y: -320, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 1.1, ease: 'bounce.out' })
     .to(gift, { scaleY: 0.9, scaleX: 1.06, transformOrigin: '50% 100%', duration: 0.12, yoyo: true, repeat: 1 })
-    .to(lid, { y: -70, x: -16, rotation: -22, duration: 0.45, ease: 'back.out(2)' })
+    .to(lid, { rotation: -130, duration: 0.4, ease: 'power2.out' })
     .fromTo(sparks, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1.2, duration: 0.35, ease: 'back.out(3)' }, '<0.1')
-    .to(lid, { y: -18, x: -6, rotation: -9, duration: 0.6, ease: 'bounce.out' })
-    .to(sparks, { opacity: 0, duration: 0.5 }, '<');
-  if (tag) timeline.fromTo(tag, { scale: 0, rotation: -40 }, { scale: 1, rotation: 10, duration: 0.6, ease: 'back.out(2.5)' }, '<');
+    .to(sparks, { opacity: 0, duration: 0.5 }, '>0.2');
+  if (gift.querySelector('[data-santa]')) timeline.add(springSanta(gift), '<-0.6');
+  timeline.to(lid, { rotation: LID_OPEN, duration: 0.7, ease: 'bounce.out' }, '<0.8');
+  if (tag && drop) timeline.fromTo(tag, { scale: 0, rotation: -40 }, { scale: 1, rotation: 10, duration: 0.6, ease: 'back.out(2.5)' }, '<');
   return timeline;
 }
 
@@ -68,15 +114,21 @@ function setUpHero() {
   const hero = document.querySelector('.ds-sweater-hero');
   if (!hero || reduceMotion) return;
   const patch = hero.querySelector('[data-patch]');
+  const gift = hero.querySelector('[data-hero-gift]');
+  const replay = gift.querySelector('[data-gift-replay]');
 
-  gsap.timeline({ defaults: { ease: 'power3.out' } })
+  gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => { replay.hidden = false; } })
     .add(knit(hero.querySelector('[data-knit]')), 0)
     .fromTo(hero.querySelectorAll('[data-hero-item]'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12 }, 0.2)
     .fromTo(patch, { opacity: 0, scale: 0.6, rotation: -10 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.7, ease: 'back.out(2)' }, 0.3)
     .add(drawIn(patch.querySelectorAll('[data-draw]'), { duration: 1.6 }), 0.7)
     .fromTo(patch.querySelectorAll('[data-letter]'), { opacity: 0, y: -30, scale: 0.4, rotation: () => random(-25, 25) }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.5, stagger: 0.07, ease: 'back.out(3)' }, 0.8)
-    .add(popGift(hero.querySelector('[data-hero-gift]')), 1);
-  letItSnow(hero);
+    .add(popGift(gift), 1);
+
+  replay.addEventListener('click', () => {
+    replay.disabled = true;
+    popGift(gift, { drop: false }).call(() => { replay.disabled = false; });
+  });
 }
 
 // --- Reveals: headings and props rise, polaroids are hung on their pegs ----------------------------------------------

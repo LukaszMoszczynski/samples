@@ -1,5 +1,6 @@
 /* Page base: smooth anchor scrolling (off for reduced motion), the content container, the section rhythm, the snowy
-   daylight ground (cream wool with soft snow dots) and the motion start states. */
+   daylight ground (cream wool with soft snow dots, a pale mint sky at the top and the bottom), the content layer above
+   the falling snow, and the motion start states. */
 html {
   scroll-padding-top: var(--space-16);
   background: var(--palette-neutral-50);
@@ -14,6 +15,8 @@ html {
 body {
   margin: 0;
   background:
+    linear-gradient(180deg, var(--palette-secondary-50), transparent calc(var(--size-160) * 5)) top / 100% calc(var(--size-160) * 5) no-repeat,
+    linear-gradient(0deg, var(--palette-secondary-50), transparent calc(var(--size-160) * 5)) bottom / 100% calc(var(--size-160) * 5) no-repeat,
     radial-gradient(circle at 50% 50%, var(--palette-neutral-0) var(--space-2), transparent calc(var(--space-2) + 1px)) 0 0 / var(--space-40) var(--space-40),
     radial-gradient(circle at 50% 50%, var(--palette-neutral-0) var(--space-1), transparent calc(var(--space-1) + 1px)) var(--space-20) var(--space-20) / var(--space-40) var(--space-40),
     var(--palette-neutral-50);
@@ -21,6 +24,15 @@ body {
   font-family: var(--font-body);
   font-size: var(--font-size-lg);
   line-height: 1.6;
+}
+
+/* The page content sits above the snow canvas (layer 0, components/atoms/snowfall); section grounds stay clear, so
+   the snow shows behind the text but never over it. */
+body > header,
+body > main,
+body > footer {
+  position: relative;
+  z-index: 1;
 }
 
 .ds-container {

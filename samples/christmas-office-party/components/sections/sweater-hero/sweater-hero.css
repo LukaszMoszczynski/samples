@@ -1,41 +1,12 @@
-/* Sweater hero: snowy daylight (pale mint fading to the cream ground) under the knit band; the title on a red felt
-   patch with a cream seam; white snowflakes with a green rim, so they show on the pale sky; the gift on the right
-   from 960 px, under the copy on phones. */
+/* Sweater hero: the knit band over the page's snowy daylight; the title on a red felt patch with a cream seam; the
+   gift on the right from 960 px, under the copy on phones. */
 .ds-sweater-hero {
   position: relative;
   overflow: clip;
-  background: linear-gradient(180deg, var(--palette-secondary-50), transparent 85%);
-}
-
-.ds-sweater-hero__snow {
-  position: absolute;
-  inset: calc(var(--space-56) * 2) 0 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.ds-sweater-hero__flake {
-  position: absolute;
-  width: var(--space-6);
-  height: var(--space-6);
-  border-radius: var(--radius-full);
-  background: var(--palette-neutral-0);
-  box-shadow: 0 0 0 var(--space-1) color-mix(in srgb, var(--palette-secondary-600) 45%, transparent);
-}
-
-.ds-sweater-hero__flake--2 {
-  width: var(--space-10);
-  height: var(--space-10);
-}
-
-.ds-sweater-hero__flake--3 {
-  width: var(--space-14);
-  height: var(--space-14);
 }
 
 .ds-sweater-hero__inner {
   position: relative;
-  z-index: 1;
   display: grid;
   align-items: center;
   gap: var(--space-48);
@@ -148,10 +119,9 @@
   }
 }
 
-/* With motion, the patch, letters, gift and snow wait for sweater.js. */
+/* With motion, the patch, letters and gift wait for sweater.js. */
 [data-motion] .ds-sweater-hero__patch,
 [data-motion] .ds-sweater-hero__letter,
-[data-motion] .ds-sweater-hero__gift,
-[data-motion] .ds-sweater-hero__flake {
+[data-motion] .ds-sweater-hero__gift {
   opacity: 0;
 }

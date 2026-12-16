@@ -1,9 +1,6 @@
-/* Finale: a pale green panel; the burst layer covers the screen above everything but takes no clicks. Pieces are
-   knit-red, green and gold confetti and white snowflakes with a green rim. */
-.ds-finale {
-  background: linear-gradient(180deg, transparent, var(--palette-secondary-50) 30%);
-}
-
+/* Finale: on the page's pale mint ground (page.css), so the snow shows through. The burst layer covers the screen
+   above everything but takes no clicks. Pieces are knit-red, green and gold confetti and white snowflakes with a
+   green rim. */
 .ds-finale__inner {
   display: grid;
   gap: var(--space-40);

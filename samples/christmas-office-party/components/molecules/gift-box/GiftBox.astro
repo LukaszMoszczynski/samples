@@ -1,11 +1,13 @@
 ---
 // Gift box: a red box knitted with a cream seam, a gold ribbon and bow, and a lid that comes off. With a button it is
 // the "unwrap" gag (sweater.js lifts the lid, sparks fly and the status line tells what was inside, a different
-// surprise each time; the button then wraps it back up). Without a button it is the hero's gift with a tag.
-// Without JS the button stays hidden and the box simply stands closed.
+// surprise each time; the button then wraps it back up). Without a button it is the hero's gift with a tag; with
+// santa (his speech bubble) Santa springs out on a spring when the lid pops, and the replay button plays it again.
+// Without JS the buttons stay hidden: the unwrap box stands closed, the Santa box stands open with Santa peeking out.
 import KnitButton from '../../atoms/knit-button/KnitButton.astro';
-interface Props { label?: string; button?: string; again?: string; surprises?: string[]; tag?: string; [attribute: string]: unknown }
-const { label, button, again, surprises = [], tag, class: extraClass, ...attributes } = Astro.props;
+import Santa from '../../atoms/santa/Santa.astro';
+interface Props { label?: string; button?: string; again?: string; surprises?: string[]; tag?: string; santa?: string; replay?: string; [attribute: string]: unknown }
+const { label, button, again, surprises = [], tag, santa, replay, class: extraClass, ...attributes } = Astro.props;
 const sparks = [
   'M120 54 V30', 'M96 60 L80 42', 'M144 60 L160 42', 'M84 78 L62 72', 'M156 78 L178 72',
 ];
@@ -16,12 +18,13 @@ const sparks = [
       <g class="ds-gift-box__sparks" data-gift-sparks>
         {sparks.map((spark) => <path d={spark} />)}
       </g>
+      {santa && <Santa />}
       <g class="ds-gift-box__body">
         <rect class="ds-gift-box__box" x="40" y="112" width="160" height="112" rx="6" />
         <rect class="ds-gift-box__seam" x="50" y="122" width="140" height="92" rx="3" />
         <rect class="ds-gift-box__ribbon" x="110" y="112" width="20" height="112" />
       </g>
-      <g class="ds-gift-box__lid" data-gift-lid>
+      <g class="ds-gift-box__lid" transform={santa ? 'rotate(-80 30 118)' : undefined} data-gift-lid>
         <rect class="ds-gift-box__lid-box" x="30" y="86" width="180" height="32" rx="6" />
         <rect class="ds-gift-box__ribbon" x="110" y="86" width="20" height="32" />
         <path class="ds-gift-box__bow" d="M120 86 C92 52 70 82 120 86 Z M120 86 C148 52 170 82 120 86 Z" />
@@ -29,7 +32,9 @@ const sparks = [
       </g>
     </svg>
     {tag && <p class="ds-gift-box__tag" data-gift-tag>{tag}</p>}
+    {santa && <p class="ds-gift-box__bubble" data-santa-bubble>{santa}</p>}
   </div>
+  {replay && <KnitButton variant="wool" class="ds-gift-box__replay" hidden data-gift-replay>{replay}</KnitButton>}
   {label && <p class="ds-gift-box__label">{label}</p>}
   {button && (
     <div class="ds-gift-box__controls" data-gift-controls hidden>

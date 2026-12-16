@@ -65,7 +65,7 @@
 
 .ds-gift-box__tag {
   position: absolute;
-  top: 40%;
+  top: 64%;
   right: calc(var(--space-40) * -1);
   margin: 0;
   padding: var(--space-6) var(--space-12);
@@ -103,4 +103,41 @@
   font-family: var(--font-mono);
   font-size: var(--font-size-xl);
   line-height: 1.2;
+}
+
+/* Santa's speech bubble: a white comic bubble beside his head, its tail pointing down-left at him. */
+.ds-gift-box__bubble {
+  position: absolute;
+  top: 2%;
+  left: 66%;
+  margin: 0;
+  padding: var(--space-6) var(--space-14);
+  border: var(--space-3) solid var(--palette-neutral-900);
+  border-radius: var(--radius-3xl);
+  background: var(--palette-neutral-0);
+  color: var(--palette-neutral-1000);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  white-space: nowrap;
+  transform: rotate(6deg);
+  transform-origin: 0 100%;
+}
+
+.ds-gift-box__bubble::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 14%;
+  width: var(--space-14);
+  height: var(--space-14);
+  border-right: var(--space-3) solid var(--palette-neutral-900);
+  border-bottom: var(--space-3) solid var(--palette-neutral-900);
+  background: var(--palette-neutral-0);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.ds-gift-box__replay {
+  min-height: var(--size-44);
+  padding: var(--space-8) var(--space-20);
+  font-size: var(--font-size-body);
 }

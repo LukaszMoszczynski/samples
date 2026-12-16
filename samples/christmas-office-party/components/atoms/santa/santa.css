@@ -1,0 +1,63 @@
+/* Santa on a spring: knit-red coat and hat, cream trim, beard and pompom, green mittens, a pink face; a grey spring;
+   the tossed gifts in gold, green and cream. */
+.ds-santa__coat,
+.ds-santa__hat {
+  fill: var(--palette-primary-600);
+}
+
+.ds-santa__trim,
+.ds-santa__brim,
+.ds-santa__pompom,
+.ds-santa__beard {
+  fill: var(--palette-neutral-0);
+  stroke: var(--palette-neutral-100);
+  stroke-width: 1.5;
+}
+
+.ds-santa__sleeve {
+  fill: none;
+  stroke: var(--palette-primary-600);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.ds-santa__mitten {
+  fill: var(--palette-secondary-700);
+}
+
+.ds-santa__face {
+  fill: var(--palette-primary-50);
+}
+
+.ds-santa__nose {
+  fill: var(--palette-primary-400);
+}
+
+.ds-santa__eye {
+  fill: var(--palette-neutral-900);
+}
+
+.ds-santa__spring {
+  fill: none;
+  stroke: var(--palette-neutral-400);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ds-santa__toss rect {
+  fill: var(--palette-accent-400);
+}
+
+.ds-santa__toss--green rect {
+  fill: var(--palette-secondary-600);
+}
+
+.ds-santa__toss--cream rect {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-santa__toss path {
+  fill: none;
+  stroke: var(--palette-primary-600);
+  stroke-width: 2.5;
+}

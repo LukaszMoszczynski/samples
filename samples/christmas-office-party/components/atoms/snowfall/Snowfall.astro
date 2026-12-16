@@ -1,0 +1,12 @@
+---
+// Snowfall: snow over the whole page, behind the content, drawn on one fixed canvas by scripts/snowfall.js; and a
+// small fixed button to pause and restart it (snow runs longer than five seconds, so WCAG 2.2.2 wants a pause).
+// Without JS the canvas stays empty and the button stays hidden. Place it first in the body.
+import KnitButton from '../knit-button/KnitButton.astro';
+interface Props { stop: string; start: string }
+const { stop, start } = Astro.props;
+---
+<div class="ds-snowfall" data-snowfall>
+  <canvas class="ds-snowfall__canvas" aria-hidden="true" data-snow-canvas></canvas>
+  <KnitButton variant="wool" class="ds-snowfall__toggle" hidden data-snow-toggle data-stop-text={stop} data-start-text={start}>{stop}</KnitButton>
+</div>
