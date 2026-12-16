@@ -4,7 +4,7 @@
 // "rosette" a winner's rosette, "palm" the office palm decorating itself, "pirate" a speech bubble and a treasure map,
 // "menu" a menu roulette that always lands on pizza, "carpet" a red carpet with camera flashes, "ornament" an ornament
 // being made, "challenge" a 20-second challenge timer, "talk" overheard speech bubbles, "retake" a clapperboard that
-// switches between the act's two takes. "booth" is different: the act's photo (a photo-booth strip)
+// switches between the act's two takes, "taxi" a ride home to order. "booth" is different: the act's photo (a photo-booth strip)
 // prints out of a booth instead of hanging on the garland. Without a prop the garland stands alone, centred.
 import type { ImageMetadata } from 'astro';
 
@@ -33,9 +33,10 @@ export interface OrnamentProp { kind: 'ornament'; caption: string }
 export interface BoothProp { kind: 'booth'; label: string; printing: string }
 export interface TalkProp { kind: 'talk'; title: string; bubbles: string[] }
 export interface RetakeProp { kind: 'retake'; title: string; takes: string[] }
+export interface TaxiProp { kind: 'taxi'; label: string; button: string; again: string; statuses: string[] }
 export interface ChallengeProp { kind: 'challenge'; title: string; intro: string; start: string; stop: string; started: string; done: string; stopped: string; tasks: string[] }
 
-export type ActProp = RosetteProp | PalmProp | PirateProp | MenuProp | CarpetProp | OrnamentProp | BoothProp | ChallengeProp | TalkProp | RetakeProp;
+export type ActProp = RosetteProp | PalmProp | PirateProp | MenuProp | CarpetProp | OrnamentProp | BoothProp | ChallengeProp | TalkProp | RetakeProp | TaxiProp;
 export type StoryAct = ActBase & { prop?: ActProp };
 
 export interface ResolvedPhoto extends StoryPhoto {
@@ -208,7 +209,7 @@ export const acts: StoryAct[] = [
     photos: [
       {
         file: '11',
-        alt: 'Na stole po balu: pudełko gry „20 Sekund Challenge”, Monopoly, czarna torba i\u00a0przypinka; obok dwie osoby z\u00a0zespołu: Szymon z\u00a0założonymi rękami i\u00a0kolega pokazujący znak pokoju. Napisy na torbie i\u00a0przypince oraz tło sali rozmyte.',
+        alt: 'Na stole po balu: pudełko gry „20 Sekund Challenge”, Monopoly, czarna torba i\u00a0przypinka; obok dwie osoby z\u00a0zespołu: Szymon z\u00a0założonymi rękami i\u00a0Seba z\u00a0Kleczy Dolnej pokazujący znak pokoju. Napisy na torbie i\u00a0przypince oraz tło sali rozmyte.',
         caption: 'Szymon pilnuje łupów jak skarbu z\u00a0mapy. Gra na 20\u00a0sekund i\u00a0Monopoly na 4\u00a0godziny.',
       },
     ],
@@ -242,8 +243,8 @@ export const acts: StoryAct[] = [
       },
       {
         file: '13',
-        alt: 'Trzech mężczyzn z\u00a0zespołu przy stole: Szymon patrzy w\u00a0obiektyw, drugi się uśmiecha, trzeci zerka na telefon.',
-        caption: 'Szymon słucha, drugi się śmieje, trzeci sprawdza produkcję.',
+        alt: 'Trzech mężczyzn z\u00a0zespołu przy stole: Szymon patrzy w\u00a0obiektyw, drugi się uśmiecha, Seba z\u00a0Kleczy Dolnej zerka na telefon.',
+        caption: 'Szymon słucha, drugi się śmieje, Seba sprawdza produkcję.',
       },
       {
         file: '15',
@@ -280,6 +281,59 @@ export const acts: StoryAct[] = [
       },
     ],
     prop: { kind: 'retake', title: 'Ujęcie', takes: ['Ujęcie 1', 'Ujęcie 2'] },
+  },
+  {
+    id: 'akt-13',
+    number: 'Akt XIII · Wyjście',
+    title: 'Wyjście w\u00a0wielkim stylu',
+    lede: 'Bal się kończy, ale z\u00a0balu nie wychodzi się po cichu. Sylwia i\u00a0Pan Paweł, wczorajszy mistrz toru\u00a02 (208\u00a0punktów), opuszczają salę krokiem prosto z\u00a0czerwonego dywanu. Przełącz kroki.',
+    photos: [
+      {
+        file: '17',
+        alt: 'Sylwia w\u00a0granatowej sukience i\u00a0Pan Paweł w\u00a0koszuli w\u00a0kratę wychodzą z\u00a0sali balowej, Pan Paweł niesie torbę. Torba i\u00a0goście w\u00a0tle rozmyci.',
+        caption: 'Krok 1: Mistrz Pizzy i\u00a0kręgli opuszcza salę z\u00a0tytułem.',
+      },
+      {
+        file: '18',
+        alt: 'Ten sam korytarz chwilę później: Sylwia pokazuje znak pokoju, Pan Paweł uśmiecha się do aparatu. Torba i\u00a0goście w\u00a0tle rozmyci.',
+        caption: 'Krok 2: Sylwia i\u00a0Pan Paweł zauważają aparat. Pozowanie wznowione.',
+      },
+    ],
+    prop: { kind: 'retake', title: 'Krok', takes: ['Krok 1', 'Krok 2'] },
+  },
+  {
+    id: 'akt-14',
+    number: 'Akt XIV · Powrót',
+    title: 'Koniec balu',
+    lede: 'Ostatnie selfie przy kurtynie, ostatni kciuk w\u00a0górę przed wejściem i\u00a0brukowana ulica. Śnieg pada coraz gęściej, a\u00a0wszyscy szukają kursu do domu.',
+    photos: [
+      {
+        file: '19',
+        alt: 'Pożegnalne selfie przy czerwonej kurtynie i\u00a0prezentach: Łukasz po lewej, w\u00a0środku Pan Paweł, po prawej Sylwia. Goście w\u00a0tle rozmyci.',
+        caption: 'Selfie na pożegnanie. Łukasz trzyma telefon, więc wszyscy są w\u00a0kadrze.',
+      },
+      {
+        file: '20',
+        alt: 'Nocą przed wejściem do budynku Seba z\u00a0Kleczy Dolnej pokazuje kciuk w\u00a0górę. Flagi, tabliczka przy drzwiach i\u00a0osoby za nim rozmyte.',
+        caption: 'Seba z\u00a0Kleczy Dolnej zatwierdza zakończenie balu kciukiem w\u00a0górę.',
+      },
+      {
+        file: '21',
+        alt: 'Sylwia w\u00a0zimowym płaszczu na brukowanej ulicy obok samochodu z\u00a0zapalonymi światłami, za nią idzie Seba z\u00a0Kleczy Dolnej, obok stoi kolega w\u00a0czapce. Tablica rejestracyjna rozmyta.',
+        caption: 'Sylwia czeka na kurs, Seba z\u00a0Kleczy Dolnej jeszcze się żegna.',
+      },
+    ],
+    prop: {
+      kind: 'taxi',
+      label: 'Postój: bal → dom',
+      button: 'Zamów kurs do domu',
+      again: 'Zamów jeszcze raz',
+      statuses: [
+        'Kurs przyjęty. Kierowca: renifer. Dojazd: 3\u00a0minuty.',
+        'Drugi kurs w\u00a0drodze. Tym razem sanie.',
+        'Trzeci kurs? Wszyscy już w\u00a0domu. Do zobaczenia za rok!',
+      ],
+    },
   },
 ];
 

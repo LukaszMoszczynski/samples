@@ -1,7 +1,7 @@
 ---
 // Act: one part of the day from data/story.ts. The heading sits over a stage: the polaroids hang on a garland, and
 // the act's prop (if any) stands beside them (rosette, palm, pirate's map, menu roulette, red carpet, ornament,
-// 20-second challenge, overheard bubbles, retake slate). Every other act swaps the sides from 960 px; an act
+// 20-second challenge, overheard bubbles, retake slate, taxi). Every other act swaps the sides from 960 px; an act
 // without a prop centres its garland.
 // The photo-booth act prints its strip out of a booth instead. Overflow-x is clipped so a swinging polaroid never
 // widens the page.
@@ -18,6 +18,7 @@ import PhotoBooth from '../../molecules/photo-booth/PhotoBooth.astro';
 import ChallengeTimer from '../../molecules/challenge-timer/ChallengeTimer.astro';
 import TableTalk from '../../molecules/table-talk/TableTalk.astro';
 import RetakeSlate from '../../molecules/retake-slate/RetakeSlate.astro';
+import TaxiCall from '../../molecules/taxi-call/TaxiCall.astro';
 import { resolvePhoto, type StoryAct } from '../../../data/story';
 interface Props { act: StoryAct; index: number }
 const { act, index } = Astro.props;
@@ -52,6 +53,7 @@ const className = ['ds-act', 'ds-section', `ds-act--${layout}`, layout === 'pair
           {prop.kind === 'challenge' && <ChallengeTimer {...prop} />}
           {prop.kind === 'talk' && <TableTalk title={prop.title} bubbles={prop.bubbles} />}
           {prop.kind === 'retake' && <RetakeSlate title={prop.title} takes={prop.takes} />}
+          {prop.kind === 'taxi' && <TaxiCall label={prop.label} button={prop.button} again={prop.again} statuses={prop.statuses} />}
         </div>
       )}
     </div>

@@ -1,10 +1,12 @@
 // Page-wide snow on one canvas behind the content (components/atoms/snowfall). One requestAnimationFrame loop and a
 // capped number of flakes, fewer on phones; the loop stops while the tab is hidden. Snow keeps falling until the
 // visitor pauses it with the fixed button (WCAG 2.2.2); with reduced motion it starts paused and the button starts it.
+// The story can ask for heavier snow (the night street at the end) with a "snowfall:heavier" event on the document.
 
 const FLAKES_DESKTOP = 70;
 const FLAKES_PHONE = 35;
 const PHONE_WIDTH = 720;
+const HEAVY_DENSITY = 2; // heavier snow doubles the flakes
 const MAX_STEP = 0.05; // seconds: a long gap between frames (a busy tab) moves flakes no further than this
 
 function readColour(name) {
@@ -27,6 +29,7 @@ function setUpSnowfall(container) {
   let hasStarted = false; // with reduced motion the canvas stays empty until the button starts the snow
   let frameId = 0;
   let lastTime = 0;
+  let density = 1;
 
   const makeFlake = (anywhere) => ({
     x: Math.random() * width,
@@ -58,7 +61,7 @@ function setUpSnowfall(container) {
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const count = width < PHONE_WIDTH ? FLAKES_PHONE : FLAKES_DESKTOP;
+    const count = (width < PHONE_WIDTH ? FLAKES_PHONE : FLAKES_DESKTOP) * density;
     flakes = flakes.slice(0, count);
     while (flakes.length < count) flakes.push(makeFlake(true));
     if (hasStarted) draw();
@@ -106,6 +109,10 @@ function setUpSnowfall(container) {
     else if (isRunning) startLoop();
   });
   window.addEventListener('resize', resize);
+  document.addEventListener('snowfall:heavier', () => {
+    density = HEAVY_DENSITY;
+    resize();
+  });
   setRunning(!reduceMotion);
 }
 

@@ -1,0 +1,40 @@
+---
+// Taxi call: a night street with a red car whose tail lights glow, and a button that orders a ride home. sweater.js
+// blinks the lights, drives the car off and brings it back; the status line says who is coming. Nothing is ordered
+// anywhere. Without JS the street stands still and the button stays hidden.
+import KnitButton from '../../atoms/knit-button/KnitButton.astro';
+interface Props { label: string; button: string; again: string; statuses: string[] }
+const { label, button, again, statuses } = Astro.props;
+const lamps = [40, 280];
+---
+<div class="ds-taxi" data-taxi data-statuses={JSON.stringify(statuses)}>
+  <figure class="ds-taxi__street">
+    <svg class="ds-taxi__art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+      <rect class="ds-taxi__sky" x="0" y="0" width="320" height="200" />
+      {lamps.map((x) => (
+        <g class="ds-taxi__lamp">
+          <path d={`M${x} 160 V54 q0 -10 14 -10`} />
+          <circle cx={x + 16} cy="48" r="6" />
+        </g>
+      ))}
+      <path class="ds-taxi__road" d="M0 168 H320 V200 H0 Z" />
+      <path class="ds-taxi__lane" d="M10 184 H50 M90 184 H130 M170 184 H210 M250 184 H290" />
+      <g class="ds-taxi__car" data-taxi-car>
+        <path class="ds-taxi__body" d="M96 150 V132 Q96 124 104 122 L128 118 L146 100 Q150 96 158 96 H198 Q206 96 210 102 L222 118 Q236 120 238 130 V150 Z" />
+        <path class="ds-taxi__window" d="M132 118 L148 103 H176 V118 Z M182 103 H200 Q204 103 206 107 L214 118 H182 Z" />
+        <rect class="ds-taxi__sign" x="160" y="84" width="28" height="12" rx="3" />
+        <rect class="ds-taxi__light" x="96" y="128" width="8" height="10" rx="2" data-taxi-light />
+        <rect class="ds-taxi__head" x="232" y="128" width="6" height="8" rx="2" />
+        <circle class="ds-taxi__wheel" cx="124" cy="152" r="14" />
+        <circle class="ds-taxi__wheel" cx="210" cy="152" r="14" />
+        <circle class="ds-taxi__hub" cx="124" cy="152" r="5" />
+        <circle class="ds-taxi__hub" cx="210" cy="152" r="5" />
+      </g>
+    </svg>
+    <figcaption class="ds-taxi__caption">{label}</figcaption>
+  </figure>
+  <div class="ds-taxi__controls" data-taxi-controls hidden>
+    <KnitButton data-taxi-call data-again-text={again}>{button}</KnitButton>
+    <p class="ds-taxi__status" role="status" data-taxi-status></p>
+  </div>
+</div>

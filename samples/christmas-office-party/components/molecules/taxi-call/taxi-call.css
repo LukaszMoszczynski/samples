@@ -1,0 +1,97 @@
+/* Taxi call: a night-blue street with gold lamps, a dark road with cream lane marks, a knit-red car with a gold taxi
+   sign, red tail lights and cream headlights. The street clips the car, so a car driving off never widens the page. */
+.ds-taxi {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-20);
+  width: min(100%, calc(var(--size-160) * 2.4));
+}
+
+.ds-taxi__street {
+  display: grid;
+  gap: var(--space-12);
+  width: 100%;
+  margin: 0;
+}
+
+.ds-taxi__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+.ds-taxi__sky {
+  fill: var(--palette-secondary-950);
+}
+
+.ds-taxi__lamp path {
+  fill: none;
+  stroke: var(--palette-neutral-400);
+  stroke-width: 4;
+}
+
+.ds-taxi__lamp circle {
+  fill: var(--palette-accent-400);
+}
+
+.ds-taxi__road {
+  fill: var(--palette-neutral-1000);
+}
+
+.ds-taxi__lane {
+  stroke: var(--palette-neutral-100);
+  stroke-width: 3;
+}
+
+.ds-taxi__body {
+  fill: var(--palette-primary-600);
+}
+
+.ds-taxi__window {
+  fill: var(--palette-secondary-50);
+}
+
+.ds-taxi__sign {
+  fill: var(--palette-accent-400);
+}
+
+.ds-taxi__light {
+  fill: var(--palette-danger-400);
+}
+
+.ds-taxi__head {
+  fill: var(--palette-neutral-0);
+}
+
+.ds-taxi__wheel {
+  fill: var(--palette-neutral-900);
+}
+
+.ds-taxi__hub {
+  fill: var(--palette-neutral-400);
+}
+
+.ds-taxi__caption {
+  color: var(--palette-neutral-600);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+.ds-taxi__controls {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  text-align: center;
+}
+
+.ds-taxi__status {
+  min-height: calc(var(--font-size-lg) * 3.2);
+  margin: 0;
+  color: var(--palette-neutral-900);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  line-height: 1.2;
+}

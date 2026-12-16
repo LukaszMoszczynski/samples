@@ -297,7 +297,7 @@ function setUpMenu(menu) {
   });
 }
 
-// --- The ball: red carpet, ornament, photo booth, table talk, retakes, 20-second challenge ----------------------------
+// --- The ball: red carpet, ornament, booth, table talk, retakes, taxi, 20-second challenge ----------------------------
 
 const FLASH_ROUNDS = 3; // the camera flashes pop three times, then stay lit
 const PRINT_STEPS = 7; // the photo-booth strip comes out in seven jerks, like a printer feeding paper
@@ -389,6 +389,32 @@ function setUpRetake(retake) {
   }));
 }
 
+// The ride home: the tail lights blink, the car drives off to the right and a new one rolls in from the left. The
+// last act also asks scripts/snowfall.js for heavier snow as it scrolls in.
+function setUpTaxi(taxi) {
+  const call = taxi.querySelector('[data-taxi-call]');
+  const car = taxi.querySelector('[data-taxi-car]');
+  const light = taxi.querySelector('[data-taxi-light]');
+  const status = taxi.querySelector('[data-taxi-status]');
+  const statuses = JSON.parse(taxi.dataset.statuses);
+  let rideIndex = 0;
+
+  taxi.querySelector('[data-taxi-controls]').hidden = false;
+  onEnter(taxi, () => document.dispatchEvent(new CustomEvent('snowfall:heavier')));
+  call.addEventListener('click', () => {
+    announce(status, statuses[Math.min(rideIndex, statuses.length - 1)]);
+    rideIndex += 1;
+    call.textContent = call.dataset.againText;
+    if (reduceMotion) return;
+    call.disabled = true;
+    gsap.timeline({ onComplete: () => { call.disabled = false; } })
+      .fromTo(light, { opacity: 1 }, { opacity: 0.2, duration: 0.15, yoyo: true, repeat: 3 })
+      .to(car, { x: 260, duration: 0.9, ease: 'power2.in' })
+      .set(car, { x: -260 })
+      .to(car, { x: 0, duration: 1, ease: 'power2.out' });
+  });
+}
+
 // The countdown runs on whole seconds; the ring empties smoothly with motion, a step a second without.
 function setUpChallenge(challenge) {
   const toggle = challenge.querySelector('[data-challenge-toggle]');
@@ -437,14 +463,15 @@ function setUpChallenge(challenge) {
 
 // --- Finale: snow and confetti from the button -----------------------------------------------------------------------
 
+const FINALE_BURST = 2;
 const PIECE_KINDS = ['red', 'flake', 'green', 'gold', 'flake'];
 
-function burst(layer, button) {
+function burst(layer, button, { scale = 1 } = {}) {
   const box = button.getBoundingClientRect();
   const originX = box.left + box.width / 2;
   const originY = box.top + box.height / 2;
   const isSmall = window.innerWidth < 720;
-  const total = isSmall ? 50 : 90;
+  const total = Math.round((isSmall ? 50 : 90) * scale);
   for (let index = 0; index < total; index += 1) {
     const kind = PIECE_KINDS[index % PIECE_KINDS.length];
     const piece = document.createElement('span');
@@ -480,6 +507,8 @@ function setUpFinale() {
     burst(layer, button);
     announce(status, button.dataset.cheer);
   });
+  // The end of the story: one big burst (twice the pieces) the first time the finale comes into view.
+  onEnter(button, () => burst(layer, button, { scale: FINALE_BURST }));
 }
 
 // --- Footer: its knit band knits when it scrolls in -------------------------------------------------------------------
@@ -504,5 +533,6 @@ document.querySelectorAll('[data-booth]').forEach(setUpBooth);
 document.querySelectorAll('[data-challenge]').forEach(setUpChallenge);
 document.querySelectorAll('[data-table-talk]').forEach(setUpTableTalk);
 document.querySelectorAll('[data-retake]').forEach(setUpRetake);
+document.querySelectorAll('[data-taxi]').forEach(setUpTaxi);
 setUpFinale();
 setUpFooter();
